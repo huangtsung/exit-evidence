@@ -1,0 +1,144 @@
+{
+  "version": "exit-evidence-1",
+  "protocol": "2025-11-25",
+  "scope": "synthetic paper lots",
+  "verified": [
+    {
+      "rule": "sequence",
+      "query": "fallback chronology",
+      "receiptId": "qr_47b0d45050cb4fbebc4289c5",
+      "objectId": "sha256-91dcffa24538dee1db389bc0aba96ae3a119ffbf9531e3589824d8261facdfb5",
+      "bundleSha256": "sha256-644fb25fffae1f1f3d50c04343790ca26d4ecb8daf890f6f2350942b9749c479"
+    },
+    {
+      "rule": "screen",
+      "query": "screenshot claim",
+      "receiptId": "qr_06b852d1e15a41f4a07473e5",
+      "objectId": "sha256-36093e761faa5bc5fa8776cce168b80bbd7aa7e48fe8e1816bd50ae7c4b13100",
+      "bundleSha256": "sha256-49176d21d7c67ccfafff348487a3e6f30190fddfe4ed8893bafe87dabfba52fe"
+    },
+    {
+      "rule": "missing",
+      "query": "missing exit",
+      "receiptId": "qr_b51d630781734aada20f41a8",
+      "objectId": "sha256-75e3e0fd28cb9bc1a73fd8d39d47275865e7399f147020e2dcd8c11498dff98c",
+      "bundleSha256": "sha256-c5b5ef64b8b4d8a8ff46f92f4d3473d793b5d842509b612eb6908831a6f7d5b6"
+    },
+    {
+      "rule": "quote",
+      "query": "indicative quotation",
+      "receiptId": "qr_b651d2e98cad488eb78040e8",
+      "objectId": "sha256-1060574c87943a364f332ab415ecb2f1d49aa71e96c57b7529b6a73f776cba9e",
+      "bundleSha256": "sha256-3df92879ecfcf1e45f567939a40948ea029ae6f7d9b4379903a861f8746171e9"
+    },
+    {
+      "rule": "match",
+      "query": "quantity mismatch",
+      "receiptId": "qr_b8be1b66fa57475bb2285b65",
+      "objectId": "sha256-a0868387e571e0ce8416b0872a817c624cc54933bf9f2074816755b054e87519",
+      "bundleSha256": "sha256-2026adfb2585c67e7dc9165013572e06e6b3313b8a164d2ef86c5f5d9e9380b5"
+    },
+    {
+      "rule": "fees",
+      "query": "unknown fees",
+      "receiptId": "qr_21ae243624c246649a0c90c6",
+      "objectId": "sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b",
+      "bundleSha256": "sha256-fcca313d30f5244a74c230fb3d00a3e341df2b1d1cc8070d1075f10844f28a84"
+    },
+    {
+      "rule": "probe",
+      "query": "diagnostic probe",
+      "receiptId": "qr_5b16f3bba8bc49e281580cfd",
+      "objectId": "sha256-6a9599f0f2a1af427f1284ba4f965dc8b9ac1f4107f761405e1435ccc5e063a1",
+      "bundleSha256": "sha256-8891c6b450213e4755a6d6745da3bbcb7ae9fdc2cb53841ee972b8640d2f9d69"
+    },
+    {
+      "rule": "duplicate",
+      "query": "duplicate ticket",
+      "receiptId": "qr_11add6f3c19144fa97caf0f8",
+      "objectId": "sha256-2c8fcca11b8d2027af250d1185f22f9cd4fa491c66d4c3730c25ba9b9f60c49f",
+      "bundleSha256": "sha256-3370f5235b13dde0764f60cf86b39c8796509667ac47c208342199bd8d41d92d"
+    },
+    {
+      "rule": "paper",
+      "query": "paper subtotal",
+      "receiptId": "qr_45a9bc18b2df44a699cc13e4",
+      "objectId": "sha256-5172cce5f98f4eafc26af04c129d4b04a1c02cfa4a30b97b3b35a361cb02ec72",
+      "bundleSha256": "sha256-cc6be7b1be3d03a78ed616b0ede9fc26bb902bc0cbc2c681f7478572d063aeae"
+    },
+    {
+      "rule": "review",
+      "query": "manual review",
+      "receiptId": "qr_feae2010c3b44dabb756d79d",
+      "objectId": "sha256-3da9358b12bce48f13d60c43d59aa013863e4a2084a5e7249c3580174c89943f",
+      "bundleSha256": "sha256-10aabd25988a4113715e5ae5ed067178e23af32f87d72a9709cf7cb2128a6efb"
+    }
+  ],
+  "additionalTitleQueries": [
+    {
+      "rule": "sequence",
+      "term": "報價次序顛倒",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "screen",
+      "term": "只有截圖或文字",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "missing",
+      "term": "缺少出場紀錄",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "quote",
+      "term": "只有報價",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "match",
+      "term": "買賣條件對不上",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "fees",
+      "term": "費用不完整",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "probe",
+      "term": "沒有持倉",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "duplicate",
+      "term": "同一憑證重複出現",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "paper",
+      "term": "可計入模擬小計",
+      "firstCorrect": true,
+      "hits": 1
+    },
+    {
+      "rule": "review",
+      "term": "交由人工查證",
+      "firstCorrect": true,
+      "hits": 1
+    }
+  ],
+  "controls": {
+    "emptySearchIssuedReceipt": true,
+    "crossedCitationRefused": true,
+    "changedPlanRefused": true
+  }
+}

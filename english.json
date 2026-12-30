@@ -1,0 +1,277 @@
+{
+  "strings": [
+    [
+      "這筆獲利能算嗎？",
+      "Can I count this gain?"
+    ],
+    [
+      "離線樣品　/　全為虛構資料",
+      "Offline · Synthetic cases"
+    ],
+    [
+      "試著換掉一張報價單，看看哪一個數字會跟著改變。",
+      "Compare an early quote, a timely quote and a separate simulated fill. Watch which totals change."
+    ],
+    [
+      "已結清模擬損益",
+      "Closed lots"
+    ],
+    [
+      "模擬美元",
+      "Simulated USD"
+    ],
+    [
+      "納入模擬小計",
+      "Lots counted"
+    ],
+    [
+      "實際收到的錢",
+      "Cash received"
+    ],
+    [
+      "沒有真實交易",
+      "No real trades"
+    ],
+    [
+      "逐筆核對",
+      "Review queue"
+    ],
+    [
+      "篩選紀錄",
+      "Filter cases"
+    ],
+    [
+      "全部紀錄",
+      "All cases"
+    ],
+    [
+      " 筆未計入",
+      " excluded"
+    ],
+    [
+      "另有 ",
+      ""
+    ],
+    [
+      "未計入",
+      "Excluded"
+    ],
+    [
+      "已計入",
+      "Counted"
+    ],
+    [
+      "所有價格、回報和情境均為教學範例。這個頁面用固定規則驗算，不會連網、呼叫模型、下單或寫入資料。收據只能核對引用的規則，無法證明有收款。",
+      "Synthetic data only. This page applies fixed rules locally, with no network, model, order or file writes. A lookup receipt cannot establish that a payment took place."
+    ],
+    [
+      "待核",
+      "Review"
+    ],
+    [
+      "缺少明細",
+      "No record"
+    ],
+    [
+      "缺漏",
+      "Missing"
+    ],
+    [
+      " 單位<br>費用 ",
+      " units<br>Fee "
+    ],
+    [
+      "尚無可核對的成對成交紀錄。",
+      "No matching buy and sell fills to check."
+    ],
+    [
+      "模擬買入 10 單位，付 $20.00",
+      "Paper purchase of 10 units for $20.00"
+    ],
+    [
+      "模擬買入",
+      "Paper buy"
+    ],
+    [
+      "預估賣價",
+      "Quoted sale"
+    ],
+    [
+      "模擬賣出",
+      "Paper sale"
+    ],
+    [
+      "① 原始紀錄",
+      "① Early quote"
+    ],
+    [
+      "② 晚一點報價",
+      "② Timely quote"
+    ],
+    [
+      "③ 假設已成交",
+      "③ Paper fill"
+    ],
+    [
+      "主路徑回報沒有可用路徑",
+      "Primary request returns no route"
+    ],
+    [
+      "備選請求早了 400 毫秒",
+      "Alternate request arrives 400 ms early"
+    ],
+    [
+      "備選請求晚了 300 毫秒",
+      "Alternate request follows 300 ms later"
+    ],
+    [
+      "收到 $28.00 參考報價，當下尚未成交",
+      "A $28.00 quote arrives. No fill yet."
+    ],
+    [
+      "另收到模擬賣出單 ",
+      "Separate sell fill "
+    ],
+    [
+      "，成交 ",
+      " at "
+    ],
+    [
+      "切換 A01 的假設",
+      "A01 scenarios"
+    ],
+    [
+      "本例規則要求先確認主路徑失敗，再於兩秒內請求備選報價。",
+      "Under this example policy the fallback must start within two seconds after the primary rejection."
+    ],
+    [
+      "假設情境，只改變本頁的示範。原始資料保持不變。",
+      "This is a counterfactual. The original record stays intact."
+    ],
+    [
+      "僅列入模擬",
+      "Paper only"
+    ],
+    [
+      "不計入",
+      "Excluded"
+    ],
+    [
+      "回到 A01 原始紀錄",
+      "Reset to A01"
+    ],
+    [
+      "查看本例依據　·　",
+      "Rule card · "
+    ],
+    [
+      "展開資料明細　·　金額以美分表示",
+      "Original record · amounts in cents"
+    ],
+    [
+      "查看已核對的 Knolo 檢索收據",
+      "Inspect the Knolo lookup receipt"
+    ],
+    [
+      "此收據記錄示範規則的查詢。以下是打包時的結果，離線頁面本身沒有重新執行驗證。",
+      "This is the saved receipt reference for the rule lookup. Run the verification script to replay the checks."
+    ]
+  ],
+  "notes": [
+    "The alternate route says $28. Did we turn a profit?",
+    "The chat shows a $100 gain but no breakdown.",
+    "A buy was recorded. The exit check failed. Prices later went up.",
+    "We saw an estimate. The order is still waiting.",
+    "We bought ten units. This sale only covers eight.",
+    "The names match, but the asset IDs differ.",
+    "The simulator closed the position without a sale fee field.",
+    "We tested a hypothetical sale without buying anything.",
+    "Two reports use the same sell ticket with different amounts.",
+    "The same ticket reappears at a higher price.",
+    "Both simulated fills and fees are present.",
+    "The demo closed at a loss. Does the loss count?",
+    "Someone claims to have been paid into a real account."
+  ],
+  "cards": {
+    "sequence": {
+      "en": "Clock order",
+      "zh": "Clock order",
+      "why": "The alternate request predates the rejection.",
+      "fix": "Check the request time against the rejection, then require a distinct fill.",
+      "q": "fallback chronology",
+      "example": "Under this toy protocol, an alternate request is eligible for review only after a matching no-route response and at most 2,000 ms later. A response that happens to arrive late does not fix an early request. Compare the request time with the rejection time. Even a timely quote still needs a separate simulated fill."
+    },
+    "screen": {
+      "en": "Unverified claim",
+      "zh": "Unverified claim",
+      "why": "The picture cannot be reconciled to a round trip.",
+      "fix": "Ask for redacted execution records before making any claim.",
+      "q": "screenshot claim",
+      "example": "A balance screenshot or confident narrative can describe a gain but cannot establish a round trip, the balance currency or the account owner. Preserve the claim as unverified. Ask for a redacted execution report with linked entry and exit IDs. Keep the headline out of every total."
+    },
+    "missing": {
+      "en": "Open position",
+      "zh": "Open position",
+      "why": "A buy is present. The original exit is missing.",
+      "fix": "Keep the outcome unknown. Do not substitute a later price.",
+      "q": "missing exit",
+      "example": "A buy record followed by a gap leaves a lot open in this replay. A later market price cannot recover the missing execution. Keep the outcome unknown and disclose that closed lots are a partial subtotal. Do not mark it as a zero return or total loss."
+    },
+    "quote": {
+      "en": "Quote only",
+      "zh": "Quote only",
+      "why": "Only a price estimate is available.",
+      "fix": "Look for a separate simulated sale and its fees.",
+      "q": "indicative quotation",
+      "example": "A sale preview, unfilled order or quote is indicative. A valid timestamp and an attractive rate do not turn it into a fill. Keep the quote as context and the exit as unconfirmed. Require a matched sell fill plus costs before counting paper profit."
+    },
+    "match": {
+      "en": "Lot mismatch",
+      "zh": "Lot mismatch",
+      "why": "The size, asset or currency differs.",
+      "fix": "Check the lot. Send partial fills for manual reconciliation.",
+      "q": "quantity mismatch",
+      "example": "This one-lot demonstration supports one complete exit only. The asset identifier, quote currency and integer quantity must match exactly. Never substitute a ticker that looks similar, multiply a partial sale to cover the full size or guess a conversion rate. Route split fills to a reviewer."
+    },
+    "fees": {
+      "en": "Unknown costs",
+      "zh": "Unknown costs",
+      "why": "A fee is unknown or invalid.",
+      "fix": "An explicit zero is valid. A missing amount needs review.",
+      "q": "unknown fees",
+      "example": "Blank and explicit zero differ. Require separate, nonnegative integer cents for each side. Fee fields are additional charges and quoted amounts are gross. If the amounts already include charges, request a normalized record first. Exclude incomplete costs from the subtotal."
+    },
+    "probe": {
+      "en": "No entry",
+      "zh": "No entry",
+      "why": "This was a test with no position.",
+      "fix": "Keep diagnostic requests outside the profit report.",
+      "q": "diagnostic probe",
+      "example": "A diagnostic sell request for a hypothetical size is a liquidity observation. It has no entry, cost basis or position. It cannot be allocated to an actual lot merely because its asset and quantity look familiar. Keep probes separate even if a response is available."
+    },
+    "duplicate": {
+      "en": "Repeated ID",
+      "zh": "Repeated ID",
+      "why": "Two records share the same identifier.",
+      "fix": "Hold both until the original records can be reconciled.",
+      "q": "duplicate ticket",
+      "example": "IDs are globally unique in this toy ledger. Build a count across the whole batch before totaling anything. Quarantine every record sharing an ID, even if the first copy looks complete. Compare original issuer revisions and obtain one unambiguous source before rerunning."
+    },
+    "paper": {
+      "en": "Closed simulation",
+      "zh": "Closed simulation",
+      "why": "A complete simulated round trip with known costs.",
+      "fix": "Include the result only in the partial paper subtotal.",
+      "q": "paper subtotal",
+      "example": "Only an explicitly simulated lot with both fills, correct order, matching asset, size and currency, unique IDs and known fees can enter this partial paper subtotal. Subtract gross buy cost and both fees from gross sale proceeds using integer cents. Include losses. A simulated fill is never a payment."
+    },
+    "review": {
+      "en": "Escalate",
+      "zh": "Escalate",
+      "why": "This record is outside the scope of the checker.",
+      "fix": "Refer it to an authorized reviewer. Do not send account secrets.",
+      "q": "manual review",
+      "example": "This checker handles synthetic records only. Any claim of an external payment, unsupported format, bad identifier or invalid timing goes to a human with authority to compare independent source records. Never request passwords, private keys or recovery phrases. A search receipt covers the lookup only."
+    }
+  }
+}

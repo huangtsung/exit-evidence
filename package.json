@@ -1,0 +1,27 @@
+{
+  "name": "exit-evidence",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node test.mjs && node verify.mjs",
+    "replay": "node run-local.mjs",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "@modelcontextprotocol/core": "2.3.1",
+    "zod": "4.6.7",
+    "typescript": "5.9.3",
+    "@knolo/cli": "6.2.11",
+    "@knolo/box": "0.1.2",
+    "@knolo/core": "6.2.4",
+    "@knolo/exchange": "0.1.1",
+    "@knolo/mcp": "0.2.4",
+    "@knolo/tools": "0.2.2"
+  }
+}

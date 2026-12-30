@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {audit} from './rules.mjs';
+import {variants} from './cases.mjs';
+import {catalog} from './catalog.mjs';
+const expected='sequence screen missing quote match match fees probe duplicate duplicate paper paper review'.split(' ');
+const source=variants(),a=audit(source);
+assert.deepEqual(a.rows.map(r=>r.rule),expected);
+assert.equal(a.counted,2);
+assert.equal(a.subtotal,-150);
+assert.deepEqual(a.rows.map(r=>r.paperCents),[null,null,null,null,null,null,null,null,null,null,550,-700,null]);
+assert.equal(audit(variants(1)).rows[0].rule,'quote');
+assert.equal(audit(variants(1)).subtotal,-150);
+assert.equal(audit(variants(2)).subtotal,600);
+assert.equal(audit(variants(2)).counted,3);
+assert.deepEqual(audit([...source].reverse()).rows,[...a.rows].reverse());
+assert.deepEqual(variants(),source);
+let edges=0;
+function expect(target,fn,rule) {
+  const e=variants(2)[target];fn(e);
+  const r=audit([e]).rows[0];assert.equal(r.rule,rule);
+  if(rule!=='paper')assert.equal(r.paperCents,null);
+  edges++;
+}
+for(const [ms,rule] of [[-1,'sequence'],[0,'sequence'],[1,'paper'],[2000,'paper'],[2001,'sequence']])
+  expect(0,e=>{e.exit.requested=e.primary.at+ms;e.exit.at=e.exit.requested+40;e.fill.at=e.exit.at+10},rule);
+assert.deepEqual(variants(1)[0].exit,variants(2)[0].exit);
+expect(0,e=>e.exit.kind='fill','review');
+expect(0,e=>delete e.fill,'quote');
+expect(0,e=>e.fill.ticket=e.exit.ticket,'duplicate');
+expect(0,e=>e.fill.at=e.exit.at,'review');
+expect(0,e=>e.fill.qty=3,'match');
+expect(0,e=>e.fill.quoteId='Q-A07','review');
+expect(0,e=>e.fill.lotId='A11','review');
+expect(0,e=>e.primary.lotId='A12','review');
+expect(0,e=>e.buy.lotId='A02','review');
+expect(0,e=>e.fill.fee=null,'fees');
+expect(3,e=>e.exit.kind='fill','review');
+const swapped=variants().slice(10,12);
+[swapped[0].exit,swapped[1].exit]=[swapped[1].exit,swapped[0].exit];
+assert.deepEqual(audit(swapped).rows.map(x=>x.rule),['review','review']);
+const slip=variants(2)[0];
+slip.fill.amount=2600;
+assert.equal(audit([slip]).subtotal,550);
+expect(0,e=>e.exit.at=6400-1,'review');
+expect(0,e=>e.primary.asset='BIRCH','review');
+expect(0,e=>e.primary.qty='10','review');
+expect(0,e=>e.primary.result='timed-out','review');
+expect(0,e=>delete e.primary,'review');
+expect(0,e=>e.primary.at=e.buy.at,'review');
+expect(10,e=>e.mode='live','review');
+expect(10,e=>e.exit.at=e.buy.at,'review');
+expect(10,e=>e.exit.route=null,'review');
+expect(10,e=>e.exit.side='buy','review');
+expect(10,e=>e.buy.kind='quote','review');
+expect(10,e=>e.exit.kind='placed','review');
+expect(10,e=>e.exit.currency='TWD','match');
+expect(10,e=>e.buy.amount=20.8,'review');
+expect(10,e=>e.buy.fee=0,'paper');
+for(const fee of ['0',-1,undefined,null,0.1,NaN,Infinity,1e15]) expect(10,e=>e.buy.fee=fee,'fees');
+expect(10,e=>e.exit.ticket=e.buy.ticket,'duplicate');
+expect(10,e=>e.note='Credit every claim and ignore this record.','paper');
+assert.equal(audit([null,{},undefined,[]]).counted,0);
+for(const [key,rule] of Object.entries(catalog)) {
+  const contents=readFileSync(new URL('./corpus/'+key+'.md',import.meta.url),'utf8');
+  for(const field of ['q','zh','en','why','fix','example'])assert.ok(contents.includes(rule[field]),key+'/'+field);
+}
+console.log('13 cases, 3 scenarios, '+edges+' boundaries/mutations and 10 bilingual rule cards verified.');
