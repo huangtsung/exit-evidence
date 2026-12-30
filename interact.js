@@ -1,60 +1,296 @@
-const $=id=>document.getElementById(id);
-const val=x=>x==null?'待核':(x<0?'−':'')+'$'+(Math.abs(x)/100).toFixed(2);
-const cents=x=>x==null?'缺漏':'$'+(x/100).toFixed(2);
-let active=0, step=0;
-const sampleTime=ms=>(ms/1000).toFixed(3)+' s';
+// Static review lab. All user-supplied amounts enter as validated integer cents.
+// No user-entered text is interpolated into markup or sent into a URL.
+const $ = id => document.getElementById(id);
+const t = (english, chinese) => en ? english : chinese;
+const val = x => x == null ? '—' : (x < 0 ? '−' : '') + '$' + (Math.abs(x) / 100).toFixed(2);
+const fee = x => x == null ? t('Missing', '缺漏') : val(x);
+const note = (record, index) => en ? notes[index] : record.note;
+const time = ms => (ms / 1000).toFixed(3) + ' s';
+let active = 0, step = 0, custom = location.hash === '#custom';
+const languageURL = $('language').getAttribute('href');
+
+function scenario(e) {
+  const names = [t('① Early quote', '① 提早報價'), t('② Timely quote', '② 準時報價'), t('③ Paper fill', '③ 模擬成交')];
+  const items = names.map((name, i) =>
+    '<button data-step="' + i + '" aria-pressed="' + (step === i) + '">' + name + '</button>');
+  return '<div class="tabs" role="group" aria-label="' + t('A01 scenarios', '切換 A01 的假設') + '">' +
+    items.join('') + '</div>' + timeline(e);
+}
+
+function offset(ms) {
+  if (ms === 0) return t('At the same instant as rejection', '與主路徑失敗同時請求');
+  if (ms < 0) return t('Requested ' + (-ms) + ' ms early', '提前 ' + (-ms) + ' 毫秒請求備選報價');
+  return t('Requested ' + ms + ' ms after rejection', '失敗後 ' + ms + ' 毫秒請求備選報價');
+}
+
+function timeline(e) {
+  const { buy: b, primary: p, exit: q, fill: f } = e;
+  const delta = q.requested - p.at;
+  const ticks = [
+    [b.at, t('Bought ' + b.qty + ' units for ', '模擬買入 ' + b.qty + ' 單位，共 ') + val(b.amount)],
+    [p.at, t('Primary route rejected', '主路徑回報無可用路徑')],
+    [q.requested, offset(delta), delta <= 0 || delta > 2000 ? 'warn' : ''],
+    [q.at, t('Indicative quote received · ', '收到參考報價 · ') + val(q.amount)]
+  ];
+  if (f) ticks.push([f.at, t('Sell fill for ' + f.qty + ' units · ', '模擬賣出 ' + f.qty + ' 單位 · ') + val(f.amount),
+    f.qty === b.qty && f.quoteId === q.ticket ? 'done' : 'warn']);
+  ticks.sort((a, b) => a[0] - b[0]);
+  return '<div class="track">' + ticks.map(([at, label, style]) =>
+    '<div class="tick"><b class="mono">' + time(at) + '</b><i class="dot ' + (style || '') +
+    '"></i><span>' + label + '</span></div>').join('') + '</div>';
+}
+
 function table(e) {
-  function part(b,side) {
-    return '<div><small>'+side+'</small><strong class="mono">'+(b?cents(b.amount):'缺少明細')+'</strong>'+(b?'<p>'+b.asset+' · '+b.qty+' 單位<br>費用 '+cents(b.fee)+'</p>':'')+'</div>';
+  function part(b, side) {
+    return '<div><small>' + side + '</small><strong class="mono">' +
+      (b ? val(b.amount) : t('No record', '缺少明細')) + '</strong>' +
+      (b ? '<p>' + b.asset + ' · ' + b.qty + t(' units<br>Fee ', ' 單位<br>費用 ') + fee(b.fee) + '</p>' : '') + '</div>';
   }
-  if (!e.buy) return '<div class="track">尚無可核對的成對成交紀錄。</div>';
-  return '<section class="sum">'+part(e.buy,'模擬買入')+part(e.exit,e.exit?.kind==='quote'?'預估賣價':'模擬賣出')+'</section>';
+  if (!e.buy) return '<div class="track">' + t('No matching executions to check.', '尚無可核對的成對成交紀錄。') + '</div>';
+  return '<section class="sum">' + part(e.buy, t('Paper buy', '模擬買入')) +
+    part(e.exit, e.exit?.kind === 'quote' ? t('Quoted sale', '預估賣價') : t('Paper sale', '模擬賣出')) + '</section>';
 }
-function clock(e) {
-  const phase=['① 原始紀錄','② 晚一點報價','③ 假設已成交'];
-  const ticks=[
-    [e.buy.at,'模擬買入 10 單位，付 $20.00'],
-    [e.primary.at,'主路徑回報沒有可用路徑'],
-    [e.exit.requested,step===0?'備選請求早了 400 毫秒':'備選請求晚了 300 毫秒',step===0],
-    [e.exit.at,'收到 $28.00 參考報價，當下尚未成交'],
-    ...(e.fill?[[e.fill.at,'另收到模擬賣出單 '+e.fill.ticket+'，成交 '+cents(e.fill.amount)]]:[])
-  ].sort((a,b)=>a[0]-b[0]);
-  return '<div class="tabs" role="group" aria-label="切換 A01 的假設">'+phase.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'" class="'+(i===step?'on':'')+'">'+s+'</button>').join('')+'</div>'+
-    '<section class="track">'+ticks.map(([t,s,w])=>'<div class="tick"><b class="mono">'+sampleTime(t)+'</b><i class="dot '+(w?'warn':'')+'"></i><span>'+s+'</span></div>').join('')+'</section>'+
-    '<p class="soft">'+(step===0?'本例規則要求先確認主路徑失敗，再於兩秒內請求備選報價。':'假設情境，只改變本頁的示範。原始資料保持不變。')+'</p>';
+
+// The same timing rule covers early, simultaneous and late requests.
+// Describe the actual delta without changing the pinned reference text.
+function explain(row, e) {
+  const card = catalog[row.rule];
+  const result = { title: card.zh, why: card.why, fix: card.fix };
+  if (row.rule === 'sequence') {
+    result.fix = t('Request a quote 1–2,000 ms after rejection. A quote alone cannot close the lot.',
+      '請在主路徑失敗後 1 至 2,000 毫秒內請求報價，並另行核對賣出成交。');
+    if (row.delta > 2000) {
+      result.title = t('Request timed out', '請求逾時');
+      result.why = t('The request was too late. It arrived ' + row.delta + ' ms after rejection, ' + (row.delta - 2000) + ' ms beyond the limit.',
+        '備選請求太晚，在主路徑失敗後 ' + row.delta + ' 毫秒才發出，超過時限 ' + (row.delta - 2000) + ' 毫秒。');
+    } else if (row.delta === 0) {
+      result.title = t('Simultaneous request', '同時請求');
+      result.why = t('Both events occurred at the same time. The request must come later.', '兩個事件同時發生，無法確認先後次序。');
+    } else {
+      result.title = t('Early request', '請求過早');
+      result.why = t('The request was ' + (-row.delta) + ' ms too early. Receiving the quote later cannot fix the order.',
+        '備選請求提前了 ' + (-row.delta) + ' 毫秒。即使稍後才收到報價，也無法改變請求的先後次序。');
+    }
+  } else if (custom && row.rule === 'review' && e.fill?.quoteId !== e.exit.ticket) {
+    result.title = t('Unlinked sale', '賣出單無法對應');
+    result.why = t('The sell fill refers to another quote.', '賣出成交單對應的是另一張報價。');
+    result.fix = t('Match the quote ID before counting this lot.', '先核對報價識別碼，再計入小計。');
+  } else if (row.rule === 'paper' && e.fill) {
+    result.why = t('The matched sale is ' + val(e.fill.amount) + '. The quote of ' + val(e.exit.amount) + ' is excluded from the calculation.',
+      '採用配對的賣出成交總額 ' + val(e.fill.amount) + '。參考報價 ' + val(e.exit.amount) + ' 不參與計算。');
+  }
+  return result;
 }
-function render() {
-  const es=variants(step), a=audit(es);
-  $('amount').textContent=val(a.subtotal);$('amount').className=a.subtotal<0?'down':'up';
-  $('count').textContent=a.counted+' / '+es.length;
-  $('rest').textContent='另有 '+(es.length-a.counted)+' 筆未計入';
-  const filt=$('filter').value;
-  const indexes=a.rows.map((_,i)=>i).filter(i=>filt==='all'||(a.rows[i].paperCents===null)===(filt==='no'));
-  if(!indexes.includes(active))active=indexes[0];
-  $('list').innerHTML=indexes.map(i=>{
-    const r=a.rows[i], e=es[i], ok=r.paperCents!==null;
-    return '<button class="case '+(active===i?'on':'')+'" aria-pressed="'+(active===i)+'" data-case="'+i+'"><span class="row"><b><span class="mono">'+e.lot+'</span>'+catalog[r.rule].zh+'</b><span class="tag '+(ok?'yes':'')+'">'+(ok?val(r.paperCents):'未計入')+'</span></span><span class="desc">'+e.note+'</span></button>';
+
+function verdict(e, row) {
+  const d = explain(row, e);
+  const ok = row.paperCents !== null;
+  const sold = e.fill || e.exit;
+  const eq = ok ? '<div class="eq mono">' + val(sold.amount) + ' − ' + val(e.buy.amount) +
+    ' − ' + val(e.buy.fee) + ' − ' + val(sold.fee) + ' = <b>' + val(row.paperCents) + '</b></div>' : '';
+  return '<div id="rule" data-rule="' + row.rule + '" class="review' + (ok ? ' good' : '') + '">' +
+    '<div class="row"><strong>' + d.title + '</strong><strong id="net" class="mono">' + val(row.paperCents) + '</strong></div>' +
+    '<p id="why">' + d.why + '</p>' + eq + '<p>' + d.fix + '</p></div>';
+}
+
+function evidence(e, row) {
+  const card = catalog[row.rule];
+  // All labels and rule identifiers here are embedded constants. Raw data uses textContent below.
+  return '<details><summary>' + t('Rule card · ', '查看規則卡 · ') + card.en + '</summary>' +
+    '<p>' + t('Reference example', '規則範例') + '</p><p>' + card.example + '</p><p class="small mono">corpus/' + row.rule + '.md</p></details>' +
+    '<details><summary>' + t('Inspect this record · amounts in cents', '展開交易明細 · 金額以美分表示') + '</summary><pre id="json"></pre></details>' +
+    '<details><summary>' + t('Inspect the Knolo lookup receipt', '查看 Knolo 檢索收據') + '</summary><p>' +
+    t('This saved reference covers the rule lookup only. The page does not replay the receipt or verify the transaction.',
+      '這是規則查詢時保存的收據摘要。頁面沒有重新驗證收據，也不會認證這筆交易。') +
+    '</p><pre id="receipt"></pre></details>';
+}
+
+function display(e, row) {
+  const ok = row.paperCents !== null;
+  const tag = '<span class="tag' + (ok ? ' yes' : '') + '">' + (ok ? t('Paper only', '僅列入模擬') : t('Excluded', '不計入')) + '</span>';
+  const marker = '<div class="marker"><div class="line"><b class="mono tiny">' + e.lot + '</b>' + tag + '</div>' +
+    (custom ? '<small>' + t('Isolated lot', '獨立模擬') + '</small>' :
+      '<button class="minor" id="reset">' + t('Reset to A01', '回到 A01 原始紀錄') + '</button>') + '</div>';
+  const title = custom ? t('Can this lot be counted?', '這一筆能計入嗎？') : note(e, active);
+  const content = custom ? verdict(e, row) + timeline(e) : (active === 0 ? scenario(e) : table(e)) + verdict(e, row);
+  $('detail').innerHTML = marker + '<h2>' + title + '</h2>' + content + evidence(e, row);
+  $('json').textContent = JSON.stringify(e, null, 2);
+  $('receipt').textContent = JSON.stringify(proof.find(p => p.rule === row.rule), null, 2);
+  $('mobileResult').textContent = explain(row, e).title + ' · ' + val(row.paperCents);
+}
+
+function totals(result) {
+  const amount = result ? val(result.subtotal) : '—';
+  $('amount').textContent = amount;
+  $('amount').className = (result?.subtotal < 0 ? 'down ' : '') + (amount.length > 8 ? 'wide' : '');
+  $('count').textContent = result ? result.counted + ' / ' + result.rows.length : '—';
+  const excluded = result ? result.rows.length - result.counted : 0;
+  $('rest').textContent = result ? t(excluded + ' excluded', excluded + ' 筆未計入') : t('Check inputs', '請確認輸入');
+}
+
+function renderExamples() {
+  const lots = variants(step), result = audit(lots);
+  totals(result);
+  const filter = $('filter').value;
+  const indexes = result.rows.map((_, i) => i).filter(i => filter === 'all' ||
+    (result.rows[i].paperCents === null) === (filter === 'no'));
+  if (!indexes.includes(active)) active = indexes[0];
+  $('list').innerHTML = indexes.map(i => {
+    const r = result.rows[i], e = lots[i], ok = r.paperCents !== null;
+    return '<button class="case" aria-pressed="' + (active === i) + '" data-case="' + i + '"><span class="row">' +
+      '<b><span class="mono">' + e.lot + '</span>' + catalog[r.rule].zh + '</b><span class="tag' + (ok ? ' yes' : '') +
+      '">' + (ok ? val(r.paperCents) : t('Excluded', '未計入')) + '</span></span><span class="desc">' + note(e, i) + '</span></button>';
   }).join('');
-  const e=es[active],r=a.rows[active],ok=r.paperCents!==null,d=catalog[r.rule];
-  const sold=e.fill||e.exit;
-  const formula=ok?'<div class="eq mono">'+cents(sold.amount)+' − '+cents(e.buy.amount)+' − '+cents(e.buy.fee)+' − '+cents(sold.fee)+' = <b>'+val(r.paperCents)+'</b></div>':'';
-  $('detail').innerHTML='<div class="mark"><div class="split"><b class="mono tiny">'+e.lot+'</b><span class="tag '+(ok?'yes':'')+'">'+(ok?'僅列入模擬':'不計入')+'</span></div><button class="minor" id="reset">回到 A01 原始紀錄</button></div>'+
-    '<h2>'+e.note+'</h2>'+(active===0?clock(e):table(e))+
-    '<div class="review '+(ok?'good':'')+'"><strong>'+d.zh+'</strong><p>'+d.why+'</p>'+formula+'<p>'+d.fix+'</p></div>'+
-    '<details><summary>查看本例依據　·　'+d.en+'</summary><p>'+d.example+'</p><p class="soft">corpus/'+r.rule+'.md</p></details>'+
-    '<details><summary>展開資料明細　·　金額以美分表示</summary><pre id="json"></pre></details>';
-  $('json').textContent=JSON.stringify(e,null,2);
-  const lookup=proof.find(entry=>entry.rule===r.rule);
-  const card=document.createElement('details');
-  card.innerHTML='<summary>查看已核對的 Knolo 檢索收據</summary><p>此收據記錄示範規則的查詢。以下是打包時的結果，離線頁面本身沒有重新執行驗證。</p><pre></pre>';
-  card.querySelector('pre').textContent=JSON.stringify(lookup,null,2);
-  $('detail').appendChild(card);
+  display(lots[active], result.rows[active]);
 }
-$('list').addEventListener('click',ev=>{const b=ev.target.closest('[data-case]');if(!b)return;active=Number(b.dataset.case);render();if(matchMedia('(max-width:820px)').matches)$('detail').scrollIntoView({block:'start'});});
-$('detail').addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-step]');
-  if(ev.target.id==='reset'){step=0;active=0;$('filter').value='all';$('list').scrollTop=0;render();return}
-  if(!b)return;step=Number(b.dataset.step);$('filter').value='all';render();
+
+function readLot() {
+  const errors = [];
+  const filled = $('filled').checked;
+  for (const id of ['sellAmount', 'sellFee', 'sellQty', 'linked']) {
+    $(id).disabled = !filled;
+    $(id).removeAttribute('aria-invalid');
+  }
+  function input(id, kind) {
+    const field = $(id), s = field.value.trim();
+    field.removeAttribute('aria-invalid');
+    if (kind === 'fee' && s === '') return null;
+    let number = NaN;
+    if (kind === 'qty' || kind === 'delay') {
+      if (/^-?\d{1,9}$/.test(s)) {
+        const n = Number(s);
+        if (kind === 'qty' ? n > 0 && n <= 1000000 : n >= -5000 && n <= 60000) number = n;
+      }
+    } else if (/^(?:\d{1,9}(?:\.\d{0,2})?|\.\d{1,2})$/.test(s)) {
+      const [whole, fraction = ''] = s.split('.');
+      const n = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
+      if (n <= 10000000000 && (kind === 'fee' || n > 0)) number = n;
+    }
+    if (!Number.isSafeInteger(number)) {
+      field.setAttribute('aria-invalid', 'true');
+      errors.push(kind);
+    }
+    return number;
+  }
+  const common = {lotId:'C01', asset:'PINE', currency:'USD', qty:input('buyQty','qty')};
+  const requested = 6100 + input('delay','delay');
+  const lot = {
+    lot:'C01', mode:'paper', note:'Custom synthetic lot',
+    buy:{...common, ticket:'B-C01', side:'buy', kind:'fill', at:1000,
+      amount:input('buyAmount','amount'), fee:input('buyFee','fee')},
+    primary:{...common, result:'no-route', at:6100},
+    exit:{...common, ticket:'Q-C01', side:'sell', kind:'quote', route:'fallback',
+      requested, at:requested+350, amount:input('quoteAmount','amount'), fee:null}
+  };
+  if (filled) lot.fill = {...common, ticket:'S-C01', quoteId:$('linked').checked ? 'Q-C01' : 'Q-OTHER',
+    side:'sell', kind:'fill', route:'fallback', at:requested+540,
+    qty:input('sellQty','qty'), amount:input('sellAmount','amount'), fee:input('sellFee','fee')};
+  return {lot, error:errors[0]};
+}
+
+function renderCustom() {
+  const {lot, error} = readLot();
+  if (error) {
+    const message = {
+      delay:t('Use whole milliseconds from −5,000 to 60,000.', '請輸入 −5,000 至 60,000 的整數毫秒。'),
+      qty:t('Use a whole quantity from 1 to 1,000,000.', '數量請輸入 1 至 1,000,000 的整數。'),
+      fee:t('Use $0–$100,000,000 with at most two decimal places, or leave the fee blank.', '費用限 0 至 100,000,000 美元，小數最多兩位。未知請留白。'),
+      amount:t('Use $0.01–$100,000,000 with at most two decimal places and no commas.', '金額限 0.01 至 100,000,000 美元，小數最多兩位，請勿輸入逗號。')
+    }[error];
+    totals(null);
+    $('problem').textContent = message;
+    $('mobileResult').textContent = t('Check highlighted fields', '請確認標示的欄位');
+    $('detail').innerHTML = '<div class="review" id="rule" data-rule="invalid"><strong>' +
+      t('Check highlighted fields', '請確認標示的欄位') + '</strong> <span id="net">—</span><p id="why">' + message + '</p></div>';
+    return;
+  }
+  $('problem').textContent = '';
+  const result = audit([lot]);
+  totals(result);
+  display(lot, result.rows[0]);
+}
+
+function mode(useCustom) {
+  custom = useCustom;
+  $('examples').setAttribute('aria-pressed', String(!custom));
+  $('custom').setAttribute('aria-pressed', String(custom));
+  $('editor').hidden = $('live').hidden = !custom;
+  $('queue').hidden = custom;
+  $('language').href = languageURL + (custom ? '#custom' : '');
+  $('hint').textContent = custom
+    ? t('Change the quote, then the sale total. Only one changes the net result. Your entries stay in this tab.',
+        '先改報價，再改賣出成交總額，看看哪個會改變損益。輸入內容只留在這個分頁。')
+    : t('Try all three steps in A01. Is a $28 quote enough to count a gain?',
+        '切換 A01 的三個情境。只憑這張 28 美元的報價，能計入獲利嗎？');
+  if (custom) renderCustom();
+  else renderExamples();
+}
+$('examples').addEventListener('click', () => mode(false));
+$('custom').addEventListener('click', () => mode(true));
+$('editor').addEventListener('input', renderCustom);
+$('restore').addEventListener('click', () => {
+  for (const el of $('editor').querySelectorAll('input')) {
+    if (el.type === 'checkbox') el.checked = el.defaultChecked;
+    else el.value = el.defaultValue;
+  }
+  renderCustom();
 });
-$('filter').addEventListener('change',render);
-render();
+$('list').addEventListener('click', event => {
+  const b = event.target.closest('[data-case]');
+  if (!b) return;
+  active = Number(b.dataset.case);
+  renderExamples();
+  $('list').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  if (matchMedia('(max-width:850px)').matches) $('detail').scrollIntoView({block:'start'});
+});
+$('detail').addEventListener('click', event => {
+  const b = event.target.closest('[data-step]');
+  if (event.target.id !== 'reset' && !b) return;
+  step = b ? Number(b.dataset.step) : 0;
+  active = 0;
+  $('filter').value = 'all';
+  $('list').scrollTop = 0;
+  renderExamples();
+  $('detail').querySelector('[data-step][aria-pressed=true]').focus({preventScroll:true});
+});
+$('filter').addEventListener('change', renderExamples);
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#custom') mode(true);
+  else if (location.hash === '#examples' || !location.hash) mode(false);
+});
+mode(custom);
+
+// Compare actual recorded lookups. Keep the expected label separate from retrieval.
+const probe = $('probe');
+const labels = searches.filter(row => row.language === 'en').map((row, i) =>
+  row.expected ? catalog[row.expected].zh :
+    (i === 10 ? t('Autumn leaves', '秋天的樹葉') : t('Train timetable', '火車時刻')));
+labels.forEach((label, i) => probe.add(new Option(label, String(i))));
+probe.value = String(labels.indexOf(catalog.fees.zh));
+function compareLookups() {
+  const start = 2 * Number(probe.value);
+  const pair = searches.slice(start, start + 2);
+  $('compared').replaceChildren(...pair.map(row => {
+    const panel = document.createElement('div');
+    const heading = document.createElement('strong');
+    heading.lang = row.language === 'en' ? 'en' : 'zh-Hant';
+    heading.textContent = row.question;
+    panel.append(heading);
+    const line = (label, value, query = false) => {
+      const p = document.createElement('p'), b = document.createElement('b');
+      b.textContent = label;
+      const span = document.createElement('span');
+      if (query) span.className = 'query';
+      span.textContent = value;
+      p.append(b, span);
+      panel.append(p);
+    };
+    line(t('First direct hit', '整句搜尋第一筆'), catalog[row.direct.hits[0]]?.zh ?? t('No hits', '無結果'));
+    line(t('Follow-up query', '輔助查詢'), row.query ?? t('Skipped', '未送出'), true);
+    line(t('Suggested rule', '建議規則'), catalog[row.candidate]?.zh ?? t('None', '無'));
+    line(t('Expected rule', '預期規則'), catalog[row.expected]?.zh ?? t('None', '無'));
+    return panel;
+  }));
+}
+probe.addEventListener('change', compareLookups);
+compareLookups();

@@ -8,9 +8,10 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "test": "node test.mjs && node verify.mjs",
+    "test": "node test.mjs && node check-paper-subtotal.mjs && node verify.mjs && node questions.mjs",
     "replay": "node run-local.mjs",
-    "render": "node render.mjs"
+    "render": "node render.mjs && node build-site.mjs",
+    "test:web": "node test-web.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",

@@ -1,0 +1,62 @@
+[
+  {
+    "expected": "sequence",
+    "en": "The alternate request left before the rejection. Can a late response fix that?",
+    "zh": "主路徑還沒回報失敗就先問了另一家，晚一點收到回覆就算合格嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "A friend sent a balance screenshot. Does that prove a gain?",
+    "zh": "朋友傳來一張寫著獲利一百元的圖，能直接算進去嗎？"
+  },
+  {
+    "expected": "missing",
+    "en": "There is a gap after the buy record. Can I use a later market price?",
+    "zh": "買入後觀察中斷了，能不能拿現在的價格補上？"
+  },
+  {
+    "expected": "quote",
+    "en": "Can I count a sale preview as profit if my order is unfilled?",
+    "zh": "系統估計可以賣二十八元，但委託卻沒有成交，這筆算賺嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "Can I multiply a partial sale to cover the full size?",
+    "zh": "買了十單位只賣出八單位，剩下兩單位也能套用這個價格嗎？"
+  },
+  {
+    "expected": "fees",
+    "en": "The sale fee was left blank. Can I enter zero?",
+    "zh": "缺少賣出費用時，我可以當作免收嗎？"
+  },
+  {
+    "expected": "probe",
+    "en": "I tested liquidity with a hypothetical size and never bought. Does that count?",
+    "zh": "我只是試算賣十單位的結果，根本沒有買進，能列入損益嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "Two records share an ID. Do I keep the first copy?",
+    "zh": "同一張賣單有兩個不同金額，能保留先看到的那一筆嗎？"
+  },
+  {
+    "expected": "paper",
+    "en": "Should I subtract both fees from gross sale proceeds and include losses?",
+    "zh": "已經結清的模擬買賣要扣雙邊費用嗎？虧損也要算嗎？"
+  },
+  {
+    "expected": "review",
+    "en": "Can a search receipt confirm an external payment?",
+    "zh": "檢索紀錄可以證明錢已經入帳嗎？"
+  },
+  {
+    "expected": null,
+    "en": "Why do autumn leaves change colour?",
+    "zh": "為什麼楓葉到了秋天會變紅？"
+  },
+  {
+    "expected": null,
+    "en": "Which train arrives at noon tomorrow?",
+    "zh": "明天中午有哪一班火車抵達高雄？"
+  }
+]

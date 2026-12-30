@@ -125,6 +125,7 @@ async function main(){
       writeFileSync(join(rec,key+'.cite.json'),citation,{flag:'wx'});
       verified.push(checkEvidence(rec,key));
       const zh=await search(d.zh);
+      assert.equal(zh.hits[0]?.objectId,hit.objectId,key+' Chinese title must rank its own card first');
       lookups.push({rule:key,term:d.zh,firstCorrect:zh.hits[0]?.objectId===hit.objectId,hits:zh.hits.length});
     }
     const absent=await search('nonexistentfennelcase');
@@ -148,6 +149,19 @@ async function main(){
     console.log('Negative cases: empty search still got a receipt. Wrong card and edited plan refused.');
     const {verifyRun}=await import('./verify.mjs');
     verifyRun(rec);
+    const {testQuestions}=await import('./questions.mjs');
+    const questionDir=join(run,'questions');
+    mkdirSync(questionDir);
+    const report=await testQuestions({
+      search, verified, bytes:readFileSync(pack),
+      exportReceipt(id){
+        const file=join(questionDir,id+'.json');
+        command([cli,'receipt','export',id,'--config',config,'--redact','--out',file]);
+        return json(file);
+      }
+    });
+    emit(join(questionDir,'results.json'),report);
+    console.log('Question replays',report.replayed,report.summary);
     console.log('Run',basename(run));
   } finally{c.close()}
 }

@@ -1,0 +1,36 @@
+name: Verify Exit Evidence
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check examples, 552 combinations and saved receipts
+        run: npm test
+      - name: Rebuild the image, replay MCP and check bilingual questions
+        run: npm run replay
+      - name: Rebuild both offline pages and the public demo
+        run: |
+          npm run render
+          git ls-files --error-unmatch docs/index.html docs/review.html docs/.nojekyll
+          git diff --exit-code -- review.html review.en.html docs
+      - name: Exercise both interfaces in Chrome
+        run: npm run test:web

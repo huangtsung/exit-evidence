@@ -1,0 +1,450 @@
+{
+  "replayed": 44,
+  "summary": {
+    "en": {
+      "questions": 10,
+      "directTop1": 8,
+      "assistedUnique": 10,
+      "controls": 2,
+      "directControlHits": 1,
+      "withheld": 2
+    },
+    "zh": {
+      "questions": 10,
+      "directTop1": 0,
+      "assistedUnique": 10,
+      "controls": 2,
+      "directControlHits": 0,
+      "withheld": 2
+    }
+  },
+  "rows": [
+    {
+      "language": "en",
+      "question": "The alternate request left before the rejection. Can a late response fix that?",
+      "expected": "sequence",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "sequence",
+          "probe",
+          "review"
+        ]
+      },
+      "query": "alternate rejection",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "sequence"
+        ]
+      },
+      "candidate": "sequence"
+    },
+    {
+      "language": "zh",
+      "question": "主路徑還沒回報失敗就先問了另一家，晚一點收到回覆就算合格嗎？",
+      "expected": "sequence",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "主路徑還沒回報失敗",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "sequence"
+        ]
+      },
+      "candidate": "sequence"
+    },
+    {
+      "language": "en",
+      "question": "A friend sent a balance screenshot. Does that prove a gain?",
+      "expected": "screen",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "screen",
+          "sequence"
+        ]
+      },
+      "query": "balance screenshot",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "screen"
+        ]
+      },
+      "candidate": "screen"
+    },
+    {
+      "language": "zh",
+      "question": "朋友傳來一張寫著獲利一百元的圖，能直接算進去嗎？",
+      "expected": "screen",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "若只有一張寫著獲利",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "screen"
+        ]
+      },
+      "candidate": "screen"
+    },
+    {
+      "language": "en",
+      "question": "There is a gap after the buy record. Can I use a later market price?",
+      "expected": "missing",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "missing",
+          "paper",
+          "sequence"
+        ]
+      },
+      "query": "market price",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "missing"
+        ]
+      },
+      "candidate": "missing"
+    },
+    {
+      "language": "zh",
+      "question": "買入後觀察中斷了，能不能拿現在的價格補上？",
+      "expected": "missing",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "不補現在的價格",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "missing"
+        ]
+      },
+      "candidate": "missing"
+    },
+    {
+      "language": "en",
+      "question": "Can I count a sale preview as profit if my order is unfilled?",
+      "expected": "quote",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "quote",
+          "paper",
+          "duplicate"
+        ]
+      },
+      "query": "preview profit",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "quote"
+        ]
+      },
+      "candidate": "quote"
+    },
+    {
+      "language": "zh",
+      "question": "系統估計可以賣二十八元，但委託卻沒有成交，這筆算賺嗎？",
+      "expected": "quote",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "系統估計可以賣出多少",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "quote"
+        ]
+      },
+      "candidate": "quote"
+    },
+    {
+      "language": "en",
+      "question": "Can I multiply a partial sale to cover the full size?",
+      "expected": "match",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "match",
+          "paper",
+          "quote"
+        ]
+      },
+      "query": "multiply cover",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "match"
+        ]
+      },
+      "candidate": "match"
+    },
+    {
+      "language": "zh",
+      "question": "買了十單位只賣出八單位，剩下兩單位也能套用這個價格嗎？",
+      "expected": "match",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "只賣出八單位時",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "match"
+        ]
+      },
+      "candidate": "match"
+    },
+    {
+      "language": "en",
+      "question": "The sale fee was left blank. Can I enter zero?",
+      "expected": "fees",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "paper",
+          "quote",
+          "match"
+        ]
+      },
+      "query": "blank zero",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "fees"
+        ]
+      },
+      "candidate": "fees"
+    },
+    {
+      "language": "zh",
+      "question": "缺少賣出費用時，我可以當作免收嗎？",
+      "expected": "fees",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "缺少賣出費用時",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "fees"
+        ]
+      },
+      "candidate": "fees"
+    },
+    {
+      "language": "en",
+      "question": "I tested liquidity with a hypothetical size and never bought. Does that count?",
+      "expected": "probe",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "probe",
+          "paper",
+          "match"
+        ]
+      },
+      "query": "liquidity hypothetical",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "probe"
+        ]
+      },
+      "candidate": "probe"
+    },
+    {
+      "language": "zh",
+      "question": "我只是試算賣十單位的結果，根本沒有買進，能列入損益嗎？",
+      "expected": "probe",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "先試算賣十單位的結果",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "probe"
+        ]
+      },
+      "candidate": "probe"
+    },
+    {
+      "language": "en",
+      "question": "Two records share an ID. Do I keep the first copy?",
+      "expected": "duplicate",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "review",
+          "quote",
+          "duplicate"
+        ]
+      },
+      "query": "copy first",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "duplicate"
+        ]
+      },
+      "candidate": "duplicate"
+    },
+    {
+      "language": "zh",
+      "question": "同一張賣單有兩個不同金額，能保留先看到的那一筆嗎？",
+      "expected": "duplicate",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "同一張賣單分別寫",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "duplicate"
+        ]
+      },
+      "candidate": "duplicate"
+    },
+    {
+      "language": "en",
+      "question": "Should I subtract both fees from gross sale proceeds and include losses?",
+      "expected": "paper",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "paper",
+          "fees",
+          "quote"
+        ]
+      },
+      "query": "subtract both",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "paper"
+        ]
+      },
+      "candidate": "paper"
+    },
+    {
+      "language": "zh",
+      "question": "已經結清的模擬買賣要扣雙邊費用嗎？虧損也要算嗎？",
+      "expected": "paper",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "只計入已結清的模擬小計",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "paper"
+        ]
+      },
+      "candidate": "paper"
+    },
+    {
+      "language": "en",
+      "question": "Can a search receipt confirm an external payment?",
+      "expected": "review",
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "review"
+        ]
+      },
+      "query": "search receipt",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "review"
+        ]
+      },
+      "candidate": "review"
+    },
+    {
+      "language": "zh",
+      "question": "檢索紀錄可以證明錢已經入帳嗎？",
+      "expected": "review",
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": "檢索紀錄可以證明查了哪條規則",
+      "assisted": {
+        "match": "all",
+        "hits": [
+          "review"
+        ]
+      },
+      "candidate": "review"
+    },
+    {
+      "language": "en",
+      "question": "Why do autumn leaves change colour?",
+      "expected": null,
+      "direct": {
+        "match": "partial",
+        "hits": [
+          "missing"
+        ]
+      },
+      "query": null,
+      "assisted": null,
+      "candidate": null
+    },
+    {
+      "language": "zh",
+      "question": "為什麼楓葉到了秋天會變紅？",
+      "expected": null,
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": null,
+      "assisted": null,
+      "candidate": null
+    },
+    {
+      "language": "en",
+      "question": "Which train arrives at noon tomorrow?",
+      "expected": null,
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": null,
+      "assisted": null,
+      "candidate": null
+    },
+    {
+      "language": "zh",
+      "question": "明天中午有哪一班火車抵達高雄？",
+      "expected": null,
+      "direct": {
+        "match": "none",
+        "hits": []
+      },
+      "query": null,
+      "assisted": null,
+      "candidate": null
+    }
+  ]
+}

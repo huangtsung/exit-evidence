@@ -1,15 +1,21 @@
 # Exit Evidence
 
-**Can I count this gain?** A bilingual Knolo V5 knowledge pack and a paper-trade review exercise.
+[**Try the live demo**](https://huangtsung.github.io/exit-evidence/) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html) · [Change the numbers](https://huangtsung.github.io/exit-evidence/#custom) · [Compare saved searches](https://huangtsung.github.io/exit-evidence/#lookups) · [CI runs](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
 
-A second reviewer sees a simulated purchase at $20 and a possible exit at $28.
-The fallback was requested **400 ms before** the primary rejection. A plausible
-price has appeared in the wrong order. Even after the time is fixed, there is
-still no fill. Which records belong in the subtotal?
+**Can I count this gain?** A paper-trading assistant sees a $20 purchase and a $28 quote.
+The fallback request went out **400 ms before** the primary rejection. Fixing the
+time still leaves the lot open. This bilingual Knolo V5 pack lets a reviewer trace
+the search, check the rule and recompute the amount from synthetic records.
 
-Open [review.en.html](review.en.html) or [review.html](review.html) in a browser
-after downloading. Both work offline. In A01, try all three states and expand the
-receipt, the rule and the raw record. No service, sign-in, model or wallet is required.
+## Three things to try
+
+1. In **A01**, select **Timely quote**, then **Paper fill**. Expand the record and the saved lookup receipt to see which evidence changed.
+2. Under **Try your own numbers**, change the quoted total to $99. The single lot still shows +$7.50. Change the sale total to $18 and it becomes −$2.50. Clear the sale fee or unlink the sale and the lot drops out. Try offsets of 0, 1, 2,000 and 2,001 ms.
+3. In **Which rule came back?**, choose **Autumn leaves**. Why would a question about autumn retrieve a trading rule? [Inspect the counterexample and replay it](QUESTIONS.md).
+
+For offline use, download [review.en.html](review.en.html) and [review.html](review.html) to the same folder and open either one. The pages calculate locally and show saved search results. The command-line replay below runs Knolo. No sign-in, model or wallet is required.
+
+## What changes the subtotal?
 
 | A01 scenario | Reason | Closed subset | Cash |
 | --- | --- | ---: | ---: |
@@ -37,15 +43,19 @@ a scoped policy, without making claims about a particular trading venue.
 
 ## Check the supplied proof
 
-Tested on Windows x64 with Node 24.24.0. Install dependencies once in this
-directory with Node 24 and npm. The test and replay then work offline.
+Use Node 24 and npm. Install dependencies once. The test and replay then work offline.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
-node test.mjs
-node verify.mjs
-node run-local.mjs
+npm test
+npm run replay
 ```
+
+To run only the synthetic accounting checks, use `node test.mjs` and
+`node check-paper-subtotal.mjs` without installing dependencies. For browser
+checks, run `npm run render` and `npm run test:web` with Google Chrome installed.
+Set `CHROME_BIN` to its executable if it is not available as `google-chrome`.
+The [workflow](.github/workflows/verify.yml) also checks that the published HTML matches the source.
 
 To replay one saved query directly with the official CLI, run these from the project root.
 
@@ -86,7 +96,21 @@ The 13 constructed records exercised 10 rules. The check suite includes
 41 boundary and mutation cases, a swapped pair, a differing fill price and three
 A01 outcomes. All ten controlled English lookup keys returned the intended
 single card. Each of ten Chinese title queries returned the expected card first.
-These are exact lookups on a small curated set. Free-form retrieval accuracy is unmeasured.
+These are exact lookups on a small curated set.
+
+[A separate test](check-paper-subtotal.mjs) constructs 552 synthetic combinations
+from six timing labels, two purchase fees, and 46 sale states (no fill, or three
+amounts × three fee states × five links or matching conditions). It expects
+36 inclusions and 516 exclusions, including sales at a loss and unknown fees.
+The quoted amount stays fixed as the sale proceeds change.
+
+[The bilingual experiment](QUESTIONS.md) compares 24 natural-language prompts
+and 20 follow-up searches on the same image. Direct English queries put the
+expected rule first in 8/10 cases and Chinese queries in 0/10. An extractive
+helper produced the intended single full match in 10/10 for each language and
+abstained on four unrelated prompts. These are development fixtures. Performance
+on unseen questions is unknown. Fresh replay checks all 44 receipts and compares
+the ranked results with the [saved record](question-results.json).
 
 An unrelated query returned zero hits with a receipt. Altering a plan or image
 failed replay. A genuine paper-subtotal receipt passed replay alone and was
