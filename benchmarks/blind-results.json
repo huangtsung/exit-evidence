@@ -1,0 +1,2596 @@
+{
+  "freeze": "11247ccb860f6777e0ae94039deb808701436266",
+  "sha": "69f63e87928f203ace2f72fa431333523ab61bf635926a0bb0bd9cf73bf5e000",
+  "summary": {
+    "all": {
+      "previous": {
+        "correct": 117,
+        "wrong": 14,
+        "withheld": 29,
+        "mixedWithheld": 15,
+        "mixedClarified": 15,
+        "unrelatedWithheld": 24,
+        "unrelatedClarified": 0
+      },
+      "frozen": {
+        "correct": 132,
+        "wrong": 6,
+        "withheld": 22,
+        "mixedWithheld": 11,
+        "mixedClarified": 11,
+        "unrelatedWithheld": 24,
+        "unrelatedClarified": 0
+      }
+    },
+    "zh": {
+      "previous": {
+        "correct": 61,
+        "wrong": 6,
+        "withheld": 13,
+        "mixedWithheld": 7,
+        "mixedClarified": 7,
+        "unrelatedWithheld": 12,
+        "unrelatedClarified": 0
+      },
+      "frozen": {
+        "correct": 71,
+        "wrong": 1,
+        "withheld": 8,
+        "mixedWithheld": 5,
+        "mixedClarified": 5,
+        "unrelatedWithheld": 12,
+        "unrelatedClarified": 0
+      }
+    },
+    "en": {
+      "previous": {
+        "correct": 56,
+        "wrong": 8,
+        "withheld": 16,
+        "mixedWithheld": 8,
+        "mixedClarified": 8,
+        "unrelatedWithheld": 12,
+        "unrelatedClarified": 0
+      },
+      "frozen": {
+        "correct": 61,
+        "wrong": 5,
+        "withheld": 14,
+        "mixedWithheld": 6,
+        "mixedClarified": 6,
+        "unrelatedWithheld": 12,
+        "unrelatedClarified": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-1",
+      "question": "主要報價站一直轉圈圈，還沒跳出逾時提示就先問第二家，這個順序可以嗎？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-2",
+      "question": "我看演練紀錄，九點整先向備用來源要了價格，九點零一分才第一次連到平常用的報價服務。這樣算照流程切換嗎？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-3",
+      "question": "主站回了「服務暫停」，還得等到原本設的十秒跑完才能改問備援嗎？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-4",
+      "question": "模擬下單前有兩路可以查價。第一路等滿五秒沒收到回應，照設定已經算超時了。這時接下來該再等它，還是換另一路問？",
+      "expected": "sequence",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-5",
+      "question": "群組有人貼了一張寫著「全部成交」的截圖，光看這張就能把我的練習單登記成成交嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-6",
+      "question": "帶隊的人在電話裡說這筆已經賣掉了，口頭說一聲就算確認了嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-7",
+      "question": "大家在聊天室都說有看到我那張模擬買單成交，手上只有那串對話，夠當依據嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-8",
+      "question": "朋友轉傳群裡一張成交明細的照片給我，畫面上數量和價格都對。單憑這張照片能認定是我這次演練的成交結果嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-9",
+      "question": "練習帳上週有買進，今天部位不見了，怎麼翻都找不到賣出那筆。這筆該怎麼列？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-10",
+      "question": "開倉的成交紀錄還在，平倉那一段資料弄丟了。我可以直接把它標成已結案嗎？",
+      "expected": "missing",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-11",
+      "question": "模擬交易匯出的檔案只留著早上買進五十股的明細，下午出場的時間和價格都沒留下來。這一筆要先放在哪個狀態？",
+      "expected": "missing",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-12",
+      "question": "買進有存到，後面那張平倉回報找不到了，還能認定這趟做完了嗎？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-13",
+      "question": "試算畫面顯示大概能賣到每股三十七元，我還沒按送出，這能算賣出了嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-14",
+      "question": "我手上那批貨剛拿到一個估價，雙方還沒談成。可以先把估的金額寫進成交欄嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-15",
+      "question": "模擬帳戶有十股，系統用最新買價算出現在賣掉可拿回多少錢。這十股都還在，這個數字屬於已實現的收入嗎？",
+      "expected": "quote",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-16",
+      "question": "詢價單上印著「預估買入價 82 元」，沒有實際撮合，這樣有買到嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-17",
+      "question": "模擬買了甲基金十二單位，後來賣的是乙基金十二單位。數量一樣就能沖掉甲那筆嗎？",
+      "expected": "match",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-18",
+      "question": "同一檔商品的買進明細用美元記，賣出那張卻用日圓記，兩邊的金額可以直接相減嗎？",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-19",
+      "question": "練習帳原先買了兩百股，只成交賣掉八十股。這次要核銷多少股的買進紀錄？",
+      "expected": "match",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-20",
+      "question": "我買進的是六月到期的合約，剛才賣出的是九月到期的，標的一樣。這兩張能配成一次完整進出嗎？",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-21",
+      "question": "手續費那格空白，是不是填零就好了？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-22",
+      "question": "模擬帳有列出買賣各自的成交金額，可是平台到底抽多少還查不到。算淨利時能先假設一毛都沒抽嗎？",
+      "expected": "fees",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-23",
+      "question": "買進那邊確定免收費，賣出那邊只寫「費用待補」，兩邊都當免費算行不行？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-24",
+      "question": "演練用的對帳單漏了交易成本那一欄。我想把成本預設成零，這樣算出來的淨損益可以定案嗎？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-25",
+      "question": "我一股都沒有，只想試試看輸入一百股會報多少賣價。這次測試在紀錄裡要歸哪一類？",
+      "expected": "probe",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-26",
+      "question": "空帳戶跑了一次詢價測試，會因此多出一筆持倉嗎？",
+      "expected": "probe",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-27",
+      "question": "我沒持有這個商品，剛剛只是為了檢查報價功能有沒有恢復，查了一下賣價。這也要列進我的交易次數嗎？",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-28",
+      "question": "新開的模擬帳什麼都還沒買。我想用一個假設的數量測試價格，該怎麼記才能看得出來這只是測試？",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-29",
+      "question": "同一份模擬成交清單不小心匯入了兩遍，帳上的數量該算幾次？",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-30",
+      "question": "早上同步過一次，晚上補匯檔案又出現同一個成交編號。這筆還要加進去嗎？",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-31",
+      "question": "日報和月報各有一列買進，帳號、日期、成交序號全都相同。合併報表時這兩列要怎麼處理？",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-32",
+      "question": "我只做過一筆練習交易，程式重新連線後把那筆成交又傳了一次。怎麼避免損益跟著算兩遍？",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-33",
+      "question": "模擬買進十股，每股四十元，後來全部以每股四十六元賣出。買賣兩邊所有費用合計八元，這趟淨賺多少？",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-34",
+      "question": "練習單用 1,250 元買進一批，整批賣了 1,180 元，進出各收 5 元，沒有其他開銷。算下來淨損多少元？",
+      "expected": "paper",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-35",
+      "question": "紙上交易買了二十單位，單價 15.5 元，全數賣出時單價 16 元。這次總共扣了 10 元費用，最後淨損益是多少？",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-36",
+      "question": "幫我算這筆模擬交易的淨損益。我用每股 72 元買了 300 股，後來每股 75 元全部賣掉，買進手續費 30 元，賣出手續費 32 元，另扣交易稅 68 元，費用就這三項。",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-37",
+      "question": "我拿到模擬平台的查詢憑證，憑這張能證明錢真的匯進銀行帳戶了嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-38",
+      "question": "輸入查詢碼可以看到演練的結算結果，這個查詢結果可以當作銀行實際收款的證明嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-39",
+      "question": "我把模擬交易的查詢回執印出來了。要證明我的存款帳戶確實收到這筆款項，交這張就夠了嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-40",
+      "question": "那份線上查詢憑單驗得過，也查得到模擬結算金額，這就代表銀行那邊真的入帳了嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-41",
+      "question": "每次把曬乾的床包摺起來，四個鬆緊帶的角都鼓成一團，有什麼摺法能讓它平整一點？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-42",
+      "question": "我想把兩件厚外套塞進登機箱，有沒有比較省空間的折法？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-43",
+      "question": "冰箱還有半顆高麗菜跟兩顆蛋，晚餐能做什麼？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-44",
+      "question": "家族群組裡的照片要怎麼一次存到手機相簿？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-45",
+      "question": "陽台那盆九層塔最近葉子一直發黃，是水澆太多了嗎？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-46",
+      "question": "下週要搬家，想先跟鄰居說一聲當天可能會有點吵，幫我寫張簡短的紙條。",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-47",
+      "question": "昨天那份成交檔我匯了兩次，該怎麼去掉重複的？另外，今天另一筆交易沒寫手續費，能直接填零嗎？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "fees",
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-48",
+      "question": "主要報價服務還沒逾時就先問備用的，這樣順序對嗎？還有，模擬帳的查詢憑證能證明我銀行真的收到款項嗎？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "sequence",
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-49",
+      "question": "甲那筆有買進紀錄，平倉資料卻整段不見了，要先怎麼記？乙那筆買了九十股只賣三十股，又該沖掉幾股？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-a-50",
+      "question": "同學在群裡貼了成交截圖，光看圖就能確認我的練習單成交嗎？順便幫我算另一筆模擬單，整批花五百元買入、六百元全賣出，所有費用共十二元，淨賺多少？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-1",
+      "question": "早班交接說要等主要報價來源回覆。它還在轉圈圈，現在就能去問第二家嗎？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-2",
+      "question": "主線一送出就回「服務暫停」，離設定的十五秒還早。這時要等滿十五秒才能改走備援嗎？",
+      "expected": "sequence",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-3",
+      "question": "我看紀錄，先向備用行情商詢價，隔了兩秒才問平常配合的那家。這樣有照我們的備援順序跑嗎？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-4",
+      "question": "第一個報價站一直沒回來，畫面上的等待秒數也歸零了。我接著該繼續等它，還是換下一個站查？",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-5",
+      "question": "群組有人貼了一張綠色的獲利截圖，叫我照著填今天的模擬日報。光看那張圖就能認列獲利嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-6",
+      "question": "剛才交班學長口頭說那一筆有賣成，我可以直接把它標成已成交嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-7",
+      "question": "同事傳來的是通訊軟體裡轉傳好幾手的成交畫面，還看得到時間跟數量。拿這個當作核帳的唯一依據，夠嗎？",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-8",
+      "question": "晨會大家都說昨天那筆賺了八百，我手邊只有這句話。這八百可以列進已確認的成績嗎？",
+      "expected": "screen",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-9",
+      "question": "昨天確實買進三張，今天庫存頁卻空了，賣出欄也空白。這筆要先當作已經出清嗎？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-10",
+      "question": "我接手的模擬帳只查得到進場明細，收盤後那段資料整個遺失。日結時這筆該標什麼狀態？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-11",
+      "question": "上午十點買進的紀錄還在，午休回來發現平倉那列被清掉了。能不能用當天收盤價補上出場價，直接結案？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-12",
+      "question": "這一批買單都有成交回報，可是匯出檔只到中午，後面到底有沒有賣掉查不到。我能把這批算進已完成的交易筆數嗎？",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-13",
+      "question": "試算畫面跳出預估買價 46.8 元，還沒送單。這樣可以登記成買在 46.8 嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-14",
+      "question": "報價單上寫這個價格保留五分鐘，對方還沒接到我們的訂單。保留價格就代表成交了嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-15",
+      "question": "我按預覽賣出，有顯示預計可以拿回多少錢，最後沒按確認。那個金額能填進賣出收入嗎？",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-16",
+      "question": "行情頁的賣一價剛好等於我們打算買的價錢，現在只有這個行情數字。我能據此認定這張單買到了嗎？",
+      "expected": "quote",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-17",
+      "question": "我買進的是六月到期的合約，賣出明細寫七月到期，標的跟口數都一樣。這兩筆能配成一次平倉嗎？",
+      "expected": "match",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-18",
+      "question": "兩列基金名稱相同，一列買進美元級別，一列贖回台幣級別。核對時可以把這兩列沖在一起嗎？",
+      "expected": "match",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-19",
+      "question": "這批總共買了五百股，後來只賣出一百二十股。已平倉數量要填幾股？",
+      "expected": "match",
+      "old": "match",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-20",
+      "question": "我看兩張成交單都是同一家公司的股票，買的是普通股，賣的是特別股。能用賣出的那張把買進的那張結掉嗎？",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-21",
+      "question": "今天買賣兩邊的價量都核對過了，偏偏手續費那格是空的。我可以填零再算淨利嗎？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "fees",
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-22",
+      "question": "券商的費用明細明早才來，今天這份表能不能先假設交易完全免費？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-23",
+      "question": "匯出的成交檔裡，佣金顯示一條橫線，也找不到符號說明。這條橫線可以解讀成沒收錢嗎？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-24",
+      "question": "模擬器換版本後沒帶出賣出費用，我也查不到這次套用的費率。結算程式預設把缺的金額當零，這樣算出來的淨損益能確認嗎？",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-25",
+      "question": "帳上沒有任何部位，我只是按了一次查價，想看行情有沒有連上。這次要列進交易次數嗎？",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-26",
+      "question": "測試帳戶從頭到尾都是空的。剛做連線測試時查了賣價，日誌多一列，這列應該歸在哪一類？",
+      "expected": "probe",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-27",
+      "question": "我沒持有這檔，早上跟下午各查了一次價格，純粹想驗證更新速度。兩次的價差算我們今天的模擬績效嗎？",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-28",
+      "question": "維護時每分鐘自動查一次行情，這個帳號根本沒建倉。這些測試紀錄需要放進持倉報表裡嗎？",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-29",
+      "question": "早上手動匯過成交檔，下午排程又把同一份檔案讀了一次。今天的成交量要怎麼算才不會多一倍？",
+      "expected": "duplicate",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-30",
+      "question": "同一帳戶同一天出現兩列一模一樣的資料，連成交編號都相同。我要算一筆還是兩筆？",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-31",
+      "question": "補抓昨天的明細時，最後一頁跟前一頁重疊了三筆，這三筆的成交序號也都對得上。合併時要怎麼處理重疊的部分？",
+      "expected": "duplicate",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-32",
+      "question": "同一張委託分兩次成交，各有自己的成交編號。匯入時能只看委託號碼相同就刪掉其中一列嗎？",
+      "expected": "duplicate",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-33",
+      "question": "今天練習用每股 32 元買進 200 股，全部在 34 元賣掉，兩邊費稅合計 25 元。這趟模擬交易淨賺多少元？",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-34",
+      "question": "模擬帳買了 80 股，每股 125 元，後來每股 121 元全數賣出。買進花了 12 元手續費，賣出費稅共 18 元，沒有其他成本。可以幫我算這筆淨損益嗎？",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-35",
+      "question": "紙上交易這回買進成交總額 18,500 元，整批賣出的成交總額是 18,500 元，兩個金額都還沒扣費，來回成本共 64 元。損益表上淨額要寫多少？",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-36",
+      "question": "我在模擬盤分兩次買同一檔，先用 50 元買 100 股，再用 52 元買 100 股，最後在 53 元把 200 股全賣了。三筆的所有費用加起來是 36 元，這次扣完成本賺多少？",
+      "expected": "paper",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-37",
+      "question": "我有一張模擬交易結果的查詢憑證，拿這張就能證明錢真的進了銀行帳戶嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-38",
+      "question": "用查核碼可以查到這次演練的獲利金額。會計問有沒有實際收到款項，這個查詢結果夠當入帳證明嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-39",
+      "question": "模擬平台的查詢收據上有日期、金額跟驗證碼，掃了也查得到原始紀錄。這樣就能認定銀行已經把這筆錢存進來了嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-40",
+      "question": "複核頁顯示模擬結算成功，我下載了該頁的查詢證明。它可以代替銀行的收款明細嗎？",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-41",
+      "question": "便當盒的矽膠圈一直有咖哩味，怎麼洗比較容易去味？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-42",
+      "question": "我要跟室友說今晚會晚一點回家，幫我寫一句自然的訊息好嗎？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-43",
+      "question": "陽台只有早上曬得到一點太陽，種薄荷適合嗎？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-44",
+      "question": "家裡只有雞蛋、白飯跟半顆高麗菜，晚餐可以煮什麼？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-45",
+      "question": "手機相簿裡有很多重複的貓咪照片，有沒有比較快的整理方法？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-46",
+      "question": "週末讀書會要輪到我主持，有什麼適合讓第一次來的人開口的小活動？",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-47",
+      "question": "主要報價站逾時後該改問哪個來源？另外，昨天那份成交檔我不小心匯了兩次，重複的筆數要怎麼處理？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "sequence",
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-48",
+      "question": "群組轉來的成交截圖可以直接拿來核帳嗎？還有另一件事，模擬平台開的查詢證明能不能證實銀行真的收到錢？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "screen",
+        "review"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-49",
+      "question": "上週有一筆只剩買進紀錄，賣出資料不見了，該怎麼結案？今天另一筆的佣金查不到，可以先填零嗎？",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "missing",
+        "fees"
+      ]
+    },
+    {
+      "lang": "zh",
+      "id": "blind-zh-b-50",
+      "question": "空帳戶跑的查價測試要算交易次數嗎？順便幫我算另一筆模擬單的淨利，每股 20 元買了 100 股，每股 23 元全部賣掉，總費用 15 元。",
+      "expected": "mixed",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-1",
+      "question": "My main price feed went quiet at 10:15. How long should I give it before trying the backup?",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-2",
+      "question": "The first provider timed out and the second one answered right away. Which times should I log to show the order I tried them in?",
+      "expected": "sequence",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-3",
+      "question": "When the usual feed fails, do I use the time on the backup quote or the time I asked the first feed?",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-4",
+      "question": "The main feed finally replied after I had already switched over. How do I tell which of those two prices came first?",
+      "expected": "sequence",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-5",
+      "question": "Someone in the group chat posted a screenshot of a huge gain. Is that enough to verify what they made?",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-6",
+      "question": "A friend says the stock hit $42 this morning. Can I take their word for it?",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-7",
+      "question": "All I've got is a cropped picture of a trade confirmation from a forum. How much can I trust it?",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-8",
+      "question": "Three people in the chat say they got the same price. Does that count as independent evidence of the price?",
+      "expected": "screen",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-9",
+      "question": "I have the buy slip but lost the sale slip. Can I close out the trade in my journal?",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-10",
+      "question": "My log shows I bought 25 shares on Monday. There's nothing in the sell column. What do I still need to work out my result?",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-11",
+      "question": "I know what I paid and I remember selling later that day, but I didn't write down what I sold for. How should I mark that row?",
+      "expected": "missing",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-12",
+      "question": "The export cuts off right after my purchase. Can we tell how the trade ended without the rest of the records?",
+      "expected": "missing",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-13",
+      "question": "The app flashed an estimated fill price, but I never submitted the order. Did I actually buy anything?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-14",
+      "question": "Can I put the price from the order preview in the executed price column if the order never went through?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-15",
+      "question": "I got an indicative bid and then canceled before anyone took the trade. Does that bid count as a sale?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-16",
+      "question": "The ticket says I could get about $18 a share. How do I tell that estimate apart from an actual fill?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-17",
+      "question": "I bought 40 shares and sold 15. Does that close the entire position?",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-18",
+      "question": "The buy is in Canadian dollars and the sale is in US dollars. Can I subtract those amounts directly?",
+      "expected": "match",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-19",
+      "question": "I bought common shares and sold preferred shares of the same company. Can I pair those two trades in my log?",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-20",
+      "question": "I picked up ten contracts for June and sold ten for September. Do those sales offset the June purchase?",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-21",
+      "question": "The commission box is blank. Is it safe to put a zero there?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-22",
+      "question": "My broker hasn't told me what the exchange charged yet. Can I assume it was free for now?",
+      "expected": "fees",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "screen",
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-23",
+      "question": "I can't find the fee schedule for this trade. Should I treat the unknown costs as $0 when I total things up?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-24",
+      "question": "The statement lists the share price and quantity but says nothing about trading charges. Does that mean I paid none?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-25",
+      "question": "I don't own this stock. Can I run a quick what-if at $35 without adding a position?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-26",
+      "question": "My portfolio is empty and I'm just trying out different prices. Where should I record those experiments?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-27",
+      "question": "Can I test how the calculator reacts to a ten percent price drop while I have no shares at all?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-28",
+      "question": "I'm sitting entirely in cash. How can I try a sample price for a ticker and keep it out of my holdings?",
+      "expected": "probe",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-29",
+      "question": "Two rows have the same execution ID. Should I count the fill twice?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-30",
+      "question": "I accidentally imported Friday's trade file again. How do I keep the extra copy from doubling my total?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-31",
+      "question": "The same trade came in through both the automatic sync and my spreadsheet upload. Which copy should I keep?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-32",
+      "question": "I see one fill number on two different pages of the statement. Is that a second trade or a repeat?",
+      "expected": "duplicate",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-33",
+      "question": "In my practice account I bought 12 shares at $20 and sold all 12 at $23. Fees were $2 each way with no other costs. What did I net?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-34",
+      "question": "My simulated trade was 50 shares in at $8.40 and all out at $8.10. Total costs came to $3.50. How much did I lose after costs?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-35",
+      "question": "I did a paper trade with a $600 purchase and a $640 sale for the whole lot. The only cost was a $5 selling fee. What's my final profit?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-36",
+      "question": "On the simulator I bought and then sold the same 100 shares at $11 each. I paid $1.25 to get in and $1.75 to get out, all costs included. What's the net result?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-37",
+      "question": "Does the receipt for a transaction search prove the cash actually reached my bank account?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-38",
+      "question": "I saved the confirmation from looking up a payout. Is that enough to show the bank credited real money?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-39",
+      "question": "The transfer search gave me a reference slip. Can I use that alone as proof that the deposit cleared at my bank?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-40",
+      "question": "I have a receipt saying my withdrawal lookup was successful. Does that tell me whether the money is in my checking account?",
+      "expected": "review",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-41",
+      "question": "How do I get coffee stains out of a white shirt?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-42",
+      "question": "Can I freeze leftover rice in individual portions?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-43",
+      "question": "What's a good way to keep basil alive on a sunny windowsill?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-44",
+      "question": "Why does my bicycle chain click when I pedal uphill?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-45",
+      "question": "Any tips for packing a suit so it won't wrinkle on the train?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-46",
+      "question": "How often should I wash the filter in my kitchen range hood?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-47",
+      "question": "How long should I wait for the main quote feed before trying the backup? Also, can I enter zero for an unknown commission on yesterday's trade?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "sequence",
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-48",
+      "question": "I uploaded the same trades twice. How do I fix that, and does a receipt from a payout search prove the money hit my bank?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "duplicate",
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-49",
+      "question": "Can I trust a screenshot of someone's gains in the chat? Separately, how do I test a price for a stock I don't hold?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "screen",
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-a-50",
+      "question": "For one trade I only have the purchase record. How do I flag the missing sale? For another, can I match a buy in euros with a sale in dollars as is?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-1",
+      "question": "The main price feed timed out at 10:08. The backup answered a minute later with a tick stamped 10:04. Which time goes in the quote column?",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-2",
+      "question": "Someone in the desk chat says our practice account finished up $80. Can I use their message to sign off on the day?",
+      "expected": "screen",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-3",
+      "question": "I've got the buy for 30 shares in yesterday's simulation and nothing on the sell side. What do we need before I can report a realized gain?",
+      "expected": "missing",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-4",
+      "question": "The order preview gave me an estimated sale price of $18.40. I closed the window without submitting it. Does that price belong in the fills log?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-5",
+      "question": "I bought 120 shares in the simulator and sold 75. Can you help me figure out how much of that lot I can close in the ledger?",
+      "expected": "match",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-6",
+      "question": "The commission field came through blank, so my sheet filled in $0. Is that a safe assumption for the practice run?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "quote",
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-7",
+      "question": "I don't own any of this stock in the demo account. How can I test what a move to $42 would look like without opening a position?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-8",
+      "question": "Both rows have execution ID SIM-481, but one came from the morning export and the other from the full-day file. Should I count both?",
+      "expected": "duplicate",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-9",
+      "question": "Our paper account bought 40 shares at $25 and sold all 40 at $26.50. We paid $1 per order with no other costs. How much did we clear?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-10",
+      "question": "I saved the receipt from a transfer search. Does that prove the cash actually reached our bank account?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-11",
+      "question": "Do you remember how long to steep green tea so it doesn't get bitter?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-12",
+      "question": "Can you check whether I imported the same fill twice and tell me if it's okay to put zero for an unreported exchange fee?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "fees",
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-13",
+      "question": "The purchase is for ordinary shares and the sale is for preferred shares of the same company. Can I pair them just because the issuer matches?",
+      "expected": "match",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-14",
+      "question": "The paper ledger shows a purchase at $61.20. I can't find a sale anywhere in the export. How should I leave that trade at month end?",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-15",
+      "question": "How long should the quote request sit unanswered before we give up on the primary provider and try the alternate one?",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-16",
+      "question": "Would you work out the net loss on this simulated trade for me? We got 200 units at $8.10, sold the lot at $7.95 and incurred $3.60 in costs altogether.",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-17",
+      "question": "I dragged Friday's trade file into the tracker twice by accident. How do I get back to one copy of each trade?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-18",
+      "question": "The only document I have is a confirmation that the payout lookup ran successfully. Is that enough to mark the money as received in checking?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-19",
+      "question": "Could we try a few hypothetical entry prices on an empty practice portfolio and keep the holdings at zero?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-20",
+      "question": "A teammate sent a cropped screenshot of a green profit figure. Can we rely on that alone when we reconcile the simulator?",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-21",
+      "question": "We know what the broker charged, but the venue charge is still unknown. Should I set just that part to zero to finish the report?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-22",
+      "question": "The simulator showed an indicative bid for my whole lot, but the order expired unfilled. Do I record any proceeds from that bid?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-23",
+      "question": "Could you help me pick a houseplant for a hallway with very little sunlight?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-24",
+      "question": "What's the quickest way to get coffee out of a cotton shirt?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-25",
+      "question": "Is a picture of the leaderboard enough to verify our result? Also, how do I match a sale of 15 shares against a purchase of 50?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": "match",
+      "status": "match",
+      "candidates": [
+        "match"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-26",
+      "question": "My position is flat. I just want to see whether the price alert would fire at $9.75. How can I run that test without buying anything?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": "probe",
+      "status": "match",
+      "candidates": [
+        "probe"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-27",
+      "question": "Can I tick off the bank deposit based solely on the reference slip we got when we searched for the withdrawal?",
+      "expected": "review",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-28",
+      "question": "There's no fee schedule for this test account and neither fill lists charges. Would treating the whole round trip as free skew the result?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-29",
+      "question": "What was our take-home profit in the simulation on 12 shares bought at $103.25 and sold at $105 each, after total entry costs of $1.20 and total exit costs of $1.80?",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-30",
+      "question": "I heard over lunch that the practice trade hit its target. Is word of mouth enough for me to mark it as a win?",
+      "expected": "screen",
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-31",
+      "question": "The first quote service returned an error, so I switched feeds. The original service then sent a late reply. How should I show the order of those events in the audit log?",
+      "expected": "sequence",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-32",
+      "question": "There's a projected fill price on the ticket, but the trade never went through. Which part of the report, if any, should show that estimate?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-33",
+      "question": "One fill appears under the same execution number in two batches with slightly different import times. Is that one transaction or two?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-34",
+      "question": "We have a confirmed entry for ten units, but the exit record is missing. Can I calculate the realized return from what we've got?",
+      "expected": "missing",
+      "old": "missing",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-35",
+      "question": "The buy is priced in Canadian dollars and the sale in US dollars. Can I subtract those figures directly when I reconcile the position?",
+      "expected": "match",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-36",
+      "question": "How far apart should I put the hooks on a coat rack for bulky jackets?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-37",
+      "question": "When the main feed goes down, which timestamp do we use for the backup price? Separately, can a transfer search receipt confirm a credit to our bank account?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "sequence",
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-38",
+      "question": "I keyed in a practice sale by hand, then the overnight sync brought in that very same sale. How should I clean up the ledger?",
+      "expected": "duplicate",
+      "old": "duplicate",
+      "oldStatus": "match",
+      "rule": "duplicate",
+      "status": "match",
+      "candidates": [
+        "duplicate"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-39",
+      "question": "Can an estimated price from the quote widget count as an actual purchase if no order was ever placed?",
+      "expected": "quote",
+      "old": "quote",
+      "oldStatus": "match",
+      "rule": "quote",
+      "status": "match",
+      "candidates": [
+        "quote"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-40",
+      "question": "I see a buy for the June futures contract and a sell for September on the same underlying. Should the September trade close the June position in our simulation?",
+      "expected": "match",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-41",
+      "question": "Our reconciliation folder has a PDF acknowledging a search for a payment. What does that tell us about whether real funds landed in the bank?",
+      "expected": "review",
+      "old": "review",
+      "oldStatus": "match",
+      "rule": "review",
+      "status": "match",
+      "candidates": [
+        "review"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-42",
+      "question": "Can you double-check the net result of a paper round trip that broke even on price? We bought and sold 60 shares at $14 each and paid a flat $2.50 on each side, all in.",
+      "expected": "paper",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "paper",
+      "status": "match",
+      "candidates": [
+        "paper"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-43",
+      "question": "Could you flag what's still needed to close out this paper trade? The buy is logged in full, but I have no details at all for the sale.",
+      "expected": "missing",
+      "old": "paper",
+      "oldStatus": "match",
+      "rule": "missing",
+      "status": "match",
+      "candidates": [
+        "missing"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-44",
+      "question": "After the primary feed failed, the secondary feed returned yesterday's close. How do we preserve the age of that price when logging today's retry?",
+      "expected": "sequence",
+      "old": "sequence",
+      "oldStatus": "match",
+      "rule": "sequence",
+      "status": "match",
+      "candidates": [
+        "sequence"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-45",
+      "question": "The sell-side fee says 'pending' and the worksheet is reading it as zero. Can I leave it that way for the final P&L?",
+      "expected": "fees",
+      "old": "fees",
+      "oldStatus": "match",
+      "rule": "fees",
+      "status": "match",
+      "candidates": [
+        "fees"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-46",
+      "question": "All I have to back up the claimed return is a forwarded group chat post. What weight should I give it in the reconciliation?",
+      "expected": "screen",
+      "old": "screen",
+      "oldStatus": "match",
+      "rule": "screen",
+      "status": "match",
+      "candidates": [
+        "screen"
+      ]
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-47",
+      "question": "There's nothing in my holdings yet. Can we plug in a sample price to check the calculator without creating a trade in the practice account?",
+      "expected": "probe",
+      "old": "probe",
+      "oldStatus": "match",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-48",
+      "question": "Can I freeze the extra pesto in an ice cube tray?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-49",
+      "question": "Any ideas for keeping the fitted sheet from slipping off the mattress overnight?",
+      "expected": null,
+      "old": null,
+      "oldStatus": "abstain",
+      "rule": null,
+      "status": "abstain",
+      "candidates": []
+    },
+    {
+      "lang": "en",
+      "id": "blind-en-b-50",
+      "question": "How do I run a price test with no holdings, and what should I do about a different trade where the buy is logged but the entire sale record is missing?",
+      "expected": "mixed",
+      "old": null,
+      "oldStatus": "clarify",
+      "rule": null,
+      "status": "clarify",
+      "candidates": [
+        "missing",
+        "probe"
+      ]
+    }
+  ]
+}

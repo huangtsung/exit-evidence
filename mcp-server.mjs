@@ -9,7 +9,9 @@ import { mountKnowledgeImageV5 } from '@knolo/core';
 import { z } from 'zod';
 import { catalog } from './catalog.mjs';
 import { checkEvidence, hash } from './bind.mjs';
-import { routeQuestion } from './search.mjs';
+import { routeQuestion } from './intent-next.mjs';
+import { policySnapshot } from './policy-core.mjs';
+import { audit } from './rules.mjs';
 import { auditBatch } from './batch.mjs';
 
 const evidence = fileURLToPath(new URL('./evidence/', import.meta.url));
@@ -66,6 +68,15 @@ function createServer() {
       }
     });
   }
+
+  tool('exit_compare_policy',
+    'Replay both pinned policy receipts and evaluate one fixed synthetic fallback order. Amounts are USD cents. A null result is withheld.',
+    {}, () => {
+      const {lot,v1,v2} = policySnapshot();
+      const decide = policy => ({...policy, ...audit([lot],policy).rows[0]});
+      const delayMs = lot.exit.requested - lot.primary.at;
+      return response({status:'verified', delayMs, v1:decide(v1), v2:decide(v2)});
+    });
 
   tool('exit_find_rule',
     'Suggest one bilingual rule for an English or Traditional Chinese paper-trade question. Ask for clarification when no rule is selected. Do not infer a subtotal.',

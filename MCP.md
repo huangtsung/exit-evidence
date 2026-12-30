@@ -4,7 +4,7 @@ A missing sale fee and an explicit zero mean different things. Ask for the rule,
 verify its source, then audit an eight-lot example through a real stdio connection.
 This local server uses the locked MCP SDK and Knolo Core, with no model or API key.
 
-## Try all three tools
+## Try all four tools
 
 In a checkout of this repository with Node 24, run the install once, then the demo.
 
@@ -14,13 +14,17 @@ node mcp-test.mjs --demo
 ```
 
 The demo starts [the server](mcp-server.mjs), negotiates MCP 2025-11-25, discovers
-the tools and calls all three. It asks **賣出手續費沒有填，可以算零嗎？**
+the tools and calls all four. It asks **賣出手續費沒有填，可以算零嗎？**
 The expected source is [Unknown costs](corpus/fees.md). The reported receipt
 covers the saved query `unknown fees`. An empty fee remains unknown.
 
 The [sample CSV](samples/lots.csv) produces three counted lots, five excluded
 and a subtotal of **−150 USD cents**. Row 3 breaks even (`0`). Row 4 lacks a
 fee and gets `null`. Neither amount represents a payment.
+
+In a separate example, the same 1,500 ms order yields 750 cents or a
+withheld result under [two verified policies](POLICY.md). To exercise
+all four calls through a real Codex app-server, see the [host check](HOST.md).
 
 ## Connect a host
 
@@ -52,6 +56,7 @@ with its model, even when this server runs locally.
 
 | Tool | Example arguments | What to do with the result |
 | --- | --- | --- |
+| `exit_compare_policy` | `{}` | Replay both pins for the fixed sample. Compare the two receipt IDs and differing results. Missing evidence blocks the entire comparison. |
 | `exit_find_rule` | `{"question":"The sale fee is missing. Can I assume zero?"}` | Read the matched bilingual card. On `clarify`, ask which issue matters. On `abstain`, withhold a suggestion. |
 | `exit_verify_rule` | `{"rule":"fees"}` | Check the saved lookup again and inspect the authorized text, object ID, query, citation digest and image pin. The schema enumerates ten allowed rule names. |
 | `exit_audit_batch` | `{"format":"json","input":"[{\"lot\":\"A01\",\"mode\":\"claim\",\"note\":\"Screenshot only\"}]"}` | This example returns `screen`, no counted lot and a null subtotal. For a full ledger, send the actual contents of [lots.json](samples/lots.json) or [lots.csv](samples/lots.csv) as a string. |
@@ -89,7 +94,7 @@ The second affected batch uses the missing-fee rule only on page two.
 ## 繁體中文快速試用
 
 在專案目錄以 Node 24 安裝鎖定版本的依賴，再執行 `node mcp-test.mjs --demo`。
-範例會用中文查詢「手續費沒填能當零嗎」，驗證規則原文，最後稽核八筆模擬交易。
+範例會用中文查詢「手續費沒填能當零嗎」，驗證規則原文，稽核八筆模擬交易，再用兩份已驗證的條款核對同一筆備援交易。
 三筆計入、五筆排除，小計為負 150 美分。明確打平顯示 0，無法計算則顯示 null。
 
 AI 工具只接受問題、規則代號或合成資料文字。請勿提供帳戶資料、真實對帳單或密碼。

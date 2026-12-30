@@ -139,7 +139,7 @@ input[type=checkbox]{height:20px;width:20px;accent-color:#116147;margin:0}
 }
 .intro{display:block;margin:21px 0 16px}
 .intro p{max-width:78ch}
-.modes{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0 0}
+.modes{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:15px 0 0}
 .modes button{padding:10px 5px;white-space:normal;scroll-margin-top:280px}
 textarea{display:block;width:100%;padding:13px 14px;border-radius:11px;font:16px/1.48 system-ui,"Microsoft JhengHei",sans-serif;resize:vertical;border:1px solid #b8ccc2;background:#fbfdf9;color:inherit;min-height:80px}
 textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
@@ -154,14 +154,40 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
 .toolbox .small,#batchPanel .small,#askPanel .small{margin:8px 0}
 .secondary{padding:7px 11px;border:1px solid #bad3c4;border-radius:9px;font-size:13px;background:white}
 .secondary:disabled{opacity:.55;cursor:default}
-#answer,#batchResults,#batchDetail{scroll-margin-top:12px}
+#answer,#batchResults,#batchDetail,#brokerResults{scroll-margin-top:12px}
 .secondary:hover,.example-list button:hover{background:#eaf5ed}
 .example-list{margin-top:16px}
 #benchmark{grid-column:1/-1;min-width:0}
 #benchmark .row{flex-wrap:wrap}
+#benchRounds{max-width:540px;margin:12px 0}
+#benchRounds button{min-width:0}
+#benchRounds button[aria-pressed=true]{background:var(--ink);color:white}
 #benchSelect{max-width:100%;min-width:0}
 #benchCase{overflow-wrap:anywhere;padding-top:12px}
 #benchCase .info-line{margin:7px 0}
+#benchBreakdown,#benchDecisions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+#benchBreakdown{margin:12px 0}
+#benchBreakdown>div,#benchDecisions>div{background:#f4f7f3;padding:10px 14px;border-radius:9px}
+#benchBreakdown p{font-size:14px;margin-top:6px}
+#benchBreakdown>div:only-child{grid-column:1/-1}
+#benchTry{margin-top:8px}
+#benchmark label{display:flex;align-items:center;gap:8px;font-size:14px}
+#brokerPanel [type=file]{width:100%;font-size:13px}
+#brokerPanel [type=file]::file-selector-button{padding:7px 9px;border:1px solid #bad3c4;color:#165041;border-radius:7px;background:#fafdfb;cursor:pointer}
+#policyDelay{display:block;width:100%;accent-color:var(--green);margin:12px 0;cursor:pointer}
+#policyReadout{font-size:24px;color:var(--green);font-weight:700;letter-spacing:-.04em}
+#policyPresets{gap:6px}
+#policyPresets button[aria-pressed=true]{background:#103e3a;border-color:#103e3a;color:white}
+#policyTable{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0;font-size:14px}
+#policyTable th,#policyTable td{padding:10px 5px;border-bottom:1px solid var(--line);text-align:right}
+#policyTable th:first-child{text-align:left;width:39%;font-weight:520;color:var(--light)}
+#policyTable [data-rule=paper]{color:var(--green);font-weight:700}
+#policyTable [data-rule=sequence]{color:#8c481c}
+#policyTable output{font-size:18px;font-weight:700}
+#policyEvidence .mono{font-size:13px}
+#policyEvents{padding:12px 0 0;border-top:1px solid var(--line);margin-top:14px}
+#policyEvents .row{font-size:14px;margin:6px 0}
+#policyEvents .row span:last-child{font-variant-numeric:tabular-nums}
 .example-list button{display:block;width:100%;padding:10px 4px;border-top:1px solid #e2eae4;text-align:left;font-weight:520;font-size:14px;color:var(--green)}
 .example-list button::before{content:'↗ ';font-family:system-ui}
 .question-text{margin:9px 0 17px;font-size:19px;font-weight:650;line-height:1.4;white-space:pre-wrap}
@@ -192,12 +218,17 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
 #batchPanel .batch-detail .small{margin:4px 0}
 .table-link{font-size:inherit;text-align:left}
 @media(max-width:850px){
-  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr))}
   .toolbox{padding:16px 14px}
   #askPanel .example-list{margin-top:10px}
   .example-list button{padding:7px 4px;font-size:13px}
 }
 @media(max-width:480px){
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #benchBreakdown,#benchDecisions{grid-template-columns:minmax(0,1fr);gap:6px}
+  #benchCase .info-line{margin:0}
+  #policyTable th,#policyTable td{font-size:12px;padding:9px 3px}
+  #policyTable output{font-size:16px}
   .batch-table{font-size:12px}
   .batch-table td,.batch-table th{padding:8px 3px}
   .batch-table th:last-child{width:30%}
@@ -215,9 +246,11 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
   <div><h1>[[Can I count this gain?|這筆獲利能算嗎？]]</h1>
   <p id="hint"></p></div>
   <div class="modes" role="group" aria-label="[[Choose an experiment|選擇操作方式]]">
-    <button id="examples" aria-controls="records">[[13 sample lots|13 筆範例]]</button><button id="custom" aria-controls="records">[[Try your own numbers|自訂交易]]</button>
+    <button id="examples" aria-controls="records">[[13 sample lots|13 筆範例]]</button><button id="custom" aria-controls="records">[[Edit one lot|自訂交易]]</button>
     <button id="ask" aria-controls="askPanel">[[Ask a question|用中英文提問]]</button>
     <button id="batch" aria-controls="batchPanel">[[Audit a batch|批次稽核]]</button>
+    <button id="broker" aria-controls="brokerPanel">[[Reconcile fills|成交對帳]]</button>
+    <button id="policy" aria-controls="policyPanel">[[Compare policies|比較政策]]</button>
   </div>
 </div>
 <section class="numbers" id="totals" aria-live="polite">
@@ -257,22 +290,29 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <label for="question">[[Ask in English or Chinese|請輸入中文或英文問題]]</label>
     <textarea id="question" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="askScope"></textarea>
     <div class="row"><button id="askGo" class="action">[[Find a rule|尋找規則]]</button><button id="clearAsk" class="minor">[[Clear|清空]]</button></div>
-    <p class="small" id="askScope">[[Try one question about a simulated trade. Use fictional details only.|每次針對一筆模擬交易問一個問題，請只使用虛構資料。]]</p>
+    <p class="small" id="askScope">[[Use fictional details only. This page uses the version frozen before round 2. The saved scores below remain unchanged.|僅使用虛構資料。本頁使用第二輪出題前鎖定的版本，下方保留兩輪原始成績。]]</p>
     <div class="example-list"><p class="small">[[Try an example|試試範例問題]]</p><div id="prompts"></div></div>
     <a class="minor" href="#lookups">[[See the earlier search experiment ↓|查看舊版檢索實驗 ↓]]</a>
   </aside>
   <article id="answer" aria-live="polite" aria-atomic="true"></article>
   <article id="benchmark">
-    <span class="kicker">[[BLIND TEST · FOURTH ROUND|全新盲測 · 第四輪]]</span>
-    <h2>[[14 → 71 correct cards out of 80|同一批 80 道交易題，答對 14 → 71 題]]</h2>
-    <p class="small">[[Across English and Chinese the new matcher chose 3 wrong cards and withheld 6. On 20 additional controls it withheld 19 times. Inspect the 50 English prompts below, or switch languages for their Chinese pairs.|中英文合計另有 3 題錯引、6 題未選。額外 20 題無關或混合問題中，19 題未自動選卡。下方可重跑 50 道中文題，切換語言可看對應英文題。]]</p>
+    <span class="kicker">[[TWO BLIND TESTS · 200 SYNTHETIC QUESTIONS EACH|兩輪盲測 · 每輪 200 題合成問句]]</span>
+    <h2>[[How often did the frozen versions find the right card?|凍結版本選對了幾張規則卡？]]</h2>
+    <p class="small">[[Each round uses a different set of 160 single-issue questions and 40 controls from four independent AI writers. English and Traditional Chinese each have 100 distinct prompts. Compare versions within one round.|每輪由四位獨立 AI 出題者提供 160 題單一問題與 40 題對照題。繁中和英文各有 100 道不同的題目。兩輪題目不同，請在同一輪內比較版本。]]</p>
+    <div class="tabs" id="benchRounds" role="group" aria-label="[[Choose a blind test|選擇盲測輪次]]">
+      <button id="benchRound2" aria-controls="benchBreakdown benchCase">[[Round 2 · New questions|第二輪 · 全新題組]]</button>
+      <button id="benchRound1" aria-controls="benchBreakdown benchCase">[[Round 1 · Original test|第一輪 · 原始題組]]</button>
+    </div>
+    <p id="benchContext" class="small" aria-live="polite"></p>
+    <div id="benchBreakdown"></div>
+    <p class="small">[[On single issues, a withheld answer counts as a miss. For controls, check whether the matcher avoided choosing a card and whether it asked for clarification.|單一問題未選卡也算失誤。對照題則分開檢查有沒有避免選卡，以及是否要求釐清。]]</p>
     <div class="row">
       <select id="benchSelect" aria-label="[[Held-out question|盲測問句]]"></select>
-      <label><input type="checkbox" id="benchMiss">[[ Show misses only| 只看失誤]]</label>
+      <label><input type="checkbox" id="benchMiss"><span id="benchMissLabel">[[Show misses only|只看失誤]]</span></label>
     </div>
     <div id="benchCase" aria-live="polite"></div>
-    <button class="secondary" id="benchTry">[[Try this question above ↑|把這題帶到上方重跑 ↑]]</button>
-    <p class="small">[[Synthetic questions by independent AI writers after the code freeze. These results measure rule selection on this set only. A correct receipt can still accompany the wrong suggestion.|程式鎖定後，由獨立的 AI 出題者設計模擬問句。結果僅反映這批題目的選卡表現。即使收據有效，推薦的規則也可能選錯。]]</p>
+    <button class="secondary" id="benchTry">[[Run the current version above ↑|用本頁版本重跑 ↑]]</button>
+    <p class="small">[[The filter includes wrong or withheld cards on single issues and any card chosen on a control. These scores describe this synthetic set only. A saved receipt may still refer to the wrong card.|篩選包含單一問題錯選或未選，以及對照題誤選。成績只反映這批合成問句的表現。有查詢收據仍可能選錯卡。]]</p>
   </article>
 </div>
 <div class="board" id="batchPanel" hidden>
@@ -289,6 +329,28 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <p class="small">[[The report includes lot IDs and decisions. It omits raw input and notes.|報告含交易識別碼和判定結果，省略原始輸入與備註。]]</p>
   </aside>
   <article id="batchResults" aria-live="polite" data-status="idle"></article>
+</div>
+/*BROKER*/
+<div class="board" id="policyPanel" hidden>
+  <aside class="toolbox">
+    <div class="kicker">[[A01 · SYNTHETIC FILL|A01 · 模擬成交]]</div>
+    <h2>[[When was the new quote requested?|何時發出備選報價請求？]]</h2>
+    <p class="small">[[Keep the same purchase, sale and fees. Move the request relative to the primary route’s rejection. The quote and fill move with it.|固定買入、賣出金額和費用。調整請求與主路徑失敗的時間差，報價和成交時間也會跟著移動。]]</p>
+    <div class="row"><label for="policyDelay">[[Request offset|請求時間差]]</label><output class="mono" id="policyReadout" for="policyDelay"></output></div>
+    <input type="range" id="policyDelay" min="-400" max="2500" step="1" value="1500" aria-describedby="policyRange">
+    <p class="small" id="policyRange">[[−400 to 2,500 ms · Use arrow keys for 1 ms steps.|−400 至 2,500 毫秒，可用方向鍵微調 1 毫秒。]]</p>
+    <div class="controls" id="policyPresets" role="group" aria-label="[[Try a timing boundary in milliseconds|測試時間邊界，單位毫秒]]"></div>
+    <div id="policyEvents"></div>
+    <button class="minor" id="policyReset">[[Restore the saved example|還原快照範例]]</button>
+  </aside>
+  <article>
+    <div class="kicker">[[SAME LOT · TWO RULE VERSIONS|同一筆交易 · 兩個規則版本]]</div>
+    <h2>[[Which deadline applies?|不同期限會改變判定嗎？]]</h2>
+    <div id="policyResults" aria-live="polite" aria-atomic="true"></div>
+    <h2>[[Knolo lookup evidence|Knolo 查詢證據]]</h2>
+    <p class="small">[[The page recalculates the lot from two saved policy snapshots. Changing the delay creates no receipt. Run <code>npm run replay</code> in the repository to verify the evidence.|網頁以兩份已存政策快照重新試算。調整時間不會產生新收據。要驗證證據，請在專案目錄執行 <code>npm run replay</code>。]]</p>
+    <div id="policyEvidence"></div>
+  </article>
 </div>
 <article id="lookups" aria-labelledby="probeHeading">
   <span class="kicker">[[EARLIER EXPERIMENT · 24 SAVED QUESTIONS|舊版檢索實驗 · 24 個已存問句]]</span>

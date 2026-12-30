@@ -20,6 +20,21 @@ function checkPage() {
   const zh = document.documentElement.lang.startsWith('zh');
   try {
     subtotal('-1.50');
+    const modes = ['examples','custom','ask','batch','broker','policy'];
+    const view = name => {
+      click(name);
+      for (const id of modes) {
+        expect(byId(id).getAttribute('aria-pressed') === String(id===name),'Unexpected active mode '+name);
+        const panel=byId(byId(id).getAttribute('aria-controls'));
+        const visible=id==='examples'||id==='custom' ? name==='examples'||name==='custom' : id===name;
+        expect(panel.hidden!==visible,'Unexpected panel visibility '+id);
+      }
+      expect(byId('totals').hidden===['ask','broker','policy'].includes(name),'Wrong totals visibility');
+      const fragment=name==='examples'?'':'#'+name;
+      expect(byId('language').hash===fragment,'Language link lost its view');
+      expect(document.documentElement.scrollWidth<=window.innerWidth+1,'Horizontal overflow in '+name);
+    };
+    expect(document.querySelectorAll('.modes button').length===modes.length,'Missing experiment');
     expect(byId('probe').options.length === 12, 'Missing question pairs');
     expect(text('compared').includes('blank zero') && text('compared').includes('缺少賣出費用時'), 'Missing paired fee lookups');
     byId('probe').value = '10';
@@ -34,7 +49,7 @@ function checkPage() {
       document.querySelector('[data-case="' + row.dataset.case + '"]').click();
       expect(text('detail').includes('qr_'), 'Missing lookup reference ' + row.dataset.case);
     }
-    click('custom');
+    view('custom');
     rule('paper'); subtotal('7.50');
     set('quoteAmount', '99.00'); subtotal('7.50');
     set('sellAmount', '18.00'); subtotal('-2.50');
@@ -59,19 +74,76 @@ function checkPage() {
     click('filled'); rule('quote'); subtotal('—');
     click('filled'); rule('paper'); subtotal('0.00');
     expect(byId('language').getAttribute('href').split('#')[0] === (zh ? 'index.html' : 'review.html'), 'Language URL');
-    click('ask');
-    expect(byId('benchSelect').options.length === 50,'Missing held-out items');
+    view('ask');
+    const snapshots=JSON.stringify([heldOut,heldOutAll,replication,replicationAll]);
+    const checkScores=(panel,rows)=>{
+      const single=rows.filter(r=>r.expected && r.expected!=='mixed');
+      expect(single.length===rows.length*0.8,'Wrong single-issue question count');
+      const checkNumbers=(key,expected)=>{
+        const row=panel.querySelector('[data-score="'+key+'"]');
+        const numbers=row.textContent.split(' · ').slice(1).join(' ').match(/\d+/g).map(Number);
+        expect(String(numbers)===String(expected),'Displayed score differs from rows '+key);
+      };
+      for (const [key,status] of [['old','oldStatus'],['rule','status']]) {
+        const right=single.filter(r=>r[key]===r.expected).length;
+        const wrong=single.filter(r=>r[key] && r[key]!==r.expected).length;
+        checkNumbers(key,[right,single.length,wrong,single.length-right-wrong]);
+        for (const [kind,target] of [['mixed','mixed'],['unrelated',null]]) {
+          const group=rows.filter(r=>r.expected===target);
+          const selected=group.filter(r=>r[key]).length;
+          const clarify=group.filter(r=>r[status]==='clarify').length;
+          checkNumbers(key+'-'+kind,[group.length-selected,group.length,clarify]);
+        }
+      }
+    };
+    const checkRound=(number,local,all)=>{
+      const scores=text('benchBreakdown');
+      const panels=byId('benchBreakdown').children;
+      const selector=byId('benchSelect');
+      const label='Round '+number;
+      expect(byId('benchmark').dataset.round===String(number),label+' not active');
+      expect(byId('benchRound'+number).getAttribute('aria-pressed')==='true' &&
+        byId('benchRound'+(3-number)).getAttribute('aria-pressed')==='false',label+' toggle state');
+      expect(byId('language').getAttribute('href')===(zh?'index.html':'review.html')+
+        (number===1?'#ask-round-1':'#ask'),label+' language link');
+      expect(local.length===100 && all.length===200 && selector.options.length===100,'Wrong round size');
+      expect(local.every(r=>r.lang===(zh?'zh':'en')),'Wrong language on '+label);
+      expect(panels.length===2 && !byId('benchMiss').checked,label+' retained stale state');
+      checkScores(panels[0],all);
+      checkScores(panels[1],local);
+      if (number===1) expect(['117/160','132/160','11/16','24/24',...(zh?['61/80','71/80','5/8']:['56/80','61/80','6/8'])]
+        .every(n=>scores.includes(n)),'Round 1 scores missing');
+      click('benchMiss');
+      const expectedMisses=local.flatMap((r,i)=>
+        ((r.expected===null||r.expected==='mixed') ? Boolean(r.rule) : r.expected!==r.rule) ? [i] : []);
+      if (number===1) expect(expectedMisses.length===(zh?12:21),'Wrong round 1 miss count');
+      expect(String([...selector.options].map(o=>Number(o.value)))===String(expectedMisses),label+' miss filter');
+      expect(byId('benchTry').disabled===(expectedMisses.length===0),'Empty filter did not disable rerun');
+      click('benchMiss');
+      for (const [i,row] of local.entries()) {
+        selector.value = String(i);
+        selector.dispatchEvent(new Event('change'));
+        expect(text('benchCase').includes(row.question),label+' wrong test question');
+        const saved=byId('benchCase').dataset;
+        const current=routeQuestion(row.question);
+        expect(saved.frozenRule===(row.rule||'') && saved.frozenStatus===row.status,'Historical result changed');
+        expect(saved.currentRule===(current.rule||'') && saved.currentStatus===current.status,'Wrong local suggestion');
+        if (number===2) expect(current.rule===row.rule && current.status===row.status,'Release differs from round 2 on '+row.id);
+        click('benchTry');
+        expect(byId('question').value===row.question && byId('answer').dataset.status===current.status &&
+          byId('answer').dataset.rule===(current.rule||''),'Different browser result for '+row.id);
+        expect(text('benchBreakdown')===scores,'Rerun overwrote frozen scores');
+      }
+    };
+    checkRound(2,replication,replicationAll);
+    const secondScores=text('benchBreakdown');
     click('benchMiss');
-    expect(byId('benchSelect').options.length === (zh?4:6),'Missing error examples');
-    click('benchMiss');
-    for (const [i,row] of heldOut.entries()) {
-      byId('benchSelect').value = String(i);
-      byId('benchSelect').dispatchEvent(new Event('change'));
-      expect(text('benchCase').includes(row.question),'Wrong test question');
-      click('benchTry');
-      expect(byId('question').value===row.question && byId('answer').dataset.status===row.status &&
-        byId('answer').dataset.rule===(row.rule||''),'Different browser result for '+row.id);
-    }
+    click('benchRound1');
+    checkRound(1,heldOut,heldOutAll);
+    click('benchRound2');
+    expect(text('benchBreakdown')===secondScores && text('benchCase').includes(replication[0].question),
+      'Round 2 was not restored');
+    expect(JSON.stringify([heldOut,heldOutAll,replication,replicationAll])===snapshots,'Modified frozen input');
     const ask = (prompt, status, key = '') => {
       set('question', prompt);
       click('askGo');
@@ -83,9 +155,22 @@ function checkPage() {
     ask(zh ? '賣出手續費沒有填，可以算零嗎？' : 'The sale fee is missing. Can I assume zero?', 'match','fees');
     ask(zh ? '我只有賣出報價，沒有成交，可以計入嗎？' : 'I have a sell quote but no fill. Can I count it?', 'match','quote');
     ask(zh ? '同一張賣單重複了，還缺手續費，能計入嗎？' : 'The trade ID appears twice and the fee is missing.', 'clarify');
+    expect(byId('factChoice').options.length===11,'Incomplete manual selector');
+    for (const key of Object.keys(catalog)) {
+      byId('factChoice').value=key;
+      byId('factChoice').dispatchEvent(new Event('change'));
+      expect(byId('manualCard').dataset.rule===key && text('manualCard').includes(catalog[key].q)
+        && text('manualCard').includes(proof.find(p=>p.rule===key).receiptId),'Wrong manual reference');
+      expect(byId('answer').dataset.status==='clarify' && !byId('answer').dataset.rule,'Manual edit affected routing');
+    }
+    const miss=replication.find(r=>r.rule && r.rule!==r.expected && r.expected==='paper');
+    ask(miss.question,'match',miss.rule);
+    byId('factChoice').value='paper';
+    byId('factChoice').dispatchEvent(new Event('change'));
+    expect(byId('manualCard').dataset.rule==='paper' && byId('answer').dataset.rule===miss.rule,'Correction lost the original');
     ask('<img alt="commission">', 'abstain');
     ask('Why do autumn leaves change colour?', 'abstain');
-    click('batch');
+    view('batch');
     for (const format of ['csv','json']) {
       byId('batchFormat').value = format;
       byId('batchFormat').dispatchEvent(new Event('change',{bubbles:true}));
@@ -107,6 +192,58 @@ function checkPage() {
       expect(byId('batchResults').dataset.status === 'error' && byId('downloadReport').disabled, 'Stale report');
       subtotal('—');
     }
+    view('broker');
+    const brokerOK = () => {
+      expect(byId('brokerResults').dataset.status==='balanced','Sample did not balance');
+      expect(['−$1.23','$27.70','$22.02','X01','X05','quantity mismatch','missing exit','qr_']
+        .every(s=>text('brokerResults').includes(s)),'Incomplete FIFO report');
+      expect(!byId('brokerSave').disabled,'Balanced report unavailable');
+    };
+    brokerOK();
+    click('brokerGap');
+    expect(byId('brokerResults').dataset.status==='review'&&text('brokerResults').includes('−$0.01')&&
+      text('brokerResults').includes('manual review')&&!text('brokerResults').includes('−$1.23'),'Cash gap ignored');
+    click('brokerMissing');
+    expect(byId('brokerResults').dataset.status==='review'&&text('brokerResults').includes('unknown fees')&&
+      !text('brokerResults').includes('−$1.23'),'Missing fee was counted');
+    click('brokerGood');
+    brokerOK();
+    set('brokerCash',byId('brokerCash').value.replace('1027.70','1027.69'));
+    expect(byId('brokerSave').disabled && byId('brokerResults').dataset.status==='idle','Stale broker report');
+    click('brokerRun');
+    expect(byId('brokerResults').dataset.status==='review','Edited cash input ignored');
+    set('brokerFills','<img src="invalid">');
+    click('brokerRun');
+    expect(!byId('brokerResults').querySelector('img'),'Unsafe broker input');
+    click('brokerClear');
+    expect(byId('brokerSave').disabled && !byId('brokerFills').value && !byId('brokerCash').value,'Failed to clear');
+    click('brokerGood');
+    view('policy');
+    const originalPolicy=JSON.stringify(policyData);
+    const checkPolicy = (first,second) => {
+      for(const [version,ok] of [['v1',first],['v2',second]]) {
+        expect(byId('policy-'+version).dataset.rule===(ok?'paper':'sequence'),'Bad timing rule '+version);
+        expect(text('policyNet-'+version)===(ok?'$7.50':'—'),'Bad result '+version);
+      }
+      expect(JSON.stringify(policyData)===originalPolicy,'Snapshot mutated');
+    };
+    expect(byId('policyDelay').value==='1500','Unexpected policy sample');
+    checkPolicy(true,false);
+    for(const v of [policyData.v1,policyData.v2])
+      expect([v.receiptId,v.stateRoot,v.bundleSha256,v.objectId,v.query,v.sha256].every(s=>
+        text('policyEvidence').includes(s)),'Missing policy evidence '+v.version);
+    for(const offset of [-400,0,1,1000,1001,1500,2000,2001,2500]) {
+      set('policyDelay',offset);
+      checkPolicy(offset>0 && offset<=2000,offset>0 && offset<=1000);
+    }
+    document.querySelector('#policyPresets [data-offset="1000"]').click();
+    checkPolicy(true,true);
+    click('policyReset');
+    checkPolicy(true,false);
+    view('broker');
+    brokerOK();
+    view('examples');
+    subtotal('-1.50');
     document.body.textContent = 'EXIT_UI_PASS';
   } catch (e) {
     document.body.textContent = 'EXIT_UI_FAIL ' + e.message;

@@ -1,10 +1,40 @@
 # Exit Evidence
 
-[**Ask a question**](https://huangtsung.github.io/exit-evidence/#ask) · [**Audit 8 lots**](https://huangtsung.github.io/exit-evidence/#batch) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html#ask) · [CI](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
+[**Compare policies**](https://huangtsung.github.io/exit-evidence/#policy) · [**Reconcile fills**](https://huangtsung.github.io/exit-evidence/#broker) · [**Ask a question**](https://huangtsung.github.io/exit-evidence/#ask) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html#policy) · [CI](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
 
 **Can I count this gain?** An agent sees a profit, a receipt and a missing fee.
 Exit Evidence helps it find a bilingual rule in a pinned Knolo V5 pack, verify
 the source and audit the synthetic trades independently. Everything runs locally.
+
+## Same order. Which rule did the agent read?
+
+[Open the policy comparison](https://huangtsung.github.io/exit-evidence/#policy).
+One paper order retries after **1,500 ms**. With a two-second window it
+contributes **+$7.50**. With one second it misses the deadline and the
+amount is **withheld**. Try 1,000 ms and then 1,001 ms.
+
+The Node demo replays two separate receipts for the same query, locates
+each authorized clause in the pinned V5 bytes and uses the returned value
+in the ledger. A missing or mismatched clause blocks the comparison.
+[Two pins and CLI proof](POLICY.md) · [Codex host check](HOST.md)
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run demo
+npm run broker
+```
+
+[Reconcile six executions](https://huangtsung.github.io/exit-evidence/#broker)
+across two days. The simulated cash balance rises by $27.70, yet realized
+FIFO P&L is **−$1.23** with two shares open. Change the ending cash by a
+cent or remove a commission to trigger review. The [two synthetic CSV files](BROKER.md)
+use a narrow teaching format. They contain no client records.
+
+**繁體中文**　[比較同一筆交易在兩份政策下的差異](https://huangtsung.github.io/exit-evidence/review.html#policy)，
+[核對兩天的分批成交和現金](https://huangtsung.github.io/exit-evidence/review.html#broker)，
+或[自己提問](https://huangtsung.github.io/exit-evidence/review.html#ask)。
+畫面展示留存的查詢結果。執行 `npm run replay` 可重建三份知識包並驗證收據。
+所有金額均為合成資料，收據無法證明銀行實際入帳。
 
 ## One missing number changes the result
 
@@ -20,13 +50,21 @@ the source and audit the synthetic trades independently. Everything runs locally
 
 ## What if the search picks the wrong rule?
 
-[Try the blind test](https://huangtsung.github.io/exit-evidence/#ask) and select
-**Show misses only**. On the same 80 new single-issue prompts, the earlier
-extractor found 14 correct cards. The new matcher found **71** (36/40 in
-Traditional Chinese, 35/40 in English), picked three wrong cards and withheld
-six. It withheld on 19 of 20 extra controls. [All four rounds and misses](SEARCH.md)
-are public. Independent AI writers produced the synthetic questions after each
-source freeze. The result measures card selection on this set alone.
+[Inspect the blind evaluations](EVALUATION.md) or [try a question](https://huangtsung.github.io/exit-evidence/#ask).
+A misrouted question can lead to a genuine receipt for the wrong rule.
+Suggestions never change the ledger. The evaluator keeps wrong answers,
+withheld answers and requests for clarification separate.
+
+On the latest **200 fresh synthetic prompts**, the previous public version
+found 109 of 160 single-issue cards and made 18 wrong suggestions. This
+release found **125**, chose 7 wrong and withheld 28. It declined 23/24
+unrelated questions. Mixed issues remain difficult. It requested clarification
+on 11/16, down from 14/16. Choose a fact under the result to inspect a
+different rule and its receipt without replacing the original answer.
+
+Short terms are another source of surprises. The [companion tooling PR](https://github.com/HiveForensics-AI/knolo-core/pull/5016)
+lets a host preview why a term like 費用 disappears from a search.
+This demo remains runnable with the published packages in the lockfile.
 
 | For a reviewer | For an agent developer |
 | --- | --- |
@@ -76,7 +114,7 @@ node mcp-test.mjs --demo
 ```
 
 The demo launches a real local MCP server and calls `exit_find_rule`,
-`exit_verify_rule` and `exit_audit_batch`. [Connect a host or review limits](MCP.md).
+`exit_verify_rule`, `exit_audit_batch` and `exit_compare_policy`. [Connect a host or review limits](MCP.md).
 
 To run only the synthetic accounting checks, use `node test.mjs` and
 `node check-paper-subtotal.mjs` without installing dependencies. For browser
@@ -104,7 +142,7 @@ Chinese title probes. The HTML shows saved references. It does not run a verifie
 
 ## How the replay works
 
-- The driver copies ten allowlisted Markdown cards into a fresh local folder.
+- The main driver copies ten allowlisted Markdown cards into a fresh local folder.
   Only the files scope is populated. Skills, memory, transcripts and auto-rebuild are disabled.
 - It invokes Knolo Box 0.1.2 to build and export a V5 image. The receiver uses
   the exported copy, a read-only policy and a separate audit directory.

@@ -1,0 +1,30 @@
+<div class="board" id="brokerPanel" hidden>
+  <aside class="toolbox">
+    <div class="kicker">[[SYNTHETIC CSV · USD|合成 CSV · 美元]]</div>
+    <h2>[[Follow a partial sale|追蹤分批賣出]]</h2>
+    <p class="small">[[Start with six fills over two days. Change one cent or remove a fee to see when the calculation stops.|先看兩天內的六筆成交，再改動一美分或移除一筆費用，看看何時必須暫停試算。]]</p>
+    <div class="controls">
+      <button id="brokerGood" class="secondary">[[Balanced|對平範例]]</button>
+      <button id="brokerGap" class="secondary">[[1¢ short|少 1 美分]]</button>
+      <button id="brokerMissing" class="secondary">[[Missing fee|缺少費用]]</button>
+    </div>
+    <div class="row"><label for="brokerFills" class="small">[[1 · Executions|1 · 逐筆成交]]</label><button class="minor" id="brokerSaveFills">[[Save sample CSV|下載範例 CSV]]</button></div>
+    <textarea id="brokerFills" rows="5" autocomplete="off" wrap="off" spellcheck="false" style="font:13px/1.5 var(--font)"></textarea>
+    <input aria-label="[[Open executions CSV|開啟成交 CSV]]" type="file" accept=".csv" id="brokerFillsFile" style="max-width:100%">
+    <div class="row"><label for="brokerCash" class="small">[[2 · Daily cash|2 · 每日現金]]</label><button class="minor" id="brokerSaveCash">[[Save sample CSV|下載範例 CSV]]</button></div>
+    <textarea id="brokerCash" rows="3" autocomplete="off" wrap="off" spellcheck="false" style="font:13px/1.5 var(--font)"></textarea>
+    <input aria-label="[[Open daily cash CSV|開啟現金 CSV]]" type="file" accept=".csv" id="brokerCashFile" style="max-width:100%">
+    <p class="small">[[Use only fictional data in this custom format. No account statements. Each UTF-8 file stays in this tab. Limit 2 MiB and 2,000 rows per file.|只使用符合範例格式的虛構資料。請勿匯入真實對帳單。檔案只在此分頁處理，每份 UTF-8 檔案上限 2 MiB、2,000 筆。]]</p>
+    <div class="controls">
+      <button class="action" id="brokerRun">[[Reconcile|執行對帳]]</button>
+      <button class="secondary" id="brokerSave" disabled>[[Save JSON|下載 JSON]]</button>
+      <button class="minor" id="brokerClear">[[Clear|清空]]</button>
+    </div>
+    <details>
+      <summary>[[Format &amp; assumptions|格式與假設]]</summary>
+      <p>[[A custom subset inspired by IBKR Flex fields. Use DEMO, SIM- symbols and X-prefixed IDs. Keep header order. Only USD whole shares, no initial holdings. Each symbol needs distinct execution times.|本範例參考 IBKR Flex 欄位自訂格式。請使用 DEMO、SIM- 開頭的代號和 X 開頭的成交編號，保留欄位順序。限美元、整數股、期初無持倉，同標的成交時間須能區分先後。]]</p>
+      <p>[[Sales use negative quantities. Enter fees, taxes and withdrawals as deductions, including explicit zeros. Report each trade date once. No currency conversion or settlement check.|賣出股數、費用、稅款、出金以負數表示，免收請明填零。每個交易日的現金只列一次。未處理換匯或交割確認。]]</p>
+    </details>
+  </aside>
+  <article id="brokerResults" aria-live="polite" data-status="idle"></article>
+</div>

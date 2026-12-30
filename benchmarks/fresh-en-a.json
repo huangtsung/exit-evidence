@@ -1,0 +1,63 @@
+[
+  {"text":"I don't own any shares yet. Can I still check the price?","expected":"probe"},
+  {"text":"My practice account is empty. Can I look up what a share goes for today?","expected":"probe"},
+  {"text":"Nothing in my portfolio, just curious how much this stock is right now. Where do I look?","expected":"probe"},
+  {"text":"Can I see the latest price before I make my first buy?","expected":"probe"},
+
+  {"text":"I can see my buy from Monday but the sale I logged Friday is gone. Where did it go?","expected":"missing"},
+  {"text":"How do I get the sell record back? Only the purchase shows up now.","expected":"missing"},
+  {"text":"I sold all 8 in the simulator yesterday. Today the history cuts off at the buy. Is there a way to recover the sale?","expected":"missing"},
+  {"text":"My entry is still there but the exit vanished after I refreshed. What should I do?","expected":"missing"},
+
+  {"text":"I'm still holding 9 shares. At the price on the screen what are they worth?","expected":"quote"},
+  {"text":"Can I use the last price to estimate how much I'm up while my position is still open?","expected":"quote"},
+  {"text":"It says indicative price next to my holdings. Is that just a rough idea of their value?","expected":"quote"},
+  {"text":"If I keep all 12 shares and the app shows $4.25 each, what's the lot worth on paper?","expected":"quote"},
+
+  {"text":"Practice trade, bought 5 at $9 and sold all 5 at $11. Costs were $2 total. How much did I make after that?","expected":"paper"},
+  {"text":"I paid $150 for a batch in the simulator and got $138 selling the whole batch. It charged $1 each way and nothing else. How much am I down altogether?","expected":"paper"},
+  {"text":"My pretend buy and sell both went through for 20 shares, $6 in and $6.40 out. With $3 in total charges what's my net?","expected":"paper"},
+  {"text":"On my demo account I bought one share for £52 and sold it for £55. All costs came to 80p. What did I clear?","expected":"paper"},
+
+  {"text":"I bought 30 and only sold 10. How many of the original shares do I count against that sale?","expected":"match"},
+  {"text":"My buy is in dollars but the sell is in euros. Can I put them together as they are?","expected":"match"},
+  {"text":"The app paired my purchase of a bond fund with a sale of a stock fund. Can that be one trade?","expected":"match"},
+  {"text":"I sold 2 out of the 7 shares I had. Should I mark the whole purchase as closed?","expected":"match"},
+
+  {"text":"The commission box is blank. Is it safe to put in 0?","expected":"fees"},
+  {"text":"I can't find out what they charged me to sell. Can I leave that cost out for now and call it free?","expected":"fees"},
+  {"text":"My export says trading costs unavailable but the tracker filled in zero. Should I keep that?","expected":"fees"},
+  {"text":"If I never got a breakdown of charges, can I assume the trade cost me nothing in fees?","expected":"fees"},
+
+  {"text":"Should the app ask the second price service while it's still waiting for the first one?","expected":"sequence"},
+  {"text":"The main price feed timed out at 10:04 but the backup request shows 10:03. Did it switch too soon?","expected":"sequence"},
+  {"text":"Do we wait for the usual price check to fail before trying the spare one?","expected":"sequence"},
+  {"text":"Which should happen first, an error from the main quote source or a request to the fallback?","expected":"sequence"},
+
+  {"text":"Someone in our group chat says they made $900 this morning. Is their message enough to verify the gain?","expected":"screen"},
+  {"text":"All I've seen is a cropped screenshot with a green profit number. Can I trust that they earned it?","expected":"screen"},
+  {"text":"A friend heard the whole trading club doubled their money. How would I check that story?","expected":"screen"},
+  {"text":"Does a photo of somebody's winning trades prove they finished the week ahead?","expected":"screen"},
+
+  {"text":"My transfer lookup printed a receipt. Does that mean the money is in my bank account?","expected":"review"},
+  {"text":"I got a confirmation that the payout status check went through. Is that proof my bank credited me?","expected":"review"},
+  {"text":"The only slip I have says transaction inquiry successful. Does that show the deposit actually landed?","expected":"review"},
+  {"text":"Can a receipt for looking up my withdrawal tell me for sure that the bank added the cash to my balance?","expected":"review"},
+
+  {"text":"Two rows have the same fill ID. Should I count both?","expected":"duplicate"},
+  {"text":"I uploaded yesterday's trades twice by mistake. How do I stop the same sale counting twice?","expected":"duplicate"},
+  {"text":"The exact same execution number shows up once in each file. Is that just one trade?","expected":"duplicate"},
+  {"text":"My buy came in through sync and I also added it by hand. How do I keep just one copy?","expected":"duplicate"},
+
+  {"text":"How long should I soak dried chickpeas?","expected":null},
+  {"text":"Why does my bike chain keep slipping uphill?","expected":null},
+  {"text":"What's a good way to get pen marks off a cotton shirt?","expected":null},
+  {"text":"Can I set a different alarm for weekends on my phone?","expected":null},
+  {"text":"Should I move my basil plant away from the sunny window?","expected":null},
+  {"text":"How do I teach my dog to wait at the door?","expected":null},
+
+  {"text":"My sale disappeared but the buy is still there. Also, can I put zero for a commission I don't know?","expected":"mixed"},
+  {"text":"Can I check prices with an empty portfolio? And is a screenshot from the chat enough to prove someone's profit?","expected":"mixed"},
+  {"text":"Should the backup price check wait until the first one fails? Also why do two trades have the same fill ID?","expected":"mixed"},
+  {"text":"I sold half my shares, so do I close the whole buy? Separate question, does a payout lookup receipt prove my bank got the money?","expected":"mixed"}
+]

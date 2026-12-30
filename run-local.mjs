@@ -161,6 +161,30 @@ async function main(){
         if(process.argv.includes('--write-comparison')) emit(join(root,'benchmarks','comparison.json'),result);
         assert.deepEqual(result,json(join(root,'benchmarks','comparison.json')));
         console.log('Replayed held-out comparison',result.receipts,'distinct lookups',result.scores);
+        // Only the ten fixed keys reach Knolo. Never send a user's question
+        // or expected answer. Check every routed question, including misses.
+        const {routeQuestion} = await import('./intent-next.mjs');
+        const cards = new Map();
+        let recommendations = 0;
+        for (const name of ['blind-results','replication-results']) {
+          const rows = json(join(root,'benchmarks',name+'.json')).rows;
+          assert.equal(rows.length,200);
+          for (const row of rows) {
+            const {query,rule,status} = routeQuestion(row.question);
+            if (name==='replication-results') {
+              assert.deepEqual([rule,status],[row.rule,row.status],row.id);
+            }
+            if (!rule) {
+              assert.equal(query,null);
+              continue;
+            }
+            if (!cards.has(query)) cards.set(query,options.onlyFullHit(await options.lookup(query)));
+            assert.equal(cards.get(query),rule,row.id+' did not resolve to its authorized card');
+            recommendations++;
+          }
+        }
+        assert.equal(cards.size,10);
+        console.log('400 synthetic prompts,',recommendations,'suggestions bound to',cards.size,'verified search keys.');
       },
       exportReceipt(id){
         const file=join(questionDir,id+'.json');

@@ -1,5 +1,7 @@
 # Can a valid receipt point to the wrong rule?
 
+**Archive of rounds A–D.** See the [subsequent locked evaluations](EVALUATION.md) for the current release.
+
 **Yes.** For a canceled sell order with zero shares filled, the new matcher chose
 a liquidity test. It should have suggested the quote-only card. The underlying
 receipt checks out for the query it actually ran. A verified lookup cannot certify

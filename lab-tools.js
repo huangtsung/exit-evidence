@@ -1,6 +1,6 @@
 // Static lab. All questions, file contents and query signals stay in this tab.
 // Dynamic text is written as text nodes, never as HTML or a URL.
-const labViews = ['examples', 'custom', 'ask', 'batch'];
+const labViews = ['examples', 'custom', 'ask', 'batch', 'broker', 'policy'];
 let labView = 'examples';
 const make = (tag, value, cls) => {
   const node = document.createElement(tag);
@@ -52,6 +52,52 @@ const questionExamples = [
   t('Why do autumn leaves change colour?', '為什麼楓葉到了秋天會變紅？')
 ];
 const answer = $('answer'), question = $('question');
+// A reader may choose a different rule without changing a recorded prediction.
+// The explicit choice never enters the ledger, the matcher or the benchmark.
+function chooseFact(candidates) {
+  const facts = {
+    paper:t('Both fills and all costs are known','進出都已成交，成本完整'),
+    fees:t('A transaction cost is unknown','有交易費用不明'),
+    quote:t('I have a price but no fill','有報價，沒有成交'),
+    missing:t('I bought it and lost the sale record','已買入，但賣出紀錄遺失'),
+    probe:t('I checked the price without a position','沒持有，只是試價'),
+    match:t('Partial sale or currency / asset mismatch','分批賣出、幣別或商品不符'),
+    duplicate:t('The trade appears twice','成交紀錄重複'),
+    sequence:t('I need to check the retry time','確認備援詢價時間'),
+    screen:t('I only have a claim or screenshot','只有口頭宣稱或截圖'),
+    review:t('I need proof of a bank payment','要核對銀行是否入帳')
+  };
+  const panel=make('div',null,'review');
+  const label=make('label',t('Which fact can you confirm?','你能確認哪一項事實？'));
+  const select=make('select');
+  select.id='factChoice';
+  label.htmlFor=select.id;
+  label.style.display='block';
+  select.style.maxWidth='100%';
+  const choices=make('option',t('Choose a fact to check a card','直接選擇事實，查看對應規則'));
+  choices.value='';
+  select.append(choices);
+  for (const k of new Set([...candidates,...Object.keys(facts)])) {
+    if (!Object.hasOwn(facts,k)) continue;
+    const opt=make('option',facts[k]);
+    opt.value=k;
+    select.append(opt);
+  }
+  const manual=make('div');
+  manual.id='manualCard';
+  select.addEventListener('change',()=>{
+    const k=select.value;
+    manual.replaceChildren();
+    manual.dataset.rule='';
+    if (!Object.hasOwn(facts,k) || !proof.some(p=>p.rule===k && p.query===catalog[k].q)) return;
+    manual.dataset.rule=k;
+    manual.append(make('p',t('Your choice · ','手動選擇 · ')+cardName(k),'kicker'),
+      make('p',cardAdvice(k)),infoLine(t('Lookup key','檢索鍵'),catalog[k].q),
+      referencePanel(k),make('p',t('The original suggestion and audit stay unchanged.','原始推薦與稽核結果保持不變。'),'small'));
+  });
+  panel.append(label,select,manual);
+  return panel;
+}
 function askIdle() {
   answer.dataset.status = 'idle';
   answer.dataset.rule = '';
@@ -71,7 +117,7 @@ function askNow() {
   const status = available ? 'match' : clarify ? 'clarify' : 'abstain';
   answer.dataset.status = status;
   answer.dataset.rule = available ? result.rule : '';
-  answer.replaceChildren(make('div', t('YOUR QUESTION', '原始問題'), 'kicker'),
+  answer.replaceChildren(make('div', t('YOUR QUESTION · CURRENT MATCHER', '原始問題 · 本頁版本'), 'kicker'),
     make('p', input, 'question-text'));
   const verdict = make('div', null, available ? 'review good' : 'review');
   if (available) {
@@ -91,6 +137,7 @@ function askNow() {
         '目前無法明確對應規則。如果是模擬交易，請說明手邊有哪些紀錄、還缺哪些資料。')));
   }
   answer.append(verdict);
+  answer.append(chooseFact(result.candidates));
   if (result.signals?.length) {
     const signals = make('div', null, 'info-line');
     signals.append(make('b', t('Clues used by the local matcher', '本機比對使用的線索')));
@@ -139,21 +186,79 @@ $('clearAsk').addEventListener('click', () => {
 
 // Keep the expected labels out of both the matcher and the ledger.
 const benchSelect = $('benchSelect');
+const roundOneLabel = t('Round 1 version','第一輪鎖定版');
+const benchmarkRounds = {
+  1:{local:heldOut,all:heldOutAll,old:t('Version D','D 版'),current:roundOneLabel,
+    context:t('Version D and the round 1 version ran on the original questions. These questions later informed the current version. Reruns here are for inspection only.',
+      '原始題組比較 D 版與第一輪鎖定版。本頁版本曾參考這組題目調整，重跑只供檢視。')},
+  2:{local:replication,all:replicationAll,old:roundOneLabel,current:t('Current version','本頁版本'),
+    context:t('Round 2 compares the round 1 version with the version on this page. Both were frozen before these new questions were written.',
+      '第二輪以全新題組比較第一輪鎖定版和本頁版本。兩版都在本輪出題前鎖定。')}
+};
+let benchRound = 2;
+const isControl = r => r.expected===null || r.expected==='mixed';
+const missed = r => isControl(r) ? Boolean(r.rule) : r.expected!==r.rule;
+function benchmarkScores(rows,title) {
+  const round = benchmarkRounds[benchRound];
+  const card = make('div');
+  card.append(make('strong',title));
+  const singles=rows.filter(r=>!isControl(r));
+  const unrelated=rows.filter(r=>r.expected===null);
+  const mixed=rows.filter(r=>r.expected==='mixed');
+  for (const [name,key,status] of [[round.old,'old','oldStatus'],[round.current,'rule','status']]) {
+    const right=singles.filter(r=>r[key]===r.expected).length;
+    const withheld=singles.filter(r=>!r[key]).length;
+    const wrong=singles.length-right-withheld;
+    const line = make('p',name+' · '+right+'/'+singles.length+t(' correct · ',' 正確 · ')+
+      wrong+t(' wrong · ',' 錯選 · ')+withheld+t(' withheld',' 未選'));
+    line.dataset.score=key;
+    card.append(line);
+    for (const [group,label,type] of [[unrelated,t('Unrelated','無關題'),'unrelated'],[mixed,t('Mixed','複合題'),'mixed']]) {
+      const skipped=group.filter(r=>!r[key]).length;
+      const clarify=group.filter(r=>r[status]==='clarify').length;
+      const extra=group.every(r=>r[status]) ? t(', including ','，其中 ')+clarify+t(' clarification requests',' 題要求釐清') : '';
+      const summary=make('div',label+' · '+skipped+'/'+group.length+t(' without a card',' 未選卡')+extra,'small');
+      summary.dataset.score=key+'-'+type;
+      card.append(summary);
+    }
+  }
+  $('benchBreakdown').append(card);
+}
 function showBenchmark() {
-  const row = heldOut[Number(benchSelect.value)];
-  const label = k => k && k !== 'mixed' ? cardName(k) : k === 'mixed' ?
-    t('Separate the issues','分開釐清') : t('No card','不選卡');
+  const round = benchmarkRounds[benchRound];
+  const row = round.local[Number(benchSelect.value)];
+  const box=$('benchCase');
+  if (!benchSelect.options.length || !row) {
+    for (const key of ['frozenRule','frozenStatus','currentRule','currentStatus']) delete box.dataset[key];
+    box.replaceChildren(make('p',t('No misses for this filter.','本次篩選沒有失誤。')));
+    $('benchTry').disabled=true;
+    return;
+  }
+  $('benchTry').disabled=false;
+  const label = (k,status) => k && k!=='mixed' ? cardName(k) :
+    status==='clarify' ? t('Asked to clarify','要求釐清') : t('No card','未選卡');
+  const expected = row.expected==='mixed' ? t('Mixed issues · no card','複合題 · 不選卡') :
+    row.expected===null ? t('Unrelated · no card','無關題 · 不選卡') : cardName(row.expected);
   const actual = routeQuestion(row.question);
-  $('benchCase').replaceChildren(make('p',row.question,'question-text'),
-    infoLine(t('Expected','預期'),label(row.expected)),
-    infoLine(t('Earlier method','舊版'),label(row.old)),
-    infoLine(t('Local result','本機重跑'),label(actual.status==='clarify'?'mixed':actual.rule)));
+  const grid=make('div');
+  grid.id='benchDecisions';
+  grid.append(infoLine(t('Expected','預期'),expected),
+    infoLine(round.old+t(' · saved',' · 已存結果'),label(row.old,row.oldStatus)),
+    infoLine(round.current+t(' · saved',' · 已存結果'),label(row.rule,row.status)),
+    infoLine(t('Current page · local rerun','本頁版本 · 本機重跑'),label(actual.rule,actual.status)));
+  box.dataset.frozenRule=row.rule||'';
+  box.dataset.frozenStatus=row.status;
+  box.dataset.currentRule=actual.rule||'';
+  box.dataset.currentStatus=actual.status;
+  const outcome=isControl(row) ? row.rule ? t('Control · card chosen','對照題 · 誤選卡') : t('Control · no card','對照題 · 未選卡')
+    : !row.rule ? t('Withheld','未選卡') : missed(row) ? t('Wrong card','錯選') : t('Correct','正確');
+  box.replaceChildren(make('p',row.question,'question-text'),
+    make('span',round.current+' · '+outcome,missed(row)?'tag':'tag yes'),grid);
 }
 function listBenchmark() {
   benchSelect.replaceChildren();
-  for (const [i,row] of heldOut.entries()) {
-    const miss = row.rule !== (row.expected==='mixed'?null:row.expected);
-    if ($('benchMiss').checked && !miss) continue;
+  for (const [i,row] of benchmarkRounds[benchRound].local.entries()) {
+    if ($('benchMiss').checked && !missed(row)) continue;
     const entry = make('option', (i+1)+' · '+row.question.slice(0,32)+(row.question.length>32?'…':''));
     entry.value = String(i);
     benchSelect.append(entry);
@@ -163,10 +268,129 @@ function listBenchmark() {
 benchSelect.addEventListener('change',showBenchmark);
 $('benchMiss').addEventListener('change',listBenchmark);
 $('benchTry').addEventListener('click',()=>{
-  askExample(heldOut[Number(benchSelect.value)].question);
+  askExample(benchmarkRounds[benchRound].local[Number(benchSelect.value)].question);
   answer.scrollIntoView({block:'start'});
 });
-listBenchmark();
+function selectBenchmark(number) {
+  benchRound=number;
+  const round=benchmarkRounds[number];
+  for (const i of [1,2]) $('benchRound'+i).setAttribute('aria-pressed',String(i===number));
+  $('benchmark').dataset.round=String(number);
+  $('benchContext').textContent=round.context;
+  $('benchMiss').checked=false;
+  $('benchMissLabel').textContent=round.current+t(' · misses only',' · 只看失誤');
+  $('benchBreakdown').replaceChildren();
+  benchmarkScores(round.all,t('Both languages','兩語合計'));
+  benchmarkScores(round.local,t('English only','繁體中文'));
+  listBenchmark();
+}
+function viewFragment(view) {
+  return view==='ask' && benchRound===1 ? 'ask-round-1' : view;
+}
+function updateViewURL(view) {
+  // Only a fixed mode or round name enters history. Never include question text.
+  const target=viewFragment(view);
+  $('language').href=languageURL+(view==='examples'?'':'#'+target);
+  try { history.replaceState(null,'','#'+target); } catch { /* Restricted offline history. */ }
+}
+for (const number of [1,2]) $('benchRound'+number).addEventListener('click',()=>{
+  if (number===benchRound) return;
+  selectBenchmark(number);
+  updateViewURL('ask');
+});
+selectBenchmark(location.hash==='#ask-round-1'?1:2);
+
+// The browser displays a saved pair of lookup references. Only the timing
+// inputs change. Keep both the snapshot and the one-lot editor untouched.
+const policyOffset = policyData.lot.exit.requested-policyData.lot.primary.at;
+const policyDelay = $('policyDelay');
+const policyVersions = [policyData.v1,policyData.v2];
+const msLabel = n => n.toLocaleString('en-US')+' ms';
+function comparePolicy() {
+  const offset=Number(policyDelay.value);
+  const saved=policyData.lot;
+  const shift=offset-policyOffset;
+  const lot={...saved,exit:{...saved.exit,requested:saved.exit.requested+shift,at:saved.exit.at+shift},
+    fill:{...saved.fill,at:saved.fill.at+shift}};
+  $('policyReadout').textContent=msLabel(offset);
+  policyDelay.setAttribute('aria-valuetext',msLabel(offset));
+  for (const button of $('policyPresets').children)
+    button.setAttribute('aria-pressed',String(Number(button.dataset.offset)===offset));
+  const events=[
+    [lot.buy.at,t('Purchase','買入成交')],
+    [lot.primary.at,t('Primary route failed','主路徑失敗')],
+    [lot.exit.requested,t('Fallback requested','發出備選請求')],
+    [lot.exit.at,t('Quote received','取得報價')],
+    [lot.fill.at,t('Sell fill','賣出成交')]
+  ];
+  $('policyEvents').replaceChildren(...events.sort(([a],[b])=>a-b).map(([at,label])=>{
+    const row=make('div',null,'row');
+    row.append(make('span',label),make('span',msLabel(at),'mono'));
+    return row;
+  }));
+  const results=policyVersions.map(p=>audit([lot],p).rows[0]);
+  const table=make('table');
+  table.id='policyTable';
+  table.setAttribute('aria-label',t('Comparison of fallback deadlines','備選請求期限比較'));
+  const head=table.createTHead().insertRow();
+  for (const label of [t('Policy','政策'),...policyVersions.map(p=>p.version)]) {
+    const th=make('th',label);
+    th.scope='col';
+    head.append(th);
+  }
+  const body=table.createTBody();
+  function line(label,render) {
+    const tr=body.insertRow();
+    const th=make('th',label);
+    th.scope='row';
+    tr.append(th);
+    policyVersions.forEach((p,i)=>render(tr.insertCell(),p,results[i]));
+  }
+  line(t('Allowed offset','請求有效範圍'),(td,p)=>td.textContent='1–'+msLabel(p.fallbackWindowMs));
+  line(t('Deadline','最晚請求時間'),(td,p)=>td.textContent=msLabel(lot.primary.at+p.fallbackWindowMs));
+  line(t('Request','實際請求時間'),td=>td.textContent=msLabel(lot.exit.requested));
+  line(t('Decision','判定'),(td,p,r)=>{
+    td.id='policy-'+p.version;
+    td.dataset.rule=r.rule;
+    td.textContent=r.rule==='paper' ? t('Counted','計入') : r.rule!=='sequence' ? cardName(r.rule) :
+      offset<=0 ? t('Too early','未在失敗後') :
+      t('Late by ','逾時 ')+msLabel(offset-p.fallbackWindowMs);
+  });
+  line(t('Paper result','模擬損益'),(td,p,r)=>{
+    const output=make('output',val(r.paperCents),'mono');
+    output.id='policyNet-'+p.version;
+    td.append(output);
+  });
+  const counted=results.filter(r=>r.paperCents!==null);
+  const message=make('div',null,counted.length===2?'review good':'review');
+  message.append(make('strong',counted.length===2 ? t('Both versions count the fill.','兩版都計入成交。') :
+    counted.length===1 ? t('Only one version counts the fill.','只有一版計入成交。') :
+    t('Both versions exclude the fill.','兩版都排除這筆成交。')));
+  if (counted.length) message.append(make('p',
+    [lot.fill.amount,lot.buy.amount,lot.buy.fee,lot.fill.fee].map(val).join(' − ')+' = '+val(counted[0].paperCents),'mono'));
+  message.append(make('p',t('The request must follow the rejection by at least 1 ms. A dash means excluded. The sale and both fees stay fixed.',
+    '請求須晚於主路徑失敗至少 1 毫秒。破折號代表未計入。賣出成交金額與雙邊費用都保持不變。')));
+  $('policyResults').replaceChildren(table,message);
+}
+for (const p of policyVersions) {
+  const details=make('details');
+  const summary=make('summary',p.version+' · '+p.query+' · '+msLabel(p.fallbackWindowMs));
+  summary.append(make('span',' · '+p.receiptId,'small mono'));
+  details.append(summary,make('pre',JSON.stringify(p,null,2)));
+  $('policyEvidence').append(details);
+}
+function setPolicyOffset(offset) {
+  policyDelay.value=String(offset);
+  comparePolicy();
+}
+for (const ms of [...new Set([0,1,policyOffset,...policyVersions.flatMap(p=>[p.fallbackWindowMs,p.fallbackWindowMs+1])])].sort((a,b)=>a-b)) {
+  const button=linkButton(msLabel(ms),'secondary',()=>setPolicyOffset(ms));
+  button.dataset.offset=String(ms);
+  $('policyPresets').append(button);
+}
+policyDelay.addEventListener('input',comparePolicy);
+$('policyReset').addEventListener('click',()=>setPolicyOffset(policyOffset));
+setPolicyOffset(policyOffset);
 
 // The full input is validated in one call before filtering or paginating.
 const batchView = $('batchResults'), sourceBox = $('batchInput'), formatBox = $('batchFormat');
@@ -337,12 +561,16 @@ function switchView(view) {
   labView = view;
   const single = view === 'custom', asking = view === 'ask', batches = view === 'batch';
   for (const id of labViews) $(id).setAttribute('aria-pressed', String(id === view));
-  $('language').href = languageURL + (view === 'examples' ? '' : '#' + view);
-  $('totals').hidden = asking;
-  $('records').hidden = asking || batches;
+  $('language').href = languageURL + (view === 'examples' ? '' : '#' + viewFragment(view));
+  const reconcile=view==='broker', policies=view==='policy';
+  $('totals').hidden = asking || reconcile || policies;
+  $('records').hidden = asking || batches || reconcile || policies;
   $('live').hidden = !single;
   $('askPanel').hidden = !asking;
   $('batchPanel').hidden = !batches;
+  $('brokerPanel').hidden = !reconcile;
+  $('policyPanel').hidden = !policies;
+  $('lookups').hidden = reconcile || policies || batches;
   if (asking) {
     $('hint').textContent = t('Which rule fits your question? Inspect the clues and the saved lookup behind a suggested card.',
       '這個問題適用哪一條規則？查看比對線索和建議規則卡對應的已存查詢。');
@@ -352,16 +580,26 @@ function switchView(view) {
       '一次核對多筆紀錄。重複單號涉及的兩筆都不計入小計。');
     if (!batchStarted) { batchStarted = true; loadSample(); }
     else batchTotals();
+  } else if (reconcile) {
+    $('hint').textContent=t('Track partial fills across days. Check the reported cash before inspecting the simulated result.',
+      '逐日核對分批成交與帳面現金，再查看模擬損益。');
+  } else if (policies) {
+    $('hint').textContent=t('One simulated sale, two deadlines. Change the request time to find where the decisions diverge.',
+      '同一筆模擬賣出，套用兩個不同期限。調整請求時間，找出判定開始不同的地方。');
   } else showRecords(single);
 }
 for (const id of labViews) $(id).addEventListener('click', () => {
   switchView(id);
-  // A fixed mode name is the only URL state. Inputs never enter history.
-  try { history.replaceState(null, '', '#' + id); } catch { /* Offline file with restricted history. */ }
+  updateViewURL(id);
 });
 function openHash() {
   const fragment = location.hash.slice(1);
   if (!fragment) switchView('examples');
+  else if (fragment==='ask' || fragment==='ask-round-1') {
+    const number=fragment==='ask'?2:1;
+    if (benchRound!==number) selectBenchmark(number);
+    switchView('ask');
+  }
   else if (labViews.includes(fragment)) switchView(fragment);
   else if (!$('examples').hasAttribute('aria-pressed')) switchView('examples');
 }

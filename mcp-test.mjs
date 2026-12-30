@@ -66,7 +66,7 @@ async function session(dir, run) {
     send({ method: 'notifications/initialized' });
     const { tools } = (await request('tools/list', {})).result;
     assert.deepEqual(tools.map(t => t.name).sort(),
-      ['exit_audit_batch', 'exit_find_rule', 'exit_verify_rule']);
+      ['exit_audit_batch', 'exit_compare_policy', 'exit_find_rule', 'exit_verify_rule']);
     for (const tool of tools) {
       assert.equal(tool.annotations.readOnlyHint, true);
       assert.equal(tool.annotations.openWorldHint, false);
@@ -95,7 +95,9 @@ if (process.argv[2] === '--demo') {
     assert.equal(rule, 'fees');
     const { citations } = await call(check, { rule });
     const { total, counted, subtotalCents, rows, scope } = await call(batch, { format:'csv', input:csv });
+    const {delayMs,v1,v2} = await call('exit_compare_policy', {});
     console.log(JSON.stringify({
+      comparison: {delayMs, v1:v1.paperCents, v2:v2.paperCents},
       question, status, rule, receiptId: citations[0].receiptId,
       card: citations[0].card, total, counted, subtotalCents,
       missingFeeRow: rows.find(row => row.rule === rule), scope
@@ -108,6 +110,11 @@ if (process.argv[2] === '--demo') {
 async function checkServer() {
   await session(root, async call => {
     assert.equal(reference.length, 10);
+    const policies = await call('exit_compare_policy', {});
+    assert.deepEqual([policies.delayMs, policies.v1.paperCents, policies.v2.paperCents], [1500, 750, null]);
+    assert.notEqual(policies.v1.receiptId, policies.v2.receiptId);
+    assert.deepEqual([policies.v1.rule, policies.v2.rule], ['paper','sequence']);
+    await call('exit_compare_policy', { fallbackWindowMs: 9999 }, true);
     for (const entry of reference) {
       const { citations, status } = await call(check, { rule: entry.rule });
       assert.equal(status, 'verified');
@@ -169,7 +176,7 @@ async function checkServer() {
   const scratch = join(root, '.scratch');
   mkdirSync(scratch, { recursive: true });
   const copy = mkdtempSync(join(scratch, 'mcp-crossed-'));
-  for (const name of ['mcp-server.mjs', 'catalog.mjs', 'search.mjs', 'batch.mjs', 'rules.mjs', 'bind.mjs']) {
+  for (const name of ['mcp-server.mjs', 'policy-core.mjs', 'cases.mjs', 'catalog.mjs', 'intent-next.mjs', 'batch.mjs', 'rules.mjs', 'bind.mjs']) {
     copyFileSync(join(root, name), join(copy, name));
   }
   for (const dir of ['corpus', 'evidence']) {
@@ -180,6 +187,7 @@ async function checkServer() {
     }
   }
   await session(copy, async call => {
+    await call('exit_compare_policy', {}, true); // no pinned policy, no totals
     assert.equal((await call(check, { rule: 'paper' })).status, 'verified');
     await call(check, { rule: 'fees' }, true);
     await call(find, { question: 'The sale fee is missing. Can I assume zero?' }, true);

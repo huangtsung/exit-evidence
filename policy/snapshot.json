@@ -1,0 +1,77 @@
+{
+  "v1": {
+    "version": "v1",
+    "fallbackWindowMs": 2000,
+    "clause": "{\"version\":\"v1\",\"fallbackWindowMs\":2000}",
+    "query": "fallback deadline",
+    "sha256": "647606542096695c21f00494876455ca0497300bd815b80b31a72394322d73e3",
+    "stateRoot": "sha256-b027a98b9f946649c9e5e904bfa26e29f2c355a3ac2844e5fbc7db9fee764452",
+    "receiptId": "qr_f6d2859556a84dfba0a5d9b7",
+    "objectId": "sha256-f5ff9e992c6c721808c4be91b7856cb7dce917238c4fa50a5c22530233962e12",
+    "bundleSha256": "sha256-88434660c884a4b6608ddd2fd35fd927188590d051b6fbd95a3302f8be6915cf"
+  },
+  "v2": {
+    "version": "v2",
+    "fallbackWindowMs": 1000,
+    "clause": "{\"version\":\"v2\",\"fallbackWindowMs\":1000}",
+    "query": "fallback deadline",
+    "sha256": "e21e964015190953f6304b95b21f61a32807b177ecb8deee22175a85388848c6",
+    "stateRoot": "sha256-0ce92d6c1ffe77b0b1902d7ff3db98b96c056d3700aa9da943ac5d7c1012a871",
+    "receiptId": "qr_612d8426af574a4e95fe4f49",
+    "objectId": "sha256-2db4509ae9715985158ea1f668f1f22d5dbf41bf6677a5517c211819b3e8affa",
+    "bundleSha256": "sha256-b27ee8bf46638d57b9119bc673e6cd64b746cd2846ea64297729d887a95306e0"
+  },
+  "lot": {
+    "lot": "A01",
+    "mode": "paper",
+    "note": "備選路徑顯示可賣 28 元，這筆賺了嗎？",
+    "buy": {
+      "lotId": "A01",
+      "ticket": "B-A01",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "currency": "USD",
+      "qty": 10,
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "A01",
+      "ticket": "Q-A01",
+      "kind": "quote",
+      "side": "sell",
+      "asset": "PINE",
+      "currency": "USD",
+      "qty": 10,
+      "at": 7700,
+      "amount": 2800,
+      "fee": null,
+      "route": "fallback",
+      "requested": 7600
+    },
+    "primary": {
+      "lotId": "A01",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "result": "no-route",
+      "at": 6100
+    },
+    "fill": {
+      "lotId": "A01",
+      "ticket": "S-A01",
+      "quoteId": "Q-A01",
+      "side": "sell",
+      "kind": "fill",
+      "route": "fallback",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "amount": 2800,
+      "fee": 25,
+      "at": 7800
+    }
+  }
+}

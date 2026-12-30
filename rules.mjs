@@ -5,8 +5,13 @@ const shape = x => x && typeof x === 'object' && !Array.isArray(x);
 const gate = (rule, fields = {}) => ({rule, paperCents: null, ...fields});
 const refs = e => [e?.lot,e?.buy?.ticket,e?.primary?.ticket,e?.exit?.ticket,e?.fill?.ticket];
 
-export function audit(events) {
+// Existing exercises retain their original timing convention. For a versioned
+// run, the caller supplies the verified clause. This pure function does no I/O.
+export function audit(events, policy = {fallbackWindowMs:2000}) {
   if (!Array.isArray(events)) throw new TypeError('An array of synthetic case records is required');
+  const windowMs = policy?.fallbackWindowMs;
+  if (!Number.isSafeInteger(windowMs) || windowMs < 1 || windowMs > 60_000)
+    throw new TypeError('Invalid fallback window');
   const counts = new Map();
   // Quarantine both copies. A duplicate must never win just by appearing first.
   for (const e of events) {
@@ -34,7 +39,7 @@ export function audit(events) {
           (f.ticket != null && !id(f.ticket)) ||
           !digits(f.at) || f.at<=b.at || !digits(s.requested) || s.requested>s.at) return gate('review');
       const delta=s.requested-f.at;
-      if (delta<=0 || delta>2000) return gate('sequence',{delta});
+      if (delta<=0 || delta>windowMs) return gate('sequence',{delta});
       if (s.kind!=='quote' || !s.ticket.startsWith('Q-')) return gate('review');
       if (e.fill==null) return gate('quote');
       sold=e.fill;
