@@ -1,19 +1,42 @@
 # Exit Evidence
 
-[**Try the live demo**](https://huangtsung.github.io/exit-evidence/) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html) · [Change the numbers](https://huangtsung.github.io/exit-evidence/#custom) · [Compare saved searches](https://huangtsung.github.io/exit-evidence/#lookups) · [CI runs](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
+[**Ask a question**](https://huangtsung.github.io/exit-evidence/#ask) · [**Audit 8 lots**](https://huangtsung.github.io/exit-evidence/#batch) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html#ask) · [CI](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
 
-**Can I count this gain?** A paper-trading assistant sees a $20 purchase and a $28 quote.
-The fallback request went out **400 ms before** the primary rejection. Fixing the
-time still leaves the lot open. This bilingual Knolo V5 pack lets a reviewer trace
-the search, check the rule and recompute the amount from synthetic records.
+**Can I count this gain?** An agent sees a profit, a receipt and a missing fee.
+Exit Evidence helps it find a bilingual rule in a pinned Knolo V5 pack, verify
+the source and audit the synthetic trades independently. Everything runs locally.
 
-## Three things to try
+## One missing number changes the result
 
-1. In **A01**, select **Timely quote**, then **Paper fill**. Expand the record and the saved lookup receipt to see which evidence changed.
-2. Under **Try your own numbers**, change the quoted total to $99. The single lot still shows +$7.50. Change the sale total to $18 and it becomes −$2.50. Clear the sale fee or unlink the sale and the lot drops out. Try offsets of 0, 1, 2,000 and 2,001 ms.
-3. In **Which rule came back?**, choose **Autumn leaves**. Why would a question about autumn retrieve a trading rule? [Inspect the counterexample and replay it](QUESTIONS.md).
+1. [Ask](https://huangtsung.github.io/exit-evidence/#ask) **The sale fee is missing. Can I assume zero?**
+   Open the saved receipt. It records the lookup `unknown fees`. It cannot tell
+   you what the broker charged.
+2. [Audit the sample](https://huangtsung.github.io/exit-evidence/#batch).
+   Three of eight lots qualify. The subtotal is **−$1.50**. L03 broke even
+   ($0.00). L04 has an unknown fee (—). Both copies of a repeated ticket stay out.
+3. To simulate an explicitly waived fee, append `0` after the last comma on
+   the L04 line and select **Run audit**. Four lots qualify, the subtotal
+   becomes **+$8.75** and you can save the report. [CSV and JSON guide](BATCH.md)
 
-For offline use, download [review.en.html](review.en.html) and [review.html](review.html) to the same folder and open either one. The pages calculate locally and show saved search results. The command-line replay below runs Knolo. No sign-in, model or wallet is required.
+## What if the search picks the wrong rule?
+
+[Try the blind test](https://huangtsung.github.io/exit-evidence/#ask) and select
+**Show misses only**. On the same 80 new single-issue prompts, the earlier
+extractor found 14 correct cards. The new matcher found **71** (36/40 in
+Traditional Chinese, 35/40 in English), picked three wrong cards and withheld
+six. It withheld on 19 of 20 extra controls. [All four rounds and misses](SEARCH.md)
+are public. Independent AI writers produced the synthetic questions after each
+source freeze. The result measures card selection on this set alone.
+
+| For a reviewer | For an agent developer |
+| --- | --- |
+| [Change a quote or a fill](https://huangtsung.github.io/exit-evidence/#custom) | [Start the local stdio MCP server](MCP.md) |
+| [Audit 13 example lots](https://huangtsung.github.io/exit-evidence/) | [Use the batch API or CLI](BATCH.md) |
+| [Inspect a misleading search](QUESTIONS.md) | [Rebuild the pack and verify its receipts](#check-the-supplied-proof) |
+
+Download [review.en.html](review.en.html) and [review.html](review.html) together
+for offline use. The pages calculate locally and display saved references.
+The CLI runs Knolo. No account, wallet or model is required.
 
 ## What changes the subtotal?
 
@@ -49,7 +72,11 @@ Use Node 24 and npm. Install dependencies once. The test and replay then work of
 npm ci --ignore-scripts --no-audit --no-fund
 npm test
 npm run replay
+node mcp-test.mjs --demo
 ```
+
+The demo launches a real local MCP server and calls `exit_find_rule`,
+`exit_verify_rule` and `exit_audit_batch`. [Connect a host or review limits](MCP.md).
 
 To run only the synthetic accounting checks, use `node test.mjs` and
 `node check-paper-subtotal.mjs` without installing dependencies. For browser
@@ -108,9 +135,15 @@ The quoted amount stays fixed as the sale proceeds change.
 and 20 follow-up searches on the same image. Direct English queries put the
 expected rule first in 8/10 cases and Chinese queries in 0/10. An extractive
 helper produced the intended single full match in 10/10 for each language and
-abstained on four unrelated prompts. These are development fixtures. Performance
-on unseen questions is unknown. Fresh replay checks all 44 receipts and compares
+abstained on four unrelated prompts. These are development fixtures. The [four-round evaluation](SEARCH.md) uses new prompts.
+Fresh replay checks all 44 original receipts and compares
 the ranked results with the [saved record](question-results.json).
+
+[An independent accounting check](oracle-test.mjs) processes events in time order
+using integer debits and credits. In 3,276 simulated fallback cases both evaluators
+agreed on inclusion and net amount. This covered 42 gains, 24 losses, six break-even
+results and 3,204 exclusions. This grid overlaps the smaller tests above.
+[Batch tests](batch-test.mjs) also check duplicate IDs across 2,000 lots.
 
 An unrelated query returned zero hits with a receipt. Altering a plan or image
 failed replay. A genuine paper-subtotal receipt passed replay alone and was

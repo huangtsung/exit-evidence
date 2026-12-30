@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "sequence",
+    "en": "Did the app give the first price feed time to respond before it tried the backup?",
+    "zh": "這個 App 有先等第一個報價來源回應，才去查備用來源嗎？"
+  },
+  {
+    "expected": "sequence",
+    "en": "Why was the second quote request already out at 10:03:04 if the first one didn't time out until 10:03:07?",
+    "zh": "第一筆報價請求到 10:03:07 才逾時，怎麼 10:03:04 就已經送出第二筆了？"
+  },
+  {
+    "expected": "screen",
+    "en": "All I've got is a screenshot of a group chat saying my practice order filled. Is that enough to count it as a trade?",
+    "zh": "我手上只有一張群組對話截圖，裡面說我的模擬單成交了。這樣就能算一筆交易嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "Someone on the call said my sell order went through. Can I use their word as proof?",
+    "zh": "通話時有人說我的賣單成交了，光憑他口頭這麼說就能當作成交證明嗎？"
+  },
+  {
+    "expected": "missing",
+    "en": "My practice log shows the buy, but there's no sale anywhere. How do I tell whether the position was ever closed?",
+    "zh": "模擬交易紀錄裡有買進，卻找不到任何賣出紀錄。我要怎麼知道這筆部位後來到底有沒有平倉？"
+  },
+  {
+    "expected": "missing",
+    "en": "I've got a fill for all 30 shares on the way in. Can I mark the trade as closed if the exit history is blank?",
+    "zh": "買進的 30 股都有成交紀錄，但出場紀錄是空的。這筆可以標成已平倉嗎？"
+  },
+  {
+    "expected": "quote",
+    "en": "The order preview put my buy at about $18.40. Does that price belong in my trade log if the order never filled?",
+    "zh": "下單預覽顯示預估買價約 18.40 美元。這張單一直沒成交，交易紀錄裡也要填這個價格嗎？"
+  },
+  {
+    "expected": "quote",
+    "en": "Can I book a practice sale at the estimated bid I saw even though I never hit Sell?",
+    "zh": "我當時根本沒按賣出，還能用畫面上的預估買方出價記一筆模擬賣出嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "My buy was for the ordinary shares, but the sale is for the same company's depositary receipts. Can those two fills be paired?",
+    "zh": "我買進的是普通股，賣出的卻是同一家公司的存託憑證。這兩筆成交可以配成一筆買賣嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "I bought 80 shares in the simulator and sold 25. How many shares should the app still show me holding?",
+    "zh": "我在模擬帳戶買了 80 股，後來賣掉 25 股。App 裡應該還剩幾股？"
+  },
+  {
+    "expected": "fees",
+    "en": "The commission box is empty on my paper trade. Should I put in zero?",
+    "zh": "模擬交易的手續費欄是空白的，我該填 0 嗎？"
+  },
+  {
+    "expected": "fees",
+    "en": "I haven't found out what the broker would charge for selling yet. Is it safe to treat the sale as commission-free for now?",
+    "zh": "我還沒查到券商賣出時會收多少手續費，可以先當作免手續費嗎？"
+  },
+  {
+    "expected": "probe",
+    "en": "I tried a few prices in the simulator just to see how it worked. Why is that stock showing up in my holdings?",
+    "zh": "我只是在模擬器裡試填幾個價格，看看怎麼操作。這檔股票怎麼會跑到我的持股裡？"
+  },
+  {
+    "expected": "probe",
+    "en": "Can I test what happens if a stock hits $50 while keeping my practice portfolio empty?",
+    "zh": "我想測試股價碰到 50 美元時會發生什麼事，可以讓模擬帳戶維持空手嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "I imported last month's statement twice by mistake. Do I really have twice as many trades now?",
+    "zh": "我不小心把上個月的對帳單匯入兩次，交易筆數真的要算兩倍嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "Both rows have the same execution ID, time and share count. Should I count that fill once or twice?",
+    "zh": "這兩列的成交編號、時間和股數都一樣。這筆成交要算一次還是兩次？"
+  },
+  {
+    "expected": "paper",
+    "en": "In my paper account I bought 20 shares at $15 and sold them all at $18. Total costs were $4 for the whole trade. What was my net profit?",
+    "zh": "我在模擬帳戶以每股 15 美元買了 20 股，再以每股 18 美元全部賣出。買賣成本合計 4 美元，這筆淨賺多少？"
+  },
+  {
+    "expected": "paper",
+    "en": "How much did I lose on a practice trade if I bought 50 shares at $12.50, sold all 50 at $12 and paid $1 each way with no other charges?",
+    "zh": "這筆模擬交易以每股 12.50 美元買進 50 股，再以每股 12 美元全數賣出。買賣各收 1 美元，沒有其他費用，總共虧了多少？"
+  },
+  {
+    "expected": "review",
+    "en": "I got a receipt for looking up my simulated gains. Does that prove any money actually reached my bank account?",
+    "zh": "我拿到一張查詢模擬獲利的回執，這能證明真的有錢匯進我的銀行帳戶嗎？"
+  },
+  {
+    "expected": "review",
+    "en": "The receipt says my balance inquiry was successful. Can I take that as confirmation that the bank has credited me the cash?",
+    "zh": "回執上寫著餘額查詢成功，這樣就能確定銀行已經把款項存入我的帳戶了嗎？"
+  },
+  {
+    "expected": null,
+    "en": "How do I keep my glasses from fogging up when I wear a mask?",
+    "zh": "戴口罩時要怎麼讓眼鏡不要起霧？"
+  },
+  {
+    "expected": null,
+    "en": "Can I freeze leftover rice in single portions?",
+    "zh": "吃剩的白飯可以分成一人份冷凍嗎？"
+  },
+  {
+    "expected": null,
+    "en": "What's a quiet way to get some exercise in an upstairs apartment?",
+    "zh": "住公寓樓上，有什麼運動可以在家做，又不會吵到樓下？"
+  },
+  {
+    "expected": "mixed",
+    "en": "Can I put zero for the commission I don't know yet, and why did the backup feed get a request before the main one timed out?",
+    "zh": "還不知道手續費是多少，可以先填 0 嗎？另外，主要報價來源還沒逾時，為什麼就先向備用來源查價了？"
+  },
+  {
+    "expected": "mixed",
+    "en": "Do I count two rows with the same execution ID as one trade, and does my balance lookup receipt prove the money hit my bank account?",
+    "zh": "兩列紀錄的成交編號相同，要合併算一筆嗎？還有，餘額查詢回執能證明錢已經進了我的銀行帳戶嗎？"
+  }
+]

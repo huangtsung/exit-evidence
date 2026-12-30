@@ -1,0 +1,112 @@
+[
+  {
+    "expected": "sequence",
+    "zh": "我先問了備用管道的價錢，過幾分鐘原本那條路才確定走不通，這筆備用報價能拿來算損益嗎？",
+    "en": "I got a backup quote a few minutes before I found out my first option had failed. Can I use that quote to work out my P&L?"
+  },
+  {
+    "expected": "sequence",
+    "zh": "原本那家回覆沒辦法成交，我才去問第二家，這樣詢價的順序有符合規定嗎？",
+    "en": "I waited until the first provider said it couldn't fill my order before asking another one for a price. Did I do that in the right order?"
+  },
+  {
+    "expected": "screen",
+    "zh": "群組有人貼截圖說這筆賺了八百，我手上就只有那張圖，可以加進小計嗎？",
+    "en": "Someone in the group chat posted a screenshot claiming an $800 profit. Is that screenshot alone enough to include it in my subtotal?"
+  },
+  {
+    "expected": "screen",
+    "zh": "朋友轉來一張群裡流傳的對帳圖，說昨天那單賠了兩百，這樣就能認列虧損了嗎？",
+    "en": "A friend forwarded a screenshot of a statement going around the chat. People say yesterday’s trade lost $200. Can I record the loss on that basis?"
+  },
+  {
+    "expected": "missing",
+    "zh": "買進那筆有紀錄，可是後來到底多少錢賣掉的查不到，這單損益要怎麼列？",
+    "en": "I have a record of the purchase, but I can't find what it sold for. How should I report the P&L on this trade?"
+  },
+  {
+    "expected": "missing",
+    "zh": "我昨天買完就沒再看到後續紀錄，連有沒有賣掉都不清楚，今天結算要算這筆嗎？",
+    "en": "The records stop right after yesterday's buy. I don't even know whether I sold it. Should I count it when I total things up today?"
+  },
+  {
+    "expected": "quote",
+    "zh": "賣出那邊顯示有人願意出 52 元，我可以直接把 52 元當成賣掉的價格嗎？",
+    "en": "The bid on the sell screen was $52. Can I put down $52 as the price I sold at?"
+  },
+  {
+    "expected": "quote",
+    "zh": "對方有回我一個買進價，但沒說訂單有沒有成交，這個價錢能當我的買進成本嗎？",
+    "en": "The provider quoted me a purchase price but never confirmed a fill. Does that price count as my entry cost?"
+  },
+  {
+    "expected": "match",
+    "zh": "我買了十個，掛賣十個卻只成交六個，算已實現損益時數量要填多少？",
+    "en": "I bought ten units and put all ten up for sale, but only six sold. What quantity should I use for realized P&L?"
+  },
+  {
+    "expected": "match",
+    "zh": "買進單跟賣出單的品項一樣，可是一張寫美元、一張寫台幣，兩張金額可以直接相減嗎？",
+    "en": "The buy and sell slips are for the same item, but one is in US dollars and the other in Taiwan dollars. Can I just subtract the two amounts?"
+  },
+  {
+    "expected": "fees",
+    "zh": "成交明細的手續費那格是空白，我先填 0 算淨利可以嗎？",
+    "en": "The fee field on my trade confirmation is blank. Can I enter zero for now to calculate net profit?"
+  },
+  {
+    "expected": "fees",
+    "zh": "買賣兩邊都有成交金額，只是還查不到平台收了多少費用，做小計時能先當作免手續費嗎？",
+    "en": "I've got the amounts for both fills, but I can't see what the platform charged yet. Is it okay to assume the trade was fee-free for the subtotal?"
+  },
+  {
+    "expected": "probe",
+    "zh": "我根本還沒買，只是點進去試一下現在能賣多少，這次試價要記進損益表嗎？",
+    "en": "I haven't bought anything yet. I just clicked through to see what I could sell for right now. Does that price check go on my P&L statement?"
+  },
+  {
+    "expected": "probe",
+    "zh": "空手的時候我用試算功能看了一下賣出能拿回多少，這算有一筆賣出收入嗎？",
+    "en": "While I had no position, I used the calculator to preview the proceeds from a sale. Does that count as money from a sale?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "同一筆成交單我匯入了兩次，單號完全一樣，月底加總要留幾筆？",
+    "en": "I imported the same trade confirmation twice. Both entries have the exact same transaction ID. How many should I keep in the monthly total?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "信箱那張收據跟平台下載的明細都是同一次買賣，算小計時兩份都要加嗎？",
+    "en": "The receipt in my inbox and the statement I downloaded from the platform cover the same trade. Should I add both to the subtotal?"
+  },
+  {
+    "expected": "paper",
+    "zh": "模擬帳戶裡我每個 40 元買了 5 個，後來每個 46 元全賣掉，買賣手續費合計 4 元，這筆淨賺多少？",
+    "en": "In my paper account, I bought five units at $40 each and sold all of them at $46 each. Fees came to $4 for both sides combined. What's my net profit?"
+  },
+  {
+    "expected": "paper",
+    "zh": "這次模擬買進 3 個都成交在 120 元，出場時 3 個都賣在 115 元，進出各收 2 元，損益小計要填多少？",
+    "en": "My simulated order filled for three units at $120 apiece. I sold all three at $115 each and paid $2 on the way in and another $2 on the way out. What amount goes in the P&L subtotal?"
+  },
+  {
+    "expected": "review",
+    "zh": "我查到一筆模擬獲利的檢索紀錄，光憑這個就能說銀行帳戶真的有收到錢嗎？",
+    "en": "I found a search log entry for a simulated profit. Is that alone enough to say real money reached my bank account?"
+  },
+  {
+    "expected": "review",
+    "zh": "系統有留下我查詢那筆模擬收益的時間，這能當成銀行已經入帳的證明嗎？",
+    "en": "The system logged when I looked up those paper gains. Does that timestamp prove the bank credited my account?"
+  },
+  {
+    "expected": null,
+    "zh": "我在二手社團賣行李箱，買家問報價有沒有含運，怎麼回比較客氣？",
+    "en": "I'm selling a suitcase in a secondhand group. What's a polite way to answer a buyer asking whether my price includes shipping?"
+  },
+  {
+    "expected": null,
+    "zh": "我買演唱會門票時訂單顯示交易成功，想把電子票轉給朋友，要去哪裡操作？",
+    "en": "My concert ticket order says the transaction went through. Where do I go to transfer the e-ticket to a friend?"
+  }
+]

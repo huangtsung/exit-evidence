@@ -1,0 +1,1859 @@
+{
+  "receipts": 41,
+  "scores": {
+    "previous": {
+      "zh": {
+        "n": 40,
+        "correct": 5,
+        "wrong": 3,
+        "withheld": 32,
+        "clarify": 0
+      },
+      "en": {
+        "n": 40,
+        "correct": 9,
+        "wrong": 13,
+        "withheld": 18,
+        "clarify": 0
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 12,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 5,
+        "withheld": 3,
+        "clarify": 0
+      }
+    },
+    "current": {
+      "zh": {
+        "n": 40,
+        "correct": 36,
+        "wrong": 1,
+        "withheld": 3,
+        "clarify": 2
+      },
+      "en": {
+        "n": 40,
+        "correct": 35,
+        "wrong": 2,
+        "withheld": 3,
+        "clarify": 1
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 12,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 1,
+        "withheld": 7,
+        "clarify": 7
+      }
+    }
+  },
+  "previous": [
+    {
+      "id": "holdout-g-1-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-1-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-2-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-2-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "does quote",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-g-3-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-3-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": "screenshot gain",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-g-4-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-4-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-5-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "取得同一筆模擬賣出的成交回報與費用",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-g-5-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": "look sell",
+      "rule": "probe"
+    },
+    {
+      "id": "holdout-g-6-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-6-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": "missing mark",
+      "rule": "missing"
+    },
+    {
+      "id": "holdout-g-7-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-7-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "gain report",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-g-8-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-8-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-9-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-9-en",
+      "lang": "en",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-10-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-10-en",
+      "lang": "en",
+      "expected": "match",
+      "query": "match sale",
+      "rule": "match"
+    },
+    {
+      "id": "holdout-g-11-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-11-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-12-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-12-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-13-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-13-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-14-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": "這是測試報價",
+      "rule": "probe"
+    },
+    {
+      "id": "holdout-g-14-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": "order quote",
+      "rule": null
+    },
+    {
+      "id": "holdout-g-15-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-15-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-16-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-16-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "price execution",
+      "rule": "missing"
+    },
+    {
+      "id": "holdout-g-17-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-17-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "each side",
+      "rule": "fees"
+    },
+    {
+      "id": "holdout-g-18-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "這筆模擬買賣完整",
+      "rule": "paper"
+    },
+    {
+      "id": "holdout-g-18-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "round trip",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-g-19-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-19-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "timestamp sale",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-g-20-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-20-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "receipt lookup",
+      "rule": "review"
+    },
+    {
+      "id": "holdout-g-21-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-21-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-22-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-22-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-23-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-23-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-24-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-g-24-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": "does quote",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-g-25-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": "無法證明錢已經入帳",
+      "rule": "review"
+    },
+    {
+      "id": "holdout-g-25-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": "still does",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-h-1-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-1-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "time early",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-h-2-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-2-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "still later",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-h-3-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": "若只有一張寫著獲利",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-h-3-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": "screenshot gain",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-h-4-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-4-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-5-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "請提供可核對的逐筆成交紀錄",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-h-5-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-6-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-6-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-7-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": "稍後的委託卻沒有成交",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-h-7-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-8-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-8-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "does time",
+      "rule": "sequence"
+    },
+    {
+      "id": "holdout-h-9-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-9-en",
+      "lang": "en",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-10-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-10-en",
+      "lang": "en",
+      "expected": "match",
+      "query": "matched sale",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-h-11-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-11-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "blank zero",
+      "rule": "fees"
+    },
+    {
+      "id": "holdout-h-12-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-12-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "both fills",
+      "rule": "paper"
+    },
+    {
+      "id": "holdout-h-13-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-13-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-14-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-14-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-15-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": "取得同一筆模擬賣出的成交回報與費用",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-h-15-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "report execution",
+      "rule": "screen"
+    },
+    {
+      "id": "holdout-h-16-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-16-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "counting keep",
+      "rule": "quote"
+    },
+    {
+      "id": "holdout-h-17-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "這筆模擬買賣完整",
+      "rule": "paper"
+    },
+    {
+      "id": "holdout-h-17-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "each side",
+      "rule": "fees"
+    },
+    {
+      "id": "holdout-h-18-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-18-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "each costs",
+      "rule": "fees"
+    },
+    {
+      "id": "holdout-h-19-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-19-en",
+      "lang": "en",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-20-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-20-en",
+      "lang": "en",
+      "expected": "review",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-21-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-21-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-22-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-22-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-23-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-23-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-24-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-24-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": "blank first",
+      "rule": "fees"
+    },
+    {
+      "id": "holdout-h-25-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null
+    },
+    {
+      "id": "holdout-h-25-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": "arrive quote",
+      "rule": "sequence"
+    }
+  ],
+  "current": [
+    {
+      "id": "holdout-g-1-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-1-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-2-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-2-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-3-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-3-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-4-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-4-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-g-5-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-5-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-6-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-6-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-7-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-7-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-8-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-8-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-9-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-9-en",
+      "lang": "en",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-10-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-10-en",
+      "lang": "en",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-11-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-11-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-12-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-12-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-13-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-13-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-14-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-14-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-15-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-15-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-16-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-g-16-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-17-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-17-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-18-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-18-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-19-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-19-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-20-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-20-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-21-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-21-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-22-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-22-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-23-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-23-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-g-24-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-g-24-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-g-25-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-g-25-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-h-1-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-1-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-2-zh",
+      "lang": "zh",
+      "expected": "sequence",
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-2-en",
+      "lang": "en",
+      "expected": "sequence",
+      "query": "fallback chronology",
+      "rule": "sequence",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-3-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-3-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-4-zh",
+      "lang": "zh",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-4-en",
+      "lang": "en",
+      "expected": "screen",
+      "query": "screenshot claim",
+      "rule": "screen",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-5-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-5-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-6-zh",
+      "lang": "zh",
+      "expected": "missing",
+      "query": "missing exit",
+      "rule": "missing",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-6-en",
+      "lang": "en",
+      "expected": "missing",
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-7-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-7-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-8-zh",
+      "lang": "zh",
+      "expected": "quote",
+      "query": "indicative quotation",
+      "rule": "quote",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-8-en",
+      "lang": "en",
+      "expected": "quote",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-9-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-9-en",
+      "lang": "en",
+      "expected": "match",
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-10-zh",
+      "lang": "zh",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-10-en",
+      "lang": "en",
+      "expected": "match",
+      "query": "quantity mismatch",
+      "rule": "match",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-11-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-11-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-12-zh",
+      "lang": "zh",
+      "expected": "fees",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-h-12-en",
+      "lang": "en",
+      "expected": "fees",
+      "query": "unknown fees",
+      "rule": "fees",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-13-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-13-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-14-zh",
+      "lang": "zh",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-14-en",
+      "lang": "en",
+      "expected": "probe",
+      "query": "diagnostic probe",
+      "rule": "probe",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-15-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-15-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-16-zh",
+      "lang": "zh",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-16-en",
+      "lang": "en",
+      "expected": "duplicate",
+      "query": "duplicate ticket",
+      "rule": "duplicate",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-17-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-17-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-18-zh",
+      "lang": "zh",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-18-en",
+      "lang": "en",
+      "expected": "paper",
+      "query": "paper subtotal",
+      "rule": "paper",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-19-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-19-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-20-zh",
+      "lang": "zh",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-20-en",
+      "lang": "en",
+      "expected": "review",
+      "query": "manual review",
+      "rule": "review",
+      "status": "match"
+    },
+    {
+      "id": "holdout-h-21-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-21-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-22-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-22-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-23-zh",
+      "lang": "zh",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-23-en",
+      "lang": "en",
+      "expected": null,
+      "query": null,
+      "rule": null,
+      "status": "abstain"
+    },
+    {
+      "id": "holdout-h-24-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-h-24-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-h-25-zh",
+      "lang": "zh",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    },
+    {
+      "id": "holdout-h-25-en",
+      "lang": "en",
+      "expected": "mixed",
+      "query": null,
+      "rule": null,
+      "status": "clarify"
+    }
+  ],
+  "lookups": [
+    {
+      "query": "fallback chronology",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "does quote",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "screenshot claim",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "screenshot gain",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "取得同一筆模擬賣出的成交回報與費用",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "indicative quotation",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "look sell",
+      "match": "all",
+      "hits": [
+        "probe"
+      ]
+    },
+    {
+      "query": "missing exit",
+      "match": "all",
+      "hits": [
+        "missing"
+      ]
+    },
+    {
+      "query": "missing mark",
+      "match": "all",
+      "hits": [
+        "missing"
+      ]
+    },
+    {
+      "query": "gain report",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "paper subtotal",
+      "match": "all",
+      "hits": [
+        "paper"
+      ]
+    },
+    {
+      "query": "quantity mismatch",
+      "match": "all",
+      "hits": [
+        "match"
+      ]
+    },
+    {
+      "query": "match sale",
+      "match": "all",
+      "hits": [
+        "match"
+      ]
+    },
+    {
+      "query": "unknown fees",
+      "match": "all",
+      "hits": [
+        "fees"
+      ]
+    },
+    {
+      "query": "diagnostic probe",
+      "match": "all",
+      "hits": [
+        "probe"
+      ]
+    },
+    {
+      "query": "這是測試報價",
+      "match": "all",
+      "hits": [
+        "probe"
+      ]
+    },
+    {
+      "query": "order quote",
+      "match": "all",
+      "hits": [
+        "quote",
+        "sequence"
+      ]
+    },
+    {
+      "query": "duplicate ticket",
+      "match": "all",
+      "hits": [
+        "duplicate"
+      ]
+    },
+    {
+      "query": "price execution",
+      "match": "all",
+      "hits": [
+        "missing"
+      ]
+    },
+    {
+      "query": "each side",
+      "match": "all",
+      "hits": [
+        "fees"
+      ]
+    },
+    {
+      "query": "這筆模擬買賣完整",
+      "match": "all",
+      "hits": [
+        "paper"
+      ]
+    },
+    {
+      "query": "round trip",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "manual review",
+      "match": "all",
+      "hits": [
+        "review"
+      ]
+    },
+    {
+      "query": "timestamp sale",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "receipt lookup",
+      "match": "all",
+      "hits": [
+        "review"
+      ]
+    },
+    {
+      "query": "無法證明錢已經入帳",
+      "match": "all",
+      "hits": [
+        "review"
+      ]
+    },
+    {
+      "query": "still does",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "time early",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "still later",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "若只有一張寫著獲利",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "請提供可核對的逐筆成交紀錄",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "稍後的委託卻沒有成交",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "does time",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    },
+    {
+      "query": "matched sale",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "blank zero",
+      "match": "all",
+      "hits": [
+        "fees"
+      ]
+    },
+    {
+      "query": "both fills",
+      "match": "all",
+      "hits": [
+        "paper"
+      ]
+    },
+    {
+      "query": "report execution",
+      "match": "all",
+      "hits": [
+        "screen"
+      ]
+    },
+    {
+      "query": "counting keep",
+      "match": "all",
+      "hits": [
+        "quote"
+      ]
+    },
+    {
+      "query": "each costs",
+      "match": "all",
+      "hits": [
+        "fees"
+      ]
+    },
+    {
+      "query": "blank first",
+      "match": "all",
+      "hits": [
+        "fees"
+      ]
+    },
+    {
+      "query": "arrive quote",
+      "match": "all",
+      "hits": [
+        "sequence"
+      ]
+    }
+  ]
+}

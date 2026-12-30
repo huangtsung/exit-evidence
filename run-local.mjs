@@ -150,10 +150,18 @@ async function main(){
     const {verifyRun}=await import('./verify.mjs');
     verifyRun(rec);
     const {testQuestions}=await import('./questions.mjs');
+    const {compareHoldout}=await import('./search-test.mjs');
     const questionDir=join(run,'questions');
     mkdirSync(questionDir);
     const report=await testQuestions({
       search, verified, bytes:readFileSync(pack),
+      async compare(options) {
+        const result=await compareHoldout(options);
+        emit(join(questionDir,'comparison.json'),result);
+        if(process.argv.includes('--write-comparison')) emit(join(root,'benchmarks','comparison.json'),result);
+        assert.deepEqual(result,json(join(root,'benchmarks','comparison.json')));
+        console.log('Replayed held-out comparison',result.receipts,'distinct lookups',result.scores);
+      },
       exportReceipt(id){
         const file=join(questionDir,id+'.json');
         command([cli,'receipt','export',id,'--config',config,'--redact','--out',file]);

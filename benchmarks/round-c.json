@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "sequence",
+    "zh": "平常用的報價站一連就回「服務暫停」，我還得等滿三秒才能改問第二家嗎？",
+    "en": "My usual quote service immediately said it was down. Do I still have to wait the full three seconds before trying the second provider?"
+  },
+  {
+    "expected": "sequence",
+    "zh": "第一家逾時才去問備援，結果備援先回，第一家的價格又晚半拍跳出來。這次詢價到底聽誰的？",
+    "en": "I tried the backup after the first provider timed out. The backup replied first, then the original quote popped up a moment later. Which one should I use for this request?"
+  },
+  {
+    "expected": "screen",
+    "zh": "群組裡有人貼了一張今天賺兩萬的對帳單截圖，光看這張能把他的戰績算進排行榜嗎？",
+    "en": "Someone in our trading group posted a screenshot of a statement showing a NT$20,000 gain today. Is that enough to count the result on our leaderboard?"
+  },
+  {
+    "expected": "screen",
+    "zh": "讀書會的學長在語音裡說他早上有成交，我只聽到他自己這樣講，這筆可以算數嗎？",
+    "en": "A senior member of our study group said on a voice call that his order filled this morning. Can I count the trade based on his word alone?"
+  },
+  {
+    "expected": "missing",
+    "zh": "昨天那筆模擬買進還查得到，可是收盤前那段出場紀錄整個不見了。日結時這筆要怎麼列？",
+    "en": "I can still see yesterday’s simulated buy, but the whole section with the exits before the close is gone. How should I list this trade in the daily report?"
+  },
+  {
+    "expected": "missing",
+    "zh": "換手機之後，練習帳戶只剩上週建倉的明細，後來有沒有平掉已經查不到了。還能算這筆最後賺賠多少嗎？",
+    "en": "After switching phones, all I have in my practice account is last week’s entry record. I can’t tell if the position was ever closed. Can I still work out the final profit or loss?"
+  },
+  {
+    "expected": "quote",
+    "zh": "賣單預覽顯示預估能拿回 8,600 元，我看到這裡就按取消了。這個金額要記進賣出收入嗎？",
+    "en": "The sell order preview said I’d get about NT$8,600. I canceled at that point. Should I record that amount as sale proceeds?"
+  },
+  {
+    "expected": "quote",
+    "zh": "模擬器有算出這張單大概會買在 42.5 元，但狀態一直是「未成交」。我能拿 42.5 元當買進成本嗎？",
+    "en": "The simulator estimated a buy price of NT$42.50, but the order still says “Unfilled.” Can I use NT$42.50 as my purchase cost?"
+  },
+  {
+    "expected": "match",
+    "zh": "同一檔基金的台幣級別跟美元級別，匯出來的簡稱剛好一樣。台幣那筆買進能跟美元那筆贖回配在一起算嗎？",
+    "en": "The TWD and USD share classes of a fund have the same short name in my export. Can I match the purchase in the TWD class with the redemption in the USD class?"
+  },
+  {
+    "expected": "match",
+    "zh": "我在練習帳戶一次買了 600 股，今天只賣掉 250 股。算已實現損益時，買進成本要分多少給這次賣出的部分？",
+    "en": "I bought 600 shares in one go in my practice account and sold just 250 today. How much of the purchase cost should I allocate to this sale when calculating realized profit or loss?"
+  },
+  {
+    "expected": "fees",
+    "zh": "買賣都成交了，匯出的手續費欄卻是空白。做試算表時可以直接補 0 嗎？",
+    "en": "Both orders filled, but the commission field in the export is blank. Can I just put a zero in my spreadsheet?"
+  },
+  {
+    "expected": "fees",
+    "zh": "這個月有手續費優惠，我還不知道折完實際收多少。先當作免手續費算淨利，這樣妥當嗎？",
+    "en": "There’s a commission discount this month, and I don’t know what I’ll actually be charged yet. Is it reasonable to assume the trades were commission-free when calculating net profit for now?"
+  },
+  {
+    "expected": "probe",
+    "zh": "我手上一股都沒有，只是想看看一次賣十張會報什麼價。這種試價要放進我的交易日誌嗎？",
+    "en": "I don’t own a single share. I just wanted to see what price I’d get for selling ten lots. Does that price check belong in my trading journal?"
+  },
+  {
+    "expected": "probe",
+    "zh": "剛開的練習帳戶還是空的，我拿幾檔股票輪流試價，想比較買賣價差。這樣會算我有開倉嗎？",
+    "en": "My new practice account is still empty. I checked prices on a few stocks to compare bid-ask spreads. Does that count as opening a position?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "我先匯了這週的成交表，又把整個月的報表倒進去，這週的交易現在每筆都出現兩次。怎麼避免損益跟著算兩遍？",
+    "en": "I imported this week’s trades and then the entire monthly statement. Now every trade from this week shows up twice. How do I keep the profit and loss from being counted twice too?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "斷線重連後又收到一次成交通知，連成交序號都跟剛才一樣。這要新增一筆還是沿用原來那筆？",
+    "en": "After reconnecting, I got another fill notification with the exact same execution ID as before. Should I add a new entry or keep the original one?"
+  },
+  {
+    "expected": "paper",
+    "zh": "今天模擬買進 1,000 股，每股 38 元，後來全數以 39.2 元賣出。買進手續費 54 元，賣出手續費 56 元，證交稅 118 元，沒有其他費用。這趟淨賺多少台幣？",
+    "en": "In today’s simulation I bought 1,000 shares at NT$38 each and sold them all at NT$39.20. I paid NT$54 in buy commission, NT$56 in sell commission and NT$118 in transaction tax. There were no other costs. What was my net profit in TWD?"
+  },
+  {
+    "expected": "paper",
+    "zh": "幫我算一下美股這筆紙上交易虧多少美元。我用每股 75.50 美元買了 40 股，整筆在 74 美元出清，買賣兩邊各收 1 美元，其他稅費都是 0。",
+    "en": "How much did I lose in US dollars on this paper trade? I bought 40 shares of a US stock at $75.50 each and sold the whole position at $74. I paid $1 on each side, with no other taxes or fees."
+  },
+  {
+    "expected": "review",
+    "zh": "查帳工具給了我一張檢索收據，上面寫「成功找到匯款紀錄」。光憑這張就能證明我的銀行帳戶真的收到錢了嗎？",
+    "en": "My reconciliation tool gave me a search receipt saying it found a transfer record. Does that receipt alone prove the money actually reached my bank account?"
+  },
+  {
+    "expected": "review",
+    "zh": "同事拿出系統查詢回執，說有查到那筆款項的文件編號。這份回執能當作銀行已經入帳的證明嗎？",
+    "en": "My coworker showed me a retrieval receipt from the system listing the document number it found for a payment. Can that receipt serve as proof that the bank credited the account?"
+  },
+  {
+    "expected": null,
+    "zh": "剛煮好的白飯要怎麼分裝冷凍，微波之後才不會乾乾的？",
+    "en": "How should I portion and freeze freshly cooked rice so it won’t dry out when I microwave it?"
+  },
+  {
+    "expected": null,
+    "zh": "陽台風很大，曬床單有什麼方法才不會一直捲成一團？",
+    "en": "My balcony gets really windy. How can I hang my sheets out to dry without them getting all twisted up?"
+  },
+  {
+    "expected": null,
+    "zh": "週末想帶小朋友在家玩，只有紙杯跟棉線可以做什麼玩具？",
+    "en": "I’d like to make a toy with the kids at home this weekend. What can we make with just paper cups and cotton string?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "昨天同一個成交序號重複匯入，要怎麼處理？另外，今天另一筆交易還不知道手續費，可不可以先填零？",
+    "en": "How should I handle an execution ID that got imported twice yesterday? Also, can I enter zero for the commission on a different trade today if I don’t know the amount yet?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "主報價站沒回應，要等多久才換備援？還有，上週模擬買進那筆找不到後續平倉資料，週報裡要怎麼算？",
+    "en": "How long should I wait before switching to the backup if the main quote service doesn’t respond? And how should I handle last week’s simulated purchase in my weekly report if I can’t find the closing records?"
+  }
+]

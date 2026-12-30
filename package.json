@@ -8,7 +8,9 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "test": "node test.mjs && node check-paper-subtotal.mjs && node verify.mjs && node questions.mjs",
+    "test": "node test.mjs && node check-paper-subtotal.mjs && node verify.mjs && node questions.mjs && node search-test.mjs && node batch-test.mjs && node oracle-test.mjs && node mcp-test.mjs",
+    "demo": "node mcp-test.mjs --demo",
+    "mcp": "node mcp-server.mjs",
     "replay": "node run-local.mjs",
     "render": "node render.mjs && node build-site.mjs",
     "test:web": "node test-web.mjs"

@@ -6,7 +6,7 @@ const val = x => x == null ? '—' : (x < 0 ? '−' : '') + '$' + (Math.abs(x) /
 const fee = x => x == null ? t('Missing', '缺漏') : val(x);
 const note = (record, index) => en ? notes[index] : record.note;
 const time = ms => (ms / 1000).toFixed(3) + ' s';
-let active = 0, step = 0, custom = location.hash === '#custom';
+let active = 0, step = 0, custom = false;
 const languageURL = $('language').getAttribute('href');
 
 function scenario(e) {
@@ -120,10 +120,11 @@ function display(e, row) {
 }
 
 function totals(result) {
-  const amount = result ? val(result.subtotal) : '—';
+  const amount = result?.counted ? val(result.subtotal) : '—';
   $('amount').textContent = amount;
   $('amount').className = (result?.subtotal < 0 ? 'down ' : '') + (amount.length > 8 ? 'wide' : '');
   $('count').textContent = result ? result.counted + ' / ' + result.rows.length : '—';
+  $('basis').textContent = result && !result.counted ? t('No eligible lots', '無可計入交易') : t('Closed lots · USD', '已結清 · 美元');
   const excluded = result ? result.rows.length - result.counted : 0;
   $('rest').textContent = result ? t(excluded + ' excluded', excluded + ' 筆未計入') : t('Check inputs', '請確認輸入');
 }
@@ -210,13 +211,10 @@ function renderCustom() {
   display(lot, result.rows[0]);
 }
 
-function mode(useCustom) {
+function showRecords(useCustom) {
   custom = useCustom;
-  $('examples').setAttribute('aria-pressed', String(!custom));
-  $('custom').setAttribute('aria-pressed', String(custom));
   $('editor').hidden = $('live').hidden = !custom;
   $('queue').hidden = custom;
-  $('language').href = languageURL + (custom ? '#custom' : '');
   $('hint').textContent = custom
     ? t('Change the quote, then the sale total. Only one changes the net result. Your entries stay in this tab.',
         '先改報價，再改賣出成交總額，看看哪個會改變損益。輸入內容只留在這個分頁。')
@@ -225,8 +223,6 @@ function mode(useCustom) {
   if (custom) renderCustom();
   else renderExamples();
 }
-$('examples').addEventListener('click', () => mode(false));
-$('custom').addEventListener('click', () => mode(true));
 $('editor').addEventListener('input', renderCustom);
 $('restore').addEventListener('click', () => {
   for (const el of $('editor').querySelectorAll('input')) {
@@ -254,11 +250,6 @@ $('detail').addEventListener('click', event => {
   $('detail').querySelector('[data-step][aria-pressed=true]').focus({preventScroll:true});
 });
 $('filter').addEventListener('change', renderExamples);
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#custom') mode(true);
-  else if (location.hash === '#examples' || !location.hash) mode(false);
-});
-mode(custom);
 
 // Compare actual recorded lookups. Keep the expected label separate from retrieval.
 const probe = $('probe');

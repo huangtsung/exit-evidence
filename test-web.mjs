@@ -38,13 +38,13 @@ function checkPage() {
     rule('paper'); subtotal('7.50');
     set('quoteAmount', '99.00'); subtotal('7.50');
     set('sellAmount', '18.00'); subtotal('-2.50');
-    set('sellFee', ''); rule('fees'); subtotal('0.00');
+    set('sellFee', ''); rule('fees'); subtotal('—');
     set('sellFee', '0'); rule('paper'); subtotal('-2.25');
-    click('filled'); rule('quote'); subtotal('0.00');
+    click('filled'); rule('quote'); subtotal('—');
     click('filled'); rule('paper');
-    set('sellQty', 3); rule('match'); subtotal('0.00');
+    set('sellQty', 3); rule('match'); subtotal('—');
     set('sellQty', 10); rule('paper');
-    click('linked'); rule('review'); subtotal('0.00');
+    click('linked'); rule('review'); subtotal('—');
     click('linked'); rule('paper');
     set('delay', -400); rule('sequence'); const early = text('why');
     set('delay', 0); rule('sequence');
@@ -55,7 +55,58 @@ function checkPage() {
     set('delay', 300); set('buyAmount', '2.999'); rule('invalid');
     set('buyAmount', '<i>bad</i>'); rule('invalid');
     click('restore'); rule('paper'); subtotal('7.50');
+    set('sellAmount','20.50'); rule('paper'); subtotal('0.00');
+    click('filled'); rule('quote'); subtotal('—');
+    click('filled'); rule('paper'); subtotal('0.00');
     expect(byId('language').getAttribute('href').split('#')[0] === (zh ? 'index.html' : 'review.html'), 'Language URL');
+    click('ask');
+    expect(byId('benchSelect').options.length === 50,'Missing held-out items');
+    click('benchMiss');
+    expect(byId('benchSelect').options.length === (zh?4:6),'Missing error examples');
+    click('benchMiss');
+    for (const [i,row] of heldOut.entries()) {
+      byId('benchSelect').value = String(i);
+      byId('benchSelect').dispatchEvent(new Event('change'));
+      expect(text('benchCase').includes(row.question),'Wrong test question');
+      click('benchTry');
+      expect(byId('question').value===row.question && byId('answer').dataset.status===row.status &&
+        byId('answer').dataset.rule===(row.rule||''),'Different browser result for '+row.id);
+    }
+    const ask = (prompt, status, key = '') => {
+      set('question', prompt);
+      click('askGo');
+      const answer = byId('answer');
+      expect(answer.dataset.status === status && answer.dataset.rule === key, 'Invalid question outcome: ' + status);
+      expect(!answer.querySelector('img'), 'Unsafe rendering');
+      expect(text('answer').includes('qr_') === Boolean(key), 'Unexpected evidence');
+    };
+    ask(zh ? '賣出手續費沒有填，可以算零嗎？' : 'The sale fee is missing. Can I assume zero?', 'match','fees');
+    ask(zh ? '我只有賣出報價，沒有成交，可以計入嗎？' : 'I have a sell quote but no fill. Can I count it?', 'match','quote');
+    ask(zh ? '同一張賣單重複了，還缺手續費，能計入嗎？' : 'The trade ID appears twice and the fee is missing.', 'clarify');
+    ask('<img alt="commission">', 'abstain');
+    ask('Why do autumn leaves change colour?', 'abstain');
+    click('batch');
+    for (const format of ['csv','json']) {
+      byId('batchFormat').value = format;
+      byId('batchFormat').dispatchEvent(new Event('change',{bubbles:true}));
+      click('loadSample');
+      subtotal('-1.50');
+      expect(text('count').replaceAll(' ', '') === '3/8', 'Wrong batch count');
+      expect(byId('batchResults').dataset.status === 'ready' && !byId('downloadReport').disabled, 'No report');
+      expect(document.querySelectorAll('#batchResults tbody tr').length === 8, 'Incomplete batch');
+      if (format === 'csv') {
+        const lines = byId('batchInput').value.trimEnd().split('\n');
+        expect(lines[4].endsWith(','),'Fixture drift');
+        lines[4]+='0';
+        set('batchInput',lines.join('\n'));
+        expect(byId('downloadReport').disabled,'Stale result after edit');
+        click('runBatch'); subtotal('8.75');
+      }
+      set('batchInput','not a valid ledger');
+      click('runBatch');
+      expect(byId('batchResults').dataset.status === 'error' && byId('downloadReport').disabled, 'Stale report');
+      subtotal('—');
+    }
     document.body.textContent = 'EXIT_UI_PASS';
   } catch (e) {
     document.body.textContent = 'EXIT_UI_FAIL ' + e.message;

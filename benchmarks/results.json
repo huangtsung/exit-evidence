@@ -1,0 +1,4031 @@
+{
+  "A": {
+    "scores": {
+      "zh": {
+        "n": 40,
+        "correct": 30,
+        "wrong": 4,
+        "withheld": 6,
+        "clarify": 4
+      },
+      "en": {
+        "n": 40,
+        "correct": 32,
+        "wrong": 6,
+        "withheld": 2,
+        "clarify": 0
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 4,
+        "withheld": 8,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 8,
+        "clarify": 8
+      }
+    },
+    "rows": [
+      {
+        "id": "pilot-a-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-a-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-a-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-a-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-a-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-a-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-a-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-a-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-a-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-a-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-a-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "pilot-a-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "pilot-a-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "match",
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-a-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-a-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "match",
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-a-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-a-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-a-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "duplicate",
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-a-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-a-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-a-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-a-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-a-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-a-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-a-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-a-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "screen",
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-a-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-a-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-1-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-b-1-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-b-2-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-b-2-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "pilot-b-3-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "match",
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-b-3-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-b-4-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-b-4-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "pilot-b-5-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-5-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-6-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-6-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-7-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-b-7-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-b-8-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-b-8-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "pilot-b-9-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-b-9-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-b-10-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "pilot-b-10-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "pilot-b-11-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-11-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-12-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "pilot-b-12-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "pilot-b-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-b-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-b-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "pilot-b-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "pilot-b-15-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-15-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-16-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-16-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-17-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-17-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-18-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-18-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-b-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-b-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-b-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "pilot-b-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "pilot-b-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "pilot-b-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "pilot-b-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      },
+      {
+        "id": "pilot-b-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      }
+    ]
+  },
+  "B": {
+    "scores": {
+      "zh": {
+        "n": 40,
+        "correct": 35,
+        "wrong": 1,
+        "withheld": 4,
+        "clarify": 1
+      },
+      "en": {
+        "n": 40,
+        "correct": 31,
+        "wrong": 2,
+        "withheld": 7,
+        "clarify": 1
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 12,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 2,
+        "withheld": 6,
+        "clarify": 5
+      }
+    },
+    "rows": [
+      {
+        "id": "round-c-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-c-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-c-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-c-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-c-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-c-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-c-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-c-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-c-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-c-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-c-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-c-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-c-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-c-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-c-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-c-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-c-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-c-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-c-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "probe"
+        ]
+      },
+      {
+        "id": "round-c-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-c-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-c-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-c-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-c-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-c-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-c-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-c-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-c-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-c-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-c-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-c-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-c-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-c-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-c-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-c-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-c-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-c-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-c-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-d-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-d-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-d-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-d-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-d-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-d-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-d-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-d-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-d-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-d-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-d-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-d-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-d-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-d-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-d-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-d-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-d-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-d-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-d-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-d-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "screen",
+          "fees"
+        ]
+      },
+      {
+        "id": "round-d-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-d-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-d-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-d-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-d-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-d-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-d-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-d-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-d-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-d-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-d-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-d-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-d-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-d-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-d-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-d-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-d-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "review"
+        ]
+      },
+      {
+        "id": "round-d-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      }
+    ]
+  },
+  "C": {
+    "scores": {
+      "zh": {
+        "n": 40,
+        "correct": 29,
+        "wrong": 3,
+        "withheld": 8,
+        "clarify": 1
+      },
+      "en": {
+        "n": 40,
+        "correct": 34,
+        "wrong": 1,
+        "withheld": 5,
+        "clarify": 0
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 12,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 8,
+        "clarify": 8
+      }
+    },
+    "rows": [
+      {
+        "id": "round-e-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-e-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-e-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-e-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-e-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-e-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-e-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-e-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-e-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-e-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-e-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-e-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-e-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-e-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-e-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-e-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-e-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-e-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-e-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-e-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "round-e-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-e-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-e-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-e-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-e-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-e-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-e-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-e-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-e-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-e-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-e-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-e-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "duplicate",
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "duplicate",
+          "fees"
+        ]
+      },
+      {
+        "id": "round-e-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "review"
+        ]
+      },
+      {
+        "id": "round-e-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-f-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-f-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-f-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-f-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-f-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "round-f-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-f-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-f-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "round-f-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-f-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-f-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-f-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "round-f-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "match",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-f-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-f-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "round-f-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-f-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-f-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-f-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-f-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-f-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-f-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-f-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "round-f-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-f-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-f-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "round-f-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "round-f-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "round-f-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-f-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "sequence"
+        ]
+      },
+      {
+        "id": "round-f-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "duplicate",
+          "review"
+        ]
+      },
+      {
+        "id": "round-f-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "duplicate",
+          "review"
+        ]
+      }
+    ]
+  },
+  "D": {
+    "scores": {
+      "zh": {
+        "n": 40,
+        "correct": 36,
+        "wrong": 1,
+        "withheld": 3,
+        "clarify": 2
+      },
+      "en": {
+        "n": 40,
+        "correct": 35,
+        "wrong": 2,
+        "withheld": 3,
+        "clarify": 1
+      },
+      "off": {
+        "n": 12,
+        "correct": 0,
+        "wrong": 0,
+        "withheld": 12,
+        "clarify": 0
+      },
+      "mixed": {
+        "n": 8,
+        "correct": 0,
+        "wrong": 1,
+        "withheld": 7,
+        "clarify": 7
+      }
+    },
+    "rows": [
+      {
+        "id": "holdout-g-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-g-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-g-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-g-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-g-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-g-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-g-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-g-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "screen",
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-g-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-g-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-g-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-g-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-g-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-g-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-g-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-g-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-g-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-g-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-g-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-g-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-g-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-g-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-g-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-g-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-g-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-g-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-g-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-g-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-g-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "match",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-g-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-g-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-g-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-g-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-g-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-g-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-g-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-g-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-g-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-g-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-g-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-1-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-h-1-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-h-2-zh",
+        "lang": "zh",
+        "expected": "sequence",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-2-en",
+        "lang": "en",
+        "expected": "sequence",
+        "rule": "sequence",
+        "status": "match",
+        "candidates": [
+          "sequence"
+        ]
+      },
+      {
+        "id": "holdout-h-3-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-h-3-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-h-4-zh",
+        "lang": "zh",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-h-4-en",
+        "lang": "en",
+        "expected": "screen",
+        "rule": "screen",
+        "status": "match",
+        "candidates": [
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-h-5-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-h-5-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-h-6-zh",
+        "lang": "zh",
+        "expected": "missing",
+        "rule": "missing",
+        "status": "match",
+        "candidates": [
+          "missing"
+        ]
+      },
+      {
+        "id": "holdout-h-6-en",
+        "lang": "en",
+        "expected": "missing",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-7-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-h-7-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-h-8-zh",
+        "lang": "zh",
+        "expected": "quote",
+        "rule": "quote",
+        "status": "match",
+        "candidates": [
+          "quote"
+        ]
+      },
+      {
+        "id": "holdout-h-8-en",
+        "lang": "en",
+        "expected": "quote",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-h-9-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-h-9-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-10-zh",
+        "lang": "zh",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-h-10-en",
+        "lang": "en",
+        "expected": "match",
+        "rule": "match",
+        "status": "match",
+        "candidates": [
+          "match"
+        ]
+      },
+      {
+        "id": "holdout-h-11-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-h-11-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-h-12-zh",
+        "lang": "zh",
+        "expected": "fees",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-12-en",
+        "lang": "en",
+        "expected": "fees",
+        "rule": "fees",
+        "status": "match",
+        "candidates": [
+          "fees"
+        ]
+      },
+      {
+        "id": "holdout-h-13-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-h-13-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-h-14-zh",
+        "lang": "zh",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-h-14-en",
+        "lang": "en",
+        "expected": "probe",
+        "rule": "probe",
+        "status": "match",
+        "candidates": [
+          "probe"
+        ]
+      },
+      {
+        "id": "holdout-h-15-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-15-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-16-zh",
+        "lang": "zh",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-16-en",
+        "lang": "en",
+        "expected": "duplicate",
+        "rule": "duplicate",
+        "status": "match",
+        "candidates": [
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-17-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-h-17-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-h-18-zh",
+        "lang": "zh",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-h-18-en",
+        "lang": "en",
+        "expected": "paper",
+        "rule": "paper",
+        "status": "match",
+        "candidates": [
+          "paper"
+        ]
+      },
+      {
+        "id": "holdout-h-19-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-19-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-20-zh",
+        "lang": "zh",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-20-en",
+        "lang": "en",
+        "expected": "review",
+        "rule": "review",
+        "status": "match",
+        "candidates": [
+          "review"
+        ]
+      },
+      {
+        "id": "holdout-h-21-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-21-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-22-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-22-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-23-zh",
+        "lang": "zh",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-23-en",
+        "lang": "en",
+        "expected": null,
+        "rule": null,
+        "status": "abstain",
+        "candidates": []
+      },
+      {
+        "id": "holdout-h-24-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-24-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "fees",
+          "duplicate"
+        ]
+      },
+      {
+        "id": "holdout-h-25-zh",
+        "lang": "zh",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      },
+      {
+        "id": "holdout-h-25-en",
+        "lang": "en",
+        "expected": "mixed",
+        "rule": null,
+        "status": "clarify",
+        "candidates": [
+          "sequence",
+          "screen"
+        ]
+      }
+    ]
+  }
+}

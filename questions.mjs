@@ -62,7 +62,7 @@ function fixtures(verified) {
   return { cases, byId, extract };
 }
 
-export async function testQuestions({ search, exportReceipt, bytes, verified }) {
+export async function testQuestions({ search, exportReceipt, bytes, verified, compare }) {
   const { cases, byId, extract } = fixtures(verified);
   const ids = new Set();
   async function lookup(query) {
@@ -103,6 +103,9 @@ export async function testQuestions({ search, exportReceipt, bytes, verified }) 
   const report = score(rows, ids.size);
   assert.deepEqual(report, JSON.parse(text('question-results.json')), 'Live retrieval changed, inspect every row');
   checkRows(report, verified);
+  // Keep the original 44 receipt count separate. Share the same verified
+  // lookup and full-hit criterion with the fresh comparison.
+  if (compare) await compare({ lookup, extract, onlyFullHit });
   return report;
 }
 

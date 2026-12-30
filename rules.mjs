@@ -3,7 +3,7 @@ const digits = x => Number.isSafeInteger(x) && x >= 0 && x <= 1e10;
 const id = x => typeof x === 'string' && /^[A-Z0-9_-]{1,32}$/.test(x);
 const shape = x => x && typeof x === 'object' && !Array.isArray(x);
 const gate = (rule, fields = {}) => ({rule, paperCents: null, ...fields});
-const refs = e => [e?.lot,e?.buy?.ticket,e?.exit?.ticket,e?.fill?.ticket];
+const refs = e => [e?.lot,e?.buy?.ticket,e?.primary?.ticket,e?.exit?.ticket,e?.fill?.ticket];
 
 export function audit(events) {
   if (!Array.isArray(events)) throw new TypeError('An array of synthetic case records is required');
@@ -25,11 +25,13 @@ export function audit(events) {
         !digits(b.qty) || !b.qty || !digits(b.at) || !digits(b.amount) || !b.amount || b.currency!=='USD') return gate('review');
     if (s===null) return gate('missing');
     if (!shape(s) || s.lotId!==e.lot || s.side!=='sell' || !id(s.ticket) || !digits(s.at) || s.at<=b.at) return gate('review');
-    if (b.asset!==s.asset || b.qty!==s.qty || b.currency!==s.currency || !digits(s.amount) || !s.amount) return gate('match');
+    if (!digits(s.amount) || !s.amount) return gate('review');
+    if (b.asset!==s.asset || b.qty!==s.qty || b.currency!==s.currency) return gate('match');
     let sold=s;
     if (s.route==='fallback') {
       const f=e.primary;
       if (!shape(f) || f.lotId!==e.lot || f.result!=='no-route' || f.asset!==b.asset || f.qty!==b.qty || f.currency!==b.currency ||
+          (f.ticket != null && !id(f.ticket)) ||
           !digits(f.at) || f.at<=b.at || !digits(s.requested) || s.requested>s.at) return gate('review');
       const delta=s.requested-f.at;
       if (delta<=0 || delta>2000) return gate('sequence',{delta});
@@ -38,8 +40,8 @@ export function audit(events) {
       sold=e.fill;
       if (!shape(sold) || sold.quoteId!==s.ticket || sold.lotId!==e.lot || sold.side!=='sell' ||
           sold.route!==s.route || !digits(sold.at) || sold.at<=s.at) return gate('review');
-      if (sold.asset!==b.asset || sold.qty!==b.qty || sold.currency!==b.currency ||
-          !digits(sold.amount) || !sold.amount) return gate('match');
+      if (!digits(sold.amount) || !sold.amount) return gate('review');
+      if (sold.asset!==b.asset || sold.qty!==b.qty || sold.currency!==b.currency) return gate('match');
     } else if (s.route!=='primary' || e.primary!=null || e.fill!=null) return gate('review');
     if (sold.kind==='quote') return gate('quote');
     if (sold.kind!=='fill' || !id(sold.ticket) || !sold.ticket.startsWith('S-')) return gate('review');

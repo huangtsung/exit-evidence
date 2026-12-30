@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "paper",
+    "en": "My practice buy and sell both filled for 30 shares. After all costs I made $12. Does that go in my net profit for the day?",
+    "zh": "模擬買賣各 30 股都成交了，扣完所有成本賺了 12 美元，這筆可以算進今天的淨利嗎？"
+  },
+  {
+    "expected": "paper",
+    "en": "I bought 10 units in the simulator and sold all 10. The fills are confirmed and I'm down $4 after fees. Should I count that loss in my running total?",
+    "zh": "我在模擬盤買了 10 單位，後來全賣了，兩邊都確認成交，扣完費用虧 4 美元。累計損益要把這筆虧損算進去嗎？"
+  },
+  {
+    "expected": "fees",
+    "en": "I've got both fills and the broker's charge for buying, but what if I can't tell how much commission they took on the sale?",
+    "zh": "買賣兩筆成交明細都有，買進手續費也知道，只有賣出那邊看不出來收多少，這要怎麼算？"
+  },
+  {
+    "expected": "fees",
+    "en": "The exit cost me $2 in commission. Can I assume I paid the same to get in if that field is blank?",
+    "zh": "出場的手續費是 2 美元，進場那欄空白，我可以先當作也收 2 美元嗎？"
+  },
+  {
+    "expected": "sequence",
+    "en": "We asked the backup desk for a price at 9:14. The first desk turned us down at 9:15. Did we jump the gun?",
+    "zh": "我們 9 點 14 分就找備援窗口詢價，原本那家 9 點 15 分才拒絕，這樣是不是問早了？"
+  },
+  {
+    "expected": "sequence",
+    "en": "The main route gets five seconds to respond. Is it okay that we sent a quote request to the alternate route three seconds in while we were still waiting?",
+    "zh": "主線要等 5 秒才算逾時，我們等到第 3 秒還沒回音，就送詢價單到備用管道了，這樣順序可以嗎？"
+  },
+  {
+    "expected": "missing",
+    "en": "I see a buy for 80 shares in my trade log. There's no sell anywhere. Can we close the books on this trade yet?",
+    "zh": "交易紀錄裡有買進 80 股，怎麼找都沒有賣出的那筆。這筆交易能結算了嗎？"
+  },
+  {
+    "expected": "missing",
+    "en": "Yesterday's purchase went through, but the export ends there. What do I do if I have no record of getting out?",
+    "zh": "昨天那筆買單有成交，可是匯出來的資料就只到這裡，完全沒有出場紀錄，這筆怎麼處理？"
+  },
+  {
+    "expected": "quote",
+    "en": "They came back with $18.40 a share and I never hit buy. Does that price count as a fill?",
+    "zh": "對方回報每股 18.4 美元，我根本沒按買進，這個價格能算成交價嗎？"
+  },
+  {
+    "expected": "quote",
+    "en": "The app showed me what I'd get for selling 50 units. I let the offer expire without accepting it. Did I actually sell anything?",
+    "zh": "App 顯示賣 50 單位可以拿回多少錢，我沒接受，放到報價過期。這樣有真的賣掉嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "Can I pair a buy in Fund A with a sale in Fund B just because the amounts are the same?",
+    "zh": "買進的是甲基金，賣掉的是乙基金，金額剛好一樣，這兩筆能配在一起算嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "I picked up 60 shares and sold 25 of them. How many shares should I use to work out my realized gain?",
+    "zh": "我買了 60 股，後來只賣掉 25 股，要用幾股來算已實現獲利？"
+  },
+  {
+    "expected": "probe",
+    "en": "I own zero units. I just want to see how much the market could absorb. How should I label that liquidity check?",
+    "zh": "我手上連一單位都沒有，只想測一下市場能吃下多少量，這次流動性測試要怎麼標記？"
+  },
+  {
+    "expected": "probe",
+    "en": "With an empty portfolio, I tried a few order sizes just to gauge market depth. Does that test belong in my trading results?",
+    "zh": "我目前空手，試了幾種下單量，純粹想看看市場深度。這種測試要算進交易績效嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "Someone in our investing chat posted a screenshot showing an 8% gain. Is that picture alone enough to count the profit?",
+    "zh": "投資群組有人貼了一張獲利 8% 的截圖，光靠這張圖就能把獲利算進去嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "All I've got is a group chat message saying they made three grand on the trade. Would you log that as a win?",
+    "zh": "我手上只有投資群裡一句「這筆賺了三千」，這樣就能記成賺錢的一筆嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "Fill ID FT-731 shows up twice on my statement. Did I really get two fills?",
+    "zh": "對帳單上同一個成交編號 FT-731 出現兩次，這樣真的算成交兩筆嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "I imported two reports and they both include execution X52. How do I keep that trade from being counted twice?",
+    "zh": "我匯入兩份報表，裡面都有成交序號 X52，怎麼避免把這筆交易重算一次？"
+  },
+  {
+    "expected": "review",
+    "en": "I looked up the payout in the simulator and it says complete. Does that prove real money reached my bank account?",
+    "zh": "我在模擬系統查到撥款狀態是「已完成」，這就能證明真的有錢匯進我的銀行帳戶嗎？"
+  },
+  {
+    "expected": "review",
+    "en": "Could I use the system's balance lookup as a receipt to show I actually got paid in cash?",
+    "zh": "系統查出來的餘額可以當收款證明，證明實際款項已經入帳了嗎？"
+  },
+  {
+    "expected": null,
+    "en": "The plumber gave me a quote but I haven't booked the repair. How long is that price good for?",
+    "zh": "水電師傅有給我報價，我還沒約時間修，這個價格一般會保留多久？"
+  },
+  {
+    "expected": null,
+    "en": "My concert ticket has the same seat number printed twice. Which entrance should I use?",
+    "zh": "我的演唱會門票上同一個座位號碼印了兩次，我要走哪個入口？"
+  },
+  {
+    "expected": null,
+    "en": "Our main internet connection timed out and the backup kicked in. How can I switch the router back?",
+    "zh": "家裡主線連線逾時，路由器自動切到備用線路了，要怎麼切回去？"
+  },
+  {
+    "expected": "mixed",
+    "en": "For Monday's trade, how do I handle the unknown sell commission? Also, why does Tuesday's fill ID appear twice?",
+    "zh": "週一那筆不知道賣出手續費要怎麼算？還有，週二那筆的成交編號怎麼會出現兩次？"
+  },
+  {
+    "expected": "mixed",
+    "en": "Can I count a gain someone posted in the investing group? On a separate trade, was it too early to ask the backup for a price before the main route timed out?",
+    "zh": "投資群裡有人貼文說賺了錢，這能算進績效嗎？另外有一筆交易，主線還沒逾時就找備援詢價，會不會太早？"
+  }
+]

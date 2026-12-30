@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "sequence",
+    "zh": "紀錄裡先寫了「改走備援」，下一行才是主站報價失敗。這樣看得出來是先切換，還是先收到錯誤嗎？",
+    "en": "The log says “switched to backup” one line before the primary quote feed reports a failure. Can we tell whether the switch or the error actually came first?"
+  },
+  {
+    "expected": "sequence",
+    "zh": "主報價那邊一直沒回音，我等了快五秒才看到第二家送來的價格。系統到底會等多久才去問第二家？",
+    "en": "The main quote provider never responded, and it took almost five seconds for a price from the second one to show up. How long does the system wait before asking the second provider?"
+  },
+  {
+    "expected": "screen",
+    "zh": "我只留了當天交易畫面的截圖，右上角顯示賺了 860 元。光憑這張圖就能把這筆列為已實現獲利嗎？",
+    "en": "All I saved was a screenshot of the trading screen that day. It shows a gain of 860 in the top right. Is that enough to record it as a realized gain?"
+  },
+  {
+    "expected": "screen",
+    "zh": "同事交班時說早上那趟賺了兩千多，沒留下任何交易資料。這句話能算進今天的獲利嗎？",
+    "en": "At handover, a coworker said they made just over two thousand on a trade this morning. They left no trade records. Can I count that toward today's profit on their word alone?"
+  },
+  {
+    "expected": "missing",
+    "zh": "星期一買的 300 股有成交回報，星期五持倉裡卻找不到了，中間也沒看到賣單。這筆要先掛在哪裡等查？",
+    "en": "I have a fill confirmation for 300 shares bought on Monday. By Friday they were gone from my positions, and I can't find a sell order in between. Where should I put this trade while I look into it?"
+  },
+  {
+    "expected": "missing",
+    "zh": "換系統時只搬到一口期貨的買進明細，後面那段紀錄斷了。合約早就到期了，能直接當作到期結算嗎？",
+    "en": "When we switched systems, only the purchase of one futures contract carried over. The rest of its history is missing. Since the contract expired ages ago, can I just mark it as settled at expiry?"
+  },
+  {
+    "expected": "quote",
+    "zh": "庫存頁用收盤價算出我多了三千塊，可是我一股都沒賣。這三千在報表裡算哪一種損益？",
+    "en": "My holdings page shows I'm up three thousand based on the closing price, but I haven't sold a single share. What kind of gain should that be on the report?"
+  },
+  {
+    "expected": "quote",
+    "zh": "我按了「預估贖回金額」就把視窗關了，沒有送出贖回。對帳時可以拿那個金額當成交款嗎？",
+    "en": "I clicked “Estimate redemption amount” and closed the window without submitting the redemption. Can I use that amount as the proceeds when reconciling?"
+  },
+  {
+    "expected": "match",
+    "zh": "同一檔基金的美元級別買進一百單位，歐元級別賣出一百單位，名稱只差最後幾個字。這兩筆能互相沖掉嗎？",
+    "en": "I bought 100 units of a fund's USD share class and sold 100 units of its EUR share class. The names are almost identical. Can I match those two trades against each other?"
+  },
+  {
+    "expected": "match",
+    "zh": "一張買單成交 900 股，隔天我只賣了 350 股。配對時怎麼讓剩下的 550 股繼續留在原來那批？",
+    "en": "I bought 900 shares in one order and sold just 350 the next day. How do I match the sale and keep the other 550 shares in the original lot?"
+  },
+  {
+    "expected": "fees",
+    "zh": "券商匯出的檔案裡，手續費那欄整欄都是空白。我匯入前可以整欄補 0 嗎？",
+    "en": "The commission column is blank all the way down my broker's export. Can I fill the whole column with zeros before importing it?"
+  },
+  {
+    "expected": "fees",
+    "zh": "這筆有可能用到免手續費的優惠券，我已經不記得了。對帳單還沒來，費用先填零可以嗎？",
+    "en": "I might have used a commission waiver on this trade, but I can't remember. Is it okay to enter zero for the fee until my statement arrives?"
+  },
+  {
+    "expected": "probe",
+    "zh": "帳戶裡什麼都沒買，我只是想測一下盤前能不能抓到價格。要怎麼試才不會多出一筆持倉？",
+    "en": "I don't own anything in this account. I just want to check whether I can get a premarket quote. How do I test that without creating a position?"
+  },
+  {
+    "expected": "probe",
+    "zh": "新開的空帳戶按了幾次「測試報價」，我根本沒打算下單。這幾次測試也會算進交易次數嗎？",
+    "en": "I clicked “Test quote” a few times in a brand-new empty account. I had no intention of placing an order. Do those tests count toward my trade count?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "上週我每天都匯入成交明細，今天又把整週的檔案拖進去了。怎麼找出哪些成交被記了兩次？",
+    "en": "I imported my fills each day last week, then dropped in the file for the whole week today. How can I tell which fills got recorded twice?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "有兩筆都是同一秒成交，價錢和股數也一樣，只有成交序號不同。去重時該保留兩筆嗎？",
+    "en": "Two fills have the same timestamp down to the second, the same price, and the same share count. Only the execution IDs differ. Should I keep both when removing duplicates?"
+  },
+  {
+    "expected": "paper",
+    "zh": "模擬帳戶用每股 48 元買了 200 股，再以 51 元全數賣掉。買賣各收 12 元手續費，賣出另扣 30 元稅，沒有其他費用。這趟淨賺多少？",
+    "en": "In my paper trading account, I bought 200 shares at 48 each and sold them all at 51. Commission was 12 on each side, plus 30 in tax on the sale. There were no other charges. What was my net profit?"
+  },
+  {
+    "expected": "paper",
+    "zh": "練習交易時我用每單位 25 美元買進 80 單位，後來全賣在 24.75 美元。來回費用合計 3.50 美元，沒有稅。這筆模擬交易總共虧多少美元？",
+    "en": "In a practice trade, I bought 80 units at $25 each and sold all of them at $24.75. Total fees for the round trip were $3.50, with no tax. How many dollars did I lose on this simulated trade?"
+  },
+  {
+    "expected": "review",
+    "zh": "查詢紀錄上有一個成功的回應碼，還附了查詢時間。這就能證明賣股的錢已經進到銀行帳戶了嗎？",
+    "en": "The lookup log shows a success code and a timestamp. Does that prove the money from my stock sale reached my bank account?"
+  },
+  {
+    "expected": "review",
+    "zh": "我下載的憑證只寫了查過哪筆出金，還有一組查詢編號。拿這張給會計，能證明銀行確實收到款項嗎？",
+    "en": "The receipt I downloaded only identifies the withdrawal I looked up and gives a lookup reference number. Would that prove to accounting that the bank actually received the funds?"
+  },
+  {
+    "expected": null,
+    "zh": "冰箱還剩半顆高麗菜跟兩顆蛋，晚餐可以煮什麼？",
+    "en": "I've got half a cabbage and two eggs left in the fridge. What can I make for dinner?"
+  },
+  {
+    "expected": null,
+    "zh": "手機相簿裡同一趟旅行的照片存了兩份，怎麼挑出重複的？",
+    "en": "I saved two copies of the photos from the same trip on my phone. How can I find the duplicates?"
+  },
+  {
+    "expected": null,
+    "zh": "洗好的床單曬在室內老是有股悶味，要怎麼晾才會比較好？",
+    "en": "My sheets always smell musty when I dry them indoors. What's a better way to hang them up?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "主站沒回應時多久會換別家報價？另外，上個月的成交檔我不小心匯了兩次，怎麼把重複的找出來？",
+    "en": "How long does it take to switch quote providers if the main one doesn't respond? Also, I accidentally imported last month's fills twice. How do I find the duplicates?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "昨天那筆買進的手續費還查不到，先記零好嗎？還有，另一筆出金的查詢回條能證明錢已經進銀行了嗎？",
+    "en": "I still can't find the commission for yesterday's purchase. Can I put down zero for now? And for a separate withdrawal, does the lookup receipt prove the money reached my bank account?"
+  }
+]

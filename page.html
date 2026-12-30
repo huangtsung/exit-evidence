@@ -137,6 +137,72 @@ input[type=checkbox]{height:20px;width:20px;accent-color:#116147;margin:0}
   .numbers:has(.wide){grid-template-columns:1fr 1fr}
   .numbers:has(.wide) div:first-child{grid-column:1/-1;padding-bottom:10px}
 }
+.intro{display:block;margin:21px 0 16px}
+.intro p{max-width:78ch}
+.modes{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:15px 0 0}
+.modes button{padding:10px 5px;white-space:normal;scroll-margin-top:280px}
+textarea{display:block;width:100%;padding:13px 14px;border-radius:11px;font:16px/1.48 system-ui,"Microsoft JhengHei",sans-serif;resize:vertical;border:1px solid #b8ccc2;background:#fbfdf9;color:inherit;min-height:80px}
+textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
+.toolbox{padding:21px 22px}
+.toolbox label,.kicker{display:block;font-weight:650}
+.toolbox textarea{margin:9px 0}
+.kicker{color:var(--green);font-size:12px;letter-spacing:.05em}
+.action{display:inline-flex;justify-content:center;align-items:center;min-height:42px;background:#106752;color:white;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:650}
+.action:hover{background:#124940}
+.action:disabled{background:#dde7e1;color:#546760;cursor:default}
+.toolbox .row,.toolbox .controls,#batchPanel .row{flex-wrap:wrap}
+.toolbox .small,#batchPanel .small,#askPanel .small{margin:8px 0}
+.secondary{padding:7px 11px;border:1px solid #bad3c4;border-radius:9px;font-size:13px;background:white}
+.secondary:disabled{opacity:.55;cursor:default}
+#answer,#batchResults,#batchDetail{scroll-margin-top:12px}
+.secondary:hover,.example-list button:hover{background:#eaf5ed}
+.example-list{margin-top:16px}
+#benchmark{grid-column:1/-1;min-width:0}
+#benchmark .row{flex-wrap:wrap}
+#benchSelect{max-width:100%;min-width:0}
+#benchCase{overflow-wrap:anywhere;padding-top:12px}
+#benchCase .info-line{margin:7px 0}
+.example-list button{display:block;width:100%;padding:10px 4px;border-top:1px solid #e2eae4;text-align:left;font-weight:520;font-size:14px;color:var(--green)}
+.example-list button::before{content:'↗ ';font-family:system-ui}
+.question-text{margin:9px 0 17px;font-size:19px;font-weight:650;line-height:1.4;white-space:pre-wrap}
+.info-line{margin:13px 0}
+.info-line b{display:block;margin-bottom:4px;color:var(--green);font-size:12px}
+.hit{display:inline-block;color:#165540;background:#e9f5ec;border-radius:5px;padding:2px 8px;margin:2px 5px 2px 0;font-size:13px}
+.sample-key{font:15px/1.5 var(--font);color:#194645}
+.receipt-note{padding:12px 0 4px;font-size:13px;color:#506864}
+#batchFile{display:block;max-width:100%;margin:9px 0;font-size:13px}
+#batchFile::file-selector-button{border:1px solid #abcaba;border-radius:7px;padding:7px;background:#fafdfb;color:#165041;cursor:pointer}
+#batchInput{font:13px/1.5 var(--font);white-space:pre;overflow:auto}
+#batchPanel select{max-width:100%}
+#batchResults{min-width:0}
+#batchResults h2{margin:0}
+#batchResults[data-status=error]{color:#8a361a}
+.batch-table{width:100%;border-collapse:collapse;font-size:14px}
+.batch-table td,.batch-table th{padding:10px 6px;border-bottom:1px solid #dee9e1;text-align:left;vertical-align:top}
+.batch-table th{color:var(--light);font-size:12px}
+.batch-table th:last-child,.batch-table td:last-child{text-align:right}
+.batch-table th:first-child{width:9%}
+.batch-table th:nth-child(2){width:23%}
+.batch-table th:last-child{width:28%}
+.batch-table .excluded{color:#8c481c}
+.batch-table .counted{color:var(--green);font-weight:bold}
+.pager{padding:15px 0 5px}
+.pager button:disabled{opacity:.4;cursor:default}
+.batch-detail{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#fafcf9}
+#batchPanel .batch-detail .small{margin:4px 0}
+.table-link{font-size:inherit;text-align:left}
+@media(max-width:850px){
+  .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbox{padding:16px 14px}
+  #askPanel .example-list{margin-top:10px}
+  .example-list button{padding:7px 4px;font-size:13px}
+}
+@media(max-width:480px){
+  .batch-table{font-size:12px}
+  .batch-table td,.batch-table th{padding:8px 3px}
+  .batch-table th:last-child{width:30%}
+  .question-text{font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -147,17 +213,19 @@ input[type=checkbox]{height:20px;width:20px;accent-color:#116147;margin:0}
 </header>
 <div class="intro">
   <div><h1>[[Can I count this gain?|這筆獲利能算嗎？]]</h1>
-  <p id="hint"></p><a class="minor" href="#lookups">[[Compare 24 saved Knolo searches and their follow-ups ↓|比較 24 個中英文問句的檢索結果 ↓]]</a></div>
+  <p id="hint"></p></div>
   <div class="modes" role="group" aria-label="[[Choose an experiment|選擇操作方式]]">
-    <button id="examples">[[13 sample lots|13 筆範例]]</button><button id="custom">[[Try your own numbers|自訂交易]]</button>
+    <button id="examples" aria-controls="records">[[13 sample lots|13 筆範例]]</button><button id="custom" aria-controls="records">[[Try your own numbers|自訂交易]]</button>
+    <button id="ask" aria-controls="askPanel">[[Ask a question|用中英文提問]]</button>
+    <button id="batch" aria-controls="batchPanel">[[Audit a batch|批次稽核]]</button>
   </div>
 </div>
-<section class="numbers" aria-live="polite">
-  <div><small>[[Paper subtotal|模擬損益小計]]</small><strong id="amount"></strong><small>[[Closed lots · USD|已結清 · 美元]]</small></div>
+<section class="numbers" id="totals" aria-live="polite">
+  <div><small>[[Paper subtotal|模擬損益小計]]</small><strong id="amount"></strong><small id="basis">[[Closed lots · USD|已結清 · 美元]]</small></div>
   <div><small>[[Lots counted|納入小計]]</small><strong id="count"></strong><small id="rest"></small></div>
   <div><small>[[Cash received|實際收款]]</small><strong>$0.00</strong><small>[[No real trades|無真實交易]]</small></div>
 </section>
-<div class="board">
+<div class="board" id="records">
   <aside id="queue"><nav><h2>[[Review queue|逐筆核對]]</h2><select aria-label="[[Filter cases|篩選紀錄]]" id="filter"><option value="all">[[All cases|全部紀錄]]</option><option value="no">[[Excluded|未計入]]</option><option value="yes">[[Counted|已計入]]</option></select></nav><div id="list"></div></aside>
   <aside id="editor" hidden>
     <div class="row"><h2>[[One synthetic lot|單筆模擬交易]]</h2><button class="minor" id="restore">[[Restore defaults|重設數值]]</button></div>
@@ -184,14 +252,53 @@ input[type=checkbox]{height:20px;width:20px;accent-color:#116147;margin:0}
   <article id="detail" aria-live="polite"></article>
 </div>
 <div id="live" hidden><strong id="mobileResult"></strong><a href="#detail">[[See why ↓|查看原因 ↓]]</a></div>
+<div class="board" id="askPanel" hidden>
+  <aside class="toolbox">
+    <label for="question">[[Ask in English or Chinese|請輸入中文或英文問題]]</label>
+    <textarea id="question" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="askScope"></textarea>
+    <div class="row"><button id="askGo" class="action">[[Find a rule|尋找規則]]</button><button id="clearAsk" class="minor">[[Clear|清空]]</button></div>
+    <p class="small" id="askScope">[[Try one question about a simulated trade. Use fictional details only.|每次針對一筆模擬交易問一個問題，請只使用虛構資料。]]</p>
+    <div class="example-list"><p class="small">[[Try an example|試試範例問題]]</p><div id="prompts"></div></div>
+    <a class="minor" href="#lookups">[[See the earlier search experiment ↓|查看舊版檢索實驗 ↓]]</a>
+  </aside>
+  <article id="answer" aria-live="polite" aria-atomic="true"></article>
+  <article id="benchmark">
+    <span class="kicker">[[BLIND TEST · FOURTH ROUND|全新盲測 · 第四輪]]</span>
+    <h2>[[14 → 71 correct cards out of 80|同一批 80 道交易題，答對 14 → 71 題]]</h2>
+    <p class="small">[[Across English and Chinese the new matcher chose 3 wrong cards and withheld 6. On 20 additional controls it withheld 19 times. Inspect the 50 English prompts below, or switch languages for their Chinese pairs.|中英文合計另有 3 題錯引、6 題未選。額外 20 題無關或混合問題中，19 題未自動選卡。下方可重跑 50 道中文題，切換語言可看對應英文題。]]</p>
+    <div class="row">
+      <select id="benchSelect" aria-label="[[Held-out question|盲測問句]]"></select>
+      <label><input type="checkbox" id="benchMiss">[[ Show misses only| 只看失誤]]</label>
+    </div>
+    <div id="benchCase" aria-live="polite"></div>
+    <button class="secondary" id="benchTry">[[Try this question above ↑|把這題帶到上方重跑 ↑]]</button>
+    <p class="small">[[Synthetic questions by independent AI writers after the code freeze. These results measure rule selection on this set only. A correct receipt can still accompany the wrong suggestion.|程式鎖定後，由獨立的 AI 出題者設計模擬問句。結果僅反映這批題目的選卡表現。即使收據有效，推薦的規則也可能選錯。]]</p>
+  </article>
+</div>
+<div class="board" id="batchPanel" hidden>
+  <aside class="toolbox">
+    <div class="row"><h2>[[Synthetic lots|模擬交易資料]]</h2><select id="batchFormat" aria-label="[[Input format|輸入格式]]"><option value="csv">CSV</option><option value="json">JSON</option></select></div>
+    <p class="small">[[Fictional records only. Amounts and fees use integer US cents. Leave unknown fees blank in CSV or use null in JSON.|僅限虛構交易。金額和費用皆為整數美分。未知費用在 CSV 留白，在 JSON 填 null。]]</p>
+    <div class="row"><button class="secondary" id="loadSample">[[Load 8 sample lots|載入 8 筆範例]]</button><button id="sampleTemplate" class="minor">[[Save template|下載範本]]</button><button id="clearBatch" class="minor">[[Clear|清空]]</button></div>
+    <label for="batchInput" class="small">[[Paste or edit records|貼上或編輯資料]]</label>
+    <textarea id="batchInput" rows="7" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+    <label for="batchFile" class="small">[[Or open a CSV or JSON file|或開啟 CSV 或 JSON 檔]]</label>
+    <input type="file" id="batchFile" accept=".csv,.json" aria-describedby="batchLimits">
+    <p class="small" id="batchLimits">[[UTF-8 · Up to 2,000 lots and 2 MiB. Files stay in this tab.|UTF-8 · 最多 2,000 筆、2 MiB。檔案只在此分頁處理。]]</p>
+    <div class="controls"><button id="runBatch" class="action">[[Run audit|執行稽核]]</button><button id="downloadReport" class="secondary" disabled>[[Save JSON report|下載 JSON 報告]]</button></div>
+    <p class="small">[[The report includes lot IDs and decisions. It omits raw input and notes.|報告含交易識別碼和判定結果，省略原始輸入與備註。]]</p>
+  </aside>
+  <article id="batchResults" aria-live="polite" data-status="idle"></article>
+</div>
 <article id="lookups" aria-labelledby="probeHeading">
+  <span class="kicker">[[EARLIER EXPERIMENT · 24 SAVED QUESTIONS|舊版檢索實驗 · 24 個已存問句]]</span>
   <div class="row">
     <h2 id="probeHeading">[[Which rule came back?|搜尋找對規則了嗎？]]</h2>
     <select id="probe" aria-label="[[Question pair|選擇問句]]"></select>
   </div>
   <p>[[Try “Autumn leaves”. A search about autumn returned a trading rule. The assisted method withheld a suggestion.|選「秋天的樹葉」看看。英文整句搜尋找到了交易規則，輔助方法則沒有推薦任何規則。]]</p>
   <div class="sum" id="compared" aria-live="polite"></div>
-  <p class="small">[[These are saved results from 24 questions and 20 follow-up searches. The helper extracts words or phrases from the cards. It was developed on these examples and can miss unfamiliar wording. A match identifies a rule, never a trade.|這裡展示 24 個問句與 20 次後續查詢的已存結果。輔助方法依卡片文字挑出關鍵詞或補全片語，開發時看過這些範例，遇到其他說法可能找不到。找到規則無法證明交易成交。]]</p>
+  <p class="small">[[These are the original 24 questions and 20 follow-up searches. That earlier helper was developed on these examples. The question tab uses a newer method. A rule match cannot prove a trade.|這裡保留舊版的 24 個問句與 20 次後續查詢，舊方法開發時看過這些範例。上方的自由提問使用新版方法。找到規則無法證明交易成交。]]</p>
 </article>
 <footer>[[All records are synthetic. The page calculates locally without sending your inputs, placing orders or calling a model. A lookup receipt identifies a rule. It cannot establish a payment.|所有交易皆為模擬。頁面在本機運算，不傳送輸入內容、不下單也不呼叫模型。檢索收據記錄查到的規則，無法證明已收款。]]</footer>
 </main>

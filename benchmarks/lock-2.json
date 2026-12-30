@@ -1,0 +1,8 @@
+{
+  "version": "B",
+  "file": "search.mjs",
+  "sha256": "11fa63042a4d136454e810c5af73be6918eb50323485a6a22e25e9d9f1eb8c10",
+  "at": "2026-12-30 12:46:37 UTC",
+  "metrics": "Two independent 20-pair in-topic sets. Rank a hit only on exact single card. Count clarify + abstain separately from wrong recommendations. Additional single-issue controls and mixed prompts require no automatic recommendation. No edits to labels. Keep every result.",
+  "goal": ">=80% correct combined across languages and <=10% wrong auto-selections in scope. At least 80% withholding on controls. If missed, preserve all failures and use another unseen set after repairs."
+}

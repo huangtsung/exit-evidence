@@ -1,0 +1,242 @@
+[
+  {
+    "lot": "L01",
+    "mode": "paper",
+    "note": "Synthetic lot L01",
+    "buy": {
+      "lotId": "L01",
+      "ticket": "B-L01",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L01",
+      "ticket": "S-L01",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2600,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "L02",
+    "mode": "paper",
+    "note": "Synthetic lot L02",
+    "buy": {
+      "lotId": "L02",
+      "ticket": "B-L02",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L02",
+      "ticket": "S-L02",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 1350,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "L03",
+    "mode": "paper",
+    "note": "Synthetic lot L03",
+    "buy": {
+      "lotId": "L03",
+      "ticket": "B-L03",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L03",
+      "ticket": "S-L03",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2050,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "L04",
+    "mode": "paper",
+    "note": "Synthetic lot L04",
+    "buy": {
+      "lotId": "L04",
+      "ticket": "B-L04",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L04",
+      "ticket": "S-L04",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 3050,
+      "fee": null
+    }
+  },
+  {
+    "lot": "L05",
+    "mode": "paper",
+    "note": "Synthetic lot L05",
+    "buy": {
+      "lotId": "L05",
+      "ticket": "B-L05",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L05",
+      "ticket": "Q-L05",
+      "kind": "quote",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2850,
+      "fee": null
+    }
+  },
+  {
+    "lot": "L06",
+    "mode": "paper",
+    "note": "Synthetic lot L06",
+    "buy": {
+      "lotId": "L06",
+      "ticket": "B-L06",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L06",
+      "ticket": "S-L06",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 8,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2700,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "L07",
+    "mode": "paper",
+    "note": "Synthetic lot L07",
+    "buy": {
+      "lotId": "L07",
+      "ticket": "B-L07",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L07",
+      "ticket": "S-SHARED",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2550,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "L08",
+    "mode": "paper",
+    "note": "Synthetic lot L08",
+    "buy": {
+      "lotId": "L08",
+      "ticket": "B-L08",
+      "kind": "fill",
+      "side": "buy",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "exit": {
+      "lotId": "L08",
+      "ticket": "S-SHARED",
+      "kind": "fill",
+      "side": "sell",
+      "route": "primary",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "at": 6400,
+      "amount": 2650,
+      "fee": 25
+    }
+  }
+]

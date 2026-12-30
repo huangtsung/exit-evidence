@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "sequence",
+    "zh": "主線到 10:05:12 才回報連線失敗，備援那邊 10:05:09 就送出詢價了。這樣算等主線失敗才切換嗎？",
+    "en": "The main feed reported a connection failure at 10:05:12, but the backup sent its quote request at 10:05:09. Does that count as waiting for the main feed to fail before switching over?"
+  },
+  {
+    "expected": "sequence",
+    "zh": "主通道詢價逾時跟備援送出詢價都記成早上 9 點 18 分 40 秒，光看這份紀錄能確定哪個先嗎？",
+    "en": "The log shows 9:18:40 a.m. for both the timeout on the main quote request and the start of the backup request. Can I tell which happened first from that log alone?"
+  },
+  {
+    "expected": "screen",
+    "zh": "群組裡有人貼了一張成交明細截圖，我手上只有那張圖，這筆模擬交易能算核對過了嗎？",
+    "en": "Someone posted a screenshot of the trade details in our group chat. That's all I have. Can I mark this paper trade as verified?"
+  },
+  {
+    "expected": "screen",
+    "zh": "朋友拍了電腦螢幕給我，買賣兩筆都看得清楚，但我查不到原始紀錄。這張照片夠我拿來對帳嗎？",
+    "en": "A friend sent me a photo of the monitor. I can read both trades clearly, but I can't access the original records. Is the photo enough to reconcile the trades?"
+  },
+  {
+    "expected": "missing",
+    "zh": "模擬帳戶早上買進 300 股後，紀錄就斷在那裡了。我怎麼確認收盤前有沒有賣掉？",
+    "en": "My paper account history cuts off right after I bought 300 shares this morning. How can I tell whether I sold them before the close?"
+  },
+  {
+    "expected": "missing",
+    "zh": "昨天模擬買進那筆還在，後面的交易紀錄整段遺失，現在連部位也查不到。這筆該先標成出場狀態不明嗎？",
+    "en": "I still have yesterday's simulated buy, but all the trade history after that is missing and I can't check my positions either. Should I mark the exit status as unknown for now?"
+  },
+  {
+    "expected": "quote",
+    "zh": "模擬帳戶裡那 200 股，系統預估每股可以賣 56 元，但賣單還沒成交。可以先用 56 元算已實現損益嗎？",
+    "en": "The simulator estimates I could sell my 200 shares for NT$56 each, but the sell order hasn't filled. Can I use NT$56 to calculate realized profit or loss yet?"
+  },
+  {
+    "expected": "quote",
+    "zh": "我按了持股旁邊的「試算賣出」，只看到預估可拿回 8,600 元，還沒送單。這能記成賣出成交金額嗎？",
+    "en": "I clicked the sale preview next to my holding and got an estimate of NT$8,600 in proceeds. I haven't placed the order yet. Can I record that as the amount of a completed sale?"
+  },
+  {
+    "expected": "match",
+    "zh": "這檔我原本沒持股，模擬買了 800 股，後來只賣掉 500 股。這兩筆可以直接配成全部平倉嗎？",
+    "en": "I started with no shares in this stock, bought 800 in the simulator, then sold only 500. Can I match those two trades and mark the whole position as closed?"
+  },
+  {
+    "expected": "match",
+    "zh": "買進的是甲基金，賣出的是乙基金，剛好都是 100 個單位。這樣能配成同一筆進出嗎？",
+    "en": "I bought 100 units of Fund A and sold exactly 100 units of Fund B. Can I pair those as the entry and exit of a single trade?"
+  },
+  {
+    "expected": "fees",
+    "zh": "模擬對帳單的手續費欄是空白的，我可以當作這次免收嗎？",
+    "en": "The commission field on my paper trading statement is blank. Can I assume the commission was waived this time?"
+  },
+  {
+    "expected": "fees",
+    "zh": "買賣都成交了，交易稅也列出來了，只有賣出的手續費顯示「待確認」。結算時這一欄能先填零嗎？",
+    "en": "Both orders filled and the transaction tax is listed, but the selling commission still says pending. Can I put zero in that field when I close out the books?"
+  },
+  {
+    "expected": "probe",
+    "zh": "我根本沒買過這檔，只是想試試看賣一張會報多少錢。這次操作該歸在試詢價嗎？",
+    "en": "I've never bought this stock. I just wanted to see what price I'd get for selling one lot. Should I log that as a test quote?"
+  },
+  {
+    "expected": "probe",
+    "zh": "模擬帳戶目前空手，我拿 100 股當例子測了一下賣價。這樣會被算成真的平掉一筆部位嗎？",
+    "en": "My paper account has no open positions. I used 100 shares as an example to test the sell price. Will that count as closing a position?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "我不小心把同一份模擬成交檔匯入兩次，怎麼讓每筆交易只算一次？",
+    "en": "I accidentally imported the same paper trade file twice. How do I make sure each trade counts only once?"
+  },
+  {
+    "expected": "duplicate",
+    "zh": "今天的明細有兩列連成交序號都一樣，時間、股數和價格也完全相同。這算重複入帳嗎？",
+    "en": "Two rows on today's statement have the same execution ID, time, share count and price. Was the same trade recorded twice?"
+  },
+  {
+    "expected": "paper",
+    "zh": "我在模擬帳戶用每股 40 元買進 500 股，再用每股 43 元全數賣出，買賣兩邊的手續費和稅合計 55 元。這筆淨賺多少？",
+    "en": "In my paper account I bought 500 shares at NT$40 each and sold them all at NT$43 each. Fees and taxes for both trades totaled NT$55. What was my net profit?"
+  },
+  {
+    "expected": "paper",
+    "zh": "這次模擬交易買進 1,000 股，每股成交 32.5 元，後來全數賣在 31.8 元。進出費用含稅總共 90 元，這趟淨虧多少？",
+    "en": "In this simulation I bought 1,000 shares at NT$32.50 each and sold them all at NT$31.80 each. Total costs for both sides, including tax, came to NT$90. What was my net loss?"
+  },
+  {
+    "expected": "review",
+    "zh": "查詢賣股款的回執上有編號，憑這張回執就能證明錢真的進了我的銀行帳戶嗎？",
+    "en": "The receipt for my inquiry about the sale proceeds has a reference number. Does that receipt alone prove the money reached my bank account?"
+  },
+  {
+    "expected": "review",
+    "zh": "我查交割款時拿到一張寫著「查詢成功」的電子憑證，這樣就能跟會計說款項確實收到了嗎？",
+    "en": "When I checked on the settlement payment, I got an electronic receipt that said my inquiry was successful. Is that enough to tell accounting we actually received the money?"
+  },
+  {
+    "expected": null,
+    "zh": "婚紗工作室的報價含 20 張精修照，簽約前要怎麼問清楚能不能拿到全部原始檔？",
+    "en": "The wedding photographer's quote includes 20 retouched photos. How should I ask whether I can get all the original files before signing?"
+  },
+  {
+    "expected": null,
+    "zh": "演唱會散場後，從哪個出口走到捷運站比較不會擠？",
+    "en": "Which exit should I take after the concert to avoid the crowds on my walk to the metro station?"
+  },
+  {
+    "expected": null,
+    "zh": "家庭群組裡的照片都被我存了兩遍，手機上怎麼找出重複的照片？",
+    "en": "I saved every photo from our family chat twice. How can I find the duplicates on my phone?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "昨天那份成交檔我匯入了兩遍，要怎麼去重？另外，今天另一筆交易的手續費還沒公布，能先算零元嗎？",
+    "en": "I imported yesterday's trade file twice. How do I remove the duplicates? Also, the commission for a different trade today hasn't been posted yet. Can I treat it as zero for now?"
+  },
+  {
+    "expected": "mixed",
+    "zh": "甲帳戶只剩群組轉傳的成交截圖，這樣夠核對嗎？乙帳戶的主線昨天下午 1 點 10 分才逾時，備援在 1 點 9 分就詢價了，這算太早切換嗎？",
+    "en": "All I have for account A is a trade screenshot forwarded in a group chat. Is that enough to verify the trade? In account B, the main feed timed out at 1:10 p.m. yesterday and the backup requested a quote at 1:09 p.m. Did it switch too early?"
+  }
+]

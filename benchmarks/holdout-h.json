@@ -1,0 +1,127 @@
+[
+  {
+    "expected": "sequence",
+    "en": "The backup feed returned a price at 10:02:14, but the main feed didn't time out until 10:02:16. Was the backup used too early?",
+    "zh": "備援報價在 10:02:14 就回來了，主要報價來源到 10:02:16 才逾時。這樣是不是太早用了備援報價？"
+  },
+  {
+    "expected": "sequence",
+    "en": "The log shows a connection error from the primary source, then a request to the fallback a second later. Did we still need to wait out the five-second timeout?",
+    "zh": "紀錄顯示主要來源連線失敗，一秒後就向備援來源查價。這種情況還要等滿五秒的逾時期限嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "All I have is a cropped screenshot of a green +12% in a trading app. Is that enough to verify the gain?",
+    "zh": "我手上只有一張交易 App 的截圖，裁到只剩綠色的 +12%。這樣能證實這筆獲利嗎？"
+  },
+  {
+    "expected": "screen",
+    "en": "Someone in the trading group said they made eight grand on that stock yesterday. Can we count that as a verified result?",
+    "zh": "群組裡有人說昨天靠那檔股票賺了八千元。這能列為已查證的績效嗎？"
+  },
+  {
+    "expected": "missing",
+    "en": "I found the fill for a purchase of 300 shares, but the records stop there. How should I mark the position at the end of the month?",
+    "zh": "我查到買進 300 股的成交紀錄，後面就沒資料了。月底這筆部位的狀態該怎麼標？"
+  },
+  {
+    "expected": "missing",
+    "en": "We know the opening buy went through. With no later trades or holdings statements available, can we tell whether those shares were ever sold?",
+    "zh": "已確定建倉時買進成交了，但後續的交易紀錄和庫存明細都查不到。能判斷這些股票後來有沒有賣掉嗎？"
+  },
+  {
+    "expected": "quote",
+    "en": "The order preview estimated a fill at $31.40. Can I enter that as the purchase price if no execution was reported?",
+    "zh": "委託預覽顯示預估成交價是 31.40 美元。沒有成交回報的話，可以把這個數字填成買進價嗎？"
+  },
+  {
+    "expected": "quote",
+    "en": "My sell order was canceled with zero shares filled. Does the bid shown at the time qualify as a sale price in the log?",
+    "zh": "我的賣單撤掉了，成交股數是零。當時畫面上的買一價可以記成賣出價嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "The ledger pairs a purchase of a US-listed depositary receipt in dollars with a sale of the company's ordinary shares in Taiwan dollars. Can those entries close each other out?",
+    "zh": "帳本把以美元買進的美國存託憑證，和以新台幣賣出的同公司普通股配成一組。這兩筆能互相沖銷嗎？"
+  },
+  {
+    "expected": "match",
+    "en": "I bought 800 shares in one lot and sold 250 of them. How much of the original lot should the sale be matched against?",
+    "zh": "我一次買進 800 股，後來賣掉其中 250 股。這筆賣出應該沖銷原本那批股票中的多少股？"
+  },
+  {
+    "expected": "fees",
+    "en": "The commission box on the trade confirmation is blank. Is it safe to book a zero there?",
+    "zh": "成交確認單上的手續費欄是空白的。這裡可以直接記成零元嗎？"
+  },
+  {
+    "expected": "fees",
+    "en": "We have both fills and the exact tax, but the broker hasn't posted the selling commission yet. Can I use zero for that charge when reporting net profit?",
+    "zh": "買賣兩筆成交和確切的稅額都有了，只有賣出手續費還沒入帳。申報這筆淨利時，可以先把那項費用當成零嗎？"
+  },
+  {
+    "expected": "probe",
+    "en": "I don't own any shares. If I type a target price into the simulator just to see what happens, does that open a position?",
+    "zh": "我手上沒有持股。只是想在模擬器裡輸入目標價試試看，這樣會建立部位嗎？"
+  },
+  {
+    "expected": "probe",
+    "en": "With an empty portfolio, I tried a few prices in the what-if calculator without placing an order. Should those trials appear in my trade history?",
+    "zh": "我的投資組合是空的，只在試算工具裡試了幾個價位，沒有下單。這幾次試算應該出現在交易紀錄裡嗎？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "The broker sent the same fill report twice, right down to the execution ID. How many fills should I record?",
+    "zh": "券商傳了兩次一模一樣的成交回報，連成交編號都相同。我應該記幾筆成交？"
+  },
+  {
+    "expected": "duplicate",
+    "en": "A trade appears in both the daily download and the monthly export under the same transaction number. How do I keep the import from counting it twice?",
+    "zh": "每日下載的檔案和每月匯出的報表中都有同一筆交易，交易序號也相同。匯入時怎麼避免重複計算？"
+  },
+  {
+    "expected": "paper",
+    "en": "In a paper trade I bought 100 shares at $24 and sold all 100 at $26.50. Each side cost $2 in commission, with no taxes or other charges. What was my net profit?",
+    "zh": "這筆模擬交易以每股 24 美元買進 100 股，再以每股 26.50 美元全數賣出。買賣手續費各 2 美元，沒有稅金或其他費用。淨利是多少？"
+  },
+  {
+    "expected": "paper",
+    "en": "My simulated buy filled for 1,000 shares at NT$41.20 each, and all 1,000 sold at NT$40.80. The buy fee was NT$59, the sell fee was NT$58, and tax was NT$122. Those were all the costs. How much did I lose in total?",
+    "zh": "模擬交易以每股 41.20 元買進 1,000 股，之後以每股 40.80 元全數賣出。買進手續費 59 元、賣出手續費 58 元、稅金 122 元，沒有其他費用。這筆總共虧了多少新台幣？"
+  },
+  {
+    "expected": "review",
+    "en": "The only receipt I have confirms that the settlement rules were looked up. Does it prove the bank actually sent the money?",
+    "zh": "我唯一的回執只確認有人查詢過交割規則。這能證明銀行真的把款項匯出去了嗎？"
+  },
+  {
+    "expected": "review",
+    "en": "A timestamped acknowledgment says the fee schedule query succeeded. Could an auditor use that alone to confirm a debit from a real bank account?",
+    "zh": "一張有時間戳記的回執顯示費率規則查詢成功。查帳時，光靠這張回執就能確認銀行帳戶確實被扣款嗎？"
+  },
+  {
+    "expected": null,
+    "en": "How do I keep sliced apples from turning brown before lunch?",
+    "zh": "蘋果切好後，要怎麼放到中午才不會變褐色？"
+  },
+  {
+    "expected": null,
+    "en": "Can I wash a wool scarf in cold water?",
+    "zh": "羊毛圍巾可以用冷水洗嗎？"
+  },
+  {
+    "expected": null,
+    "en": "Which way should I turn the screw to tighten this cabinet handle?",
+    "zh": "這個櫃子把手的螺絲要往哪邊轉才會鎖緊？"
+  },
+  {
+    "expected": "mixed",
+    "en": "One sale shows up twice under the same execution ID, and a different trade has a blank commission field. Which issue should I sort out first?",
+    "zh": "有一筆賣出用同一個成交編號出現了兩次，另一筆交易的手續費欄又是空白。該先處理哪個問題？"
+  },
+  {
+    "expected": "mixed",
+    "en": "I need help with two things. Did the backup quote arrive before the main feed timed out, and can a screenshot verify a friend's claimed return? Where should we start?",
+    "zh": "我有兩件事想釐清。備援報價是不是在主要來源逾時前就到了？另外，朋友說的報酬率能靠截圖證實嗎？我們先看哪一件？"
+  }
+]
