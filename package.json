@@ -8,7 +8,8 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "test": "node test.mjs && node check-paper-subtotal.mjs && node verify.mjs && node questions.mjs && node search-test.mjs && node batch-test.mjs && node oracle-test.mjs && node policy-test.mjs && node broker-test.mjs && node intent-test.mjs && node blind-test.mjs && node next-test.mjs && node replication-test.mjs && node mcp-test.mjs",
+    "test": "node test.mjs && node check-paper-subtotal.mjs && node verify.mjs && node questions.mjs && node search-test.mjs && node batch-test.mjs && node oracle-test.mjs && node policy-test.mjs && node broker-test.mjs && node intent-test.mjs && node blind-test.mjs && node next-test.mjs && node replication-test.mjs && node router-test.mjs && node round3-test.mjs && node policy-context-test.mjs && node policy-batch-test.mjs && node independent-test.mjs && node preview-test.mjs && node mcp-test.mjs",
+    "compare": "node policy-compare-cli.mjs samples/policy-batch.json",
     "demo": "node mcp-test.mjs --demo",
     "mcp": "node mcp-server.mjs",
     "replay": "node run-local.mjs && node policy-replay.mjs",

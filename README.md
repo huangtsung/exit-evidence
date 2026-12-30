@@ -1,6 +1,6 @@
 # Exit Evidence
 
-[**Compare policies**](https://huangtsung.github.io/exit-evidence/#policy) · [**Reconcile fills**](https://huangtsung.github.io/exit-evidence/#broker) · [**Ask a question**](https://huangtsung.github.io/exit-evidence/#ask) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html#policy) · [CI](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
+[**Compare policies**](https://huangtsung.github.io/exit-evidence/#policy) · [**Try a batch**](https://huangtsung.github.io/exit-evidence/#batch) · [**Reconcile fills**](https://huangtsung.github.io/exit-evidence/#broker) · [**Ask a question**](https://huangtsung.github.io/exit-evidence/#ask) · [繁體中文](https://huangtsung.github.io/exit-evidence/review.html#policy) · [CI](https://github.com/huangtsung/exit-evidence/actions/workflows/verify.yml)
 
 **Can I count this gain?** An agent sees a profit, a receipt and a missing fee.
 Exit Evidence helps it find a bilingual rule in a pinned Knolo V5 pack, verify
@@ -13,6 +13,20 @@ One paper order retries after **1,500 ms**. With a two-second window it
 contributes **+$7.50**. With one second it misses the deadline and the
 amount is **withheld**. Try 1,000 ms and then 1,001 ms.
 
+[Compare 3 retries](https://huangtsung.github.io/exit-evidence/#batch) or paste
+[your own synthetic JSON](BATCH.md). Rows 1 and 3 change. Row 3 stays
+excluded under both policies, but its reason changes from quote only to
+late request. Row 2 breaks even under both. The subtotal moves from
+**+$7.50** to **$0.00** with one counted fill. An empty set would show a dash.
+A [separately authored 18-lot fixture](INDEPENDENT.md) checks the same
+public CLI against expected values fixed before the run.
+
+Ask **For policy v2, is a fallback request 1500 ms after rejection on time?**
+The answer identifies the shorter window and its receipt. An explicit version
+in a web question takes priority over the selector for that question alone.
+The selector controls custom records, examples and the displayed batch.
+An offset by itself can never prove a sale.
+
 The Node demo replays two separate receipts for the same query, locates
 each authorized clause in the pinned V5 bytes and uses the returned value
 in the ledger. A missing or mismatched clause blocks the comparison.
@@ -20,6 +34,7 @@ in the ledger. A missing or mismatched clause blocks the comparison.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
+npm run compare
 npm run demo
 npm run broker
 ```
@@ -33,6 +48,7 @@ use a narrow teaching format. They contain no client records.
 **繁體中文**　[比較同一筆交易在兩份政策下的差異](https://huangtsung.github.io/exit-evidence/review.html#policy)，
 [核對兩天的分批成交和現金](https://huangtsung.github.io/exit-evidence/review.html#broker)，
 或[自己提問](https://huangtsung.github.io/exit-evidence/review.html#ask)。
+[用自己的模擬交易比較兩版](https://huangtsung.github.io/exit-evidence/review.html#batch)，可逐列查看變動原因，並匯出結果。
 畫面展示留存的查詢結果。執行 `npm run replay` 可重建三份知識包並驗證收據。
 所有金額均為合成資料，收據無法證明銀行實際入帳。
 
@@ -55,16 +71,22 @@ A misrouted question can lead to a genuine receipt for the wrong rule.
 Suggestions never change the ledger. The evaluator keeps wrong answers,
 withheld answers and requests for clarification separate.
 
-On the latest **200 fresh synthetic prompts**, the previous public version
-found 109 of 160 single-issue cards and made 18 wrong suggestions. This
-release found **125**, chose 7 wrong and withheld 28. It declined 23/24
-unrelated questions. Mixed issues remain difficult. It requested clarification
-on 11/16, down from 14/16. Choose a fact under the result to inspect a
-different rule and its receipt without replacing the original answer.
+On **200 new synthetic prompts**, the previous public release found
+117 of 160 single-issue cards. The [new version](ROUTER.md) found **122**.
+Wrong suggestions fell from 11 to 6. Both withheld 32. The new version
+clarified **15/16** mixed questions and declined **24/24** unrelated ones.
+Missing exit records still account for three errors. The [raw results](benchmarks/round3-results.json)
+include every miss. The page keeps the original predictions for all three
+rounds separate from new attempts.
 
-Short terms are another source of surprises. The [companion tooling PR](https://github.com/HiveForensics-AI/knolo-core/pull/5016)
-lets a host preview why a term like 費用 disappears from a search.
-This demo remains runnable with the published packages in the lockfile.
+### Why does 費用 disappear?
+
+[Seven real searches](PREVIEW.md) connect the [companion PR #5016](https://github.com/HiveForensics-AI/knolo-core/pull/5016)
+to the pack. The parser drops 費用. Quoting it preserves the term but yields no
+whole-phrase hit. The complete heading `"費用不完整"` finds the fees card.
+Open the preview under **Ask a question** to inspect the plans and results.
+The Linux job builds the pinned proposal separately and verifies seven fresh
+receipts. The interactive page uses saved results and runs without the fork.
 
 | For a reviewer | For an agent developer |
 | --- | --- |
@@ -99,7 +121,7 @@ produce one. The application checks three questions separately.
 
 The rule cards are in [corpus](corpus). They also cover duplicate IDs, fee
 omissions, partial quantities, screenshots and diagnostic quotes. The 2,000 ms
-window is a teaching convention for this example. These cards give reviewers
+v1 and 1,000 ms v2 windows are synthetic teaching conventions. These cards give reviewers
 a scoped policy, without making claims about a particular trading venue.
 
 ## Check the supplied proof

@@ -73,9 +73,16 @@ function checkPage() {
     set('sellAmount','20.50'); rule('paper'); subtotal('0.00');
     click('filled'); rule('quote'); subtotal('—');
     click('filled'); rule('paper'); subtotal('0.00');
+    const change=(id,v)=>{byId(id).value=v;byId(id).dispatchEvent(new Event('change',{bubbles:true}));};
+    const version=v=>change('activeVersion',v);
+    set('delay',1500);
+    version('v2'); rule('sequence'); subtotal('—');
+    expect(text('receipt').includes(policyData.v2.receiptId),'Missing custom policy receipt');
+    version('v1'); rule('paper'); subtotal('0.00');
+    click('restore');
     expect(byId('language').getAttribute('href').split('#')[0] === (zh ? 'index.html' : 'review.html'), 'Language URL');
     view('ask');
-    const snapshots=JSON.stringify([heldOut,heldOutAll,replication,replicationAll]);
+    const snapshots=JSON.stringify([heldOut,heldOutAll,replication,replicationAll,roundThree,roundThreeAll]);
     const checkScores=(panel,rows)=>{
       const single=rows.filter(r=>r.expected && r.expected!=='mixed');
       expect(single.length===rows.length*0.8,'Wrong single-issue question count');
@@ -103,9 +110,9 @@ function checkPage() {
       const label='Round '+number;
       expect(byId('benchmark').dataset.round===String(number),label+' not active');
       expect(byId('benchRound'+number).getAttribute('aria-pressed')==='true' &&
-        byId('benchRound'+(3-number)).getAttribute('aria-pressed')==='false',label+' toggle state');
+        [1,2,3].filter(n=>n!==number).every(n=>byId('benchRound'+n).getAttribute('aria-pressed')==='false'),label+' toggle state');
       expect(byId('language').getAttribute('href')===(zh?'index.html':'review.html')+
-        (number===1?'#ask-round-1':'#ask'),label+' language link');
+        (number===3?'#ask':'#ask-round-'+number),label+' language link');
       expect(local.length===100 && all.length===200 && selector.options.length===100,'Wrong round size');
       expect(local.every(r=>r.lang===(zh?'zh':'en')),'Wrong language on '+label);
       expect(panels.length===2 && !byId('benchMiss').checked,label+' retained stale state');
@@ -128,13 +135,16 @@ function checkPage() {
         const current=routeQuestion(row.question);
         expect(saved.frozenRule===(row.rule||'') && saved.frozenStatus===row.status,'Historical result changed');
         expect(saved.currentRule===(current.rule||'') && saved.currentStatus===current.status,'Wrong local suggestion');
-        if (number===2) expect(current.rule===row.rule && current.status===row.status,'Release differs from round 2 on '+row.id);
+        if (number===3) expect(current.rule===row.rule && current.status===row.status,'Release differs from round 3 on '+row.id);
         click('benchTry');
         expect(byId('question').value===row.question && byId('answer').dataset.status===current.status &&
           byId('answer').dataset.rule===(current.rule||''),'Different browser result for '+row.id);
         expect(text('benchBreakdown')===scores,'Rerun overwrote frozen scores');
       }
     };
+    checkRound(3,roundThree,roundThreeAll);
+    const thirdScores=text('benchBreakdown');
+    click('benchRound2');
     checkRound(2,replication,replicationAll);
     const secondScores=text('benchBreakdown');
     click('benchMiss');
@@ -143,7 +153,9 @@ function checkPage() {
     click('benchRound2');
     expect(text('benchBreakdown')===secondScores && text('benchCase').includes(replication[0].question),
       'Round 2 was not restored');
-    expect(JSON.stringify([heldOut,heldOutAll,replication,replicationAll])===snapshots,'Modified frozen input');
+    click('benchRound3');
+    expect(text('benchBreakdown')===thirdScores && text('benchCase').includes(roundThree[0].question),'Third round reset');
+    expect(JSON.stringify([heldOut,heldOutAll,replication,replicationAll,roundThree,roundThreeAll])===snapshots,'Modified frozen input');
     const ask = (prompt, status, key = '') => {
       set('question', prompt);
       click('askGo');
@@ -152,6 +164,17 @@ function checkPage() {
       expect(!answer.querySelector('img'), 'Unsafe rendering');
       expect(text('answer').includes('qr_') === Boolean(key), 'Unexpected evidence');
     };
+    const retry=zh?'第二版規則，主路徑失敗後等 1500 毫秒再送備援請求，可以嗎？':'For policy v2, is a fallback request 1500 ms after rejection on time?';
+    ask(retry,'match','sequence');
+    expect(text('answer').includes(policyData.v2.receiptId)&&!text('answer').includes(policyData.v1.receiptId)&&
+      byId('answer').querySelector('.time-result')?.dataset.eligible==='false','Wrong retry window');
+    ask(retry.replace('第二版','第三版').replace('v2','v3'),'clarify');
+    byId('previewPanel').open=true;
+    for(const sample of previewData.cases){
+      change('previewSelect',sample.id);
+      expect(text('previewResult').includes(sample.preview.mode+' → '+sample.search.match)&&text('previewRoots').includes(sample.receipt.resultRoot),'Parser preview drift '+sample.id);
+    }
+    byId('previewPanel').open=false;
     ask(zh ? '賣出手續費沒有填，可以算零嗎？' : 'The sale fee is missing. Can I assume zero?', 'match','fees');
     ask(zh ? '我只有賣出報價，沒有成交，可以計入嗎？' : 'I have a sell quote but no fill. Can I count it?', 'match','quote');
     ask(zh ? '同一張賣單重複了，還缺手續費，能計入嗎？' : 'The trade ID appears twice and the fee is missing.', 'clarify');
@@ -159,18 +182,27 @@ function checkPage() {
     for (const key of Object.keys(catalog)) {
       byId('factChoice').value=key;
       byId('factChoice').dispatchEvent(new Event('change'));
-      expect(byId('manualCard').dataset.rule===key && text('manualCard').includes(catalog[key].q)
+      if(key==='sequence') expect(text('manualCard').includes(policyData.v1.receiptId),'Wrong manual timing version');
+      else expect(byId('manualCard').dataset.rule===key && text('manualCard').includes(catalog[key].q)
         && text('manualCard').includes(proof.find(p=>p.rule===key).receiptId),'Wrong manual reference');
       expect(byId('answer').dataset.status==='clarify' && !byId('answer').dataset.rule,'Manual edit affected routing');
     }
-    const miss=replication.find(r=>r.rule && r.rule!==r.expected && r.expected==='paper');
+    const miss=roundThree.find(r=>r.rule && r.rule!==r.expected);
     ask(miss.question,'match',miss.rule);
-    byId('factChoice').value='paper';
+    byId('factChoice').value=miss.expected;
     byId('factChoice').dispatchEvent(new Event('change'));
-    expect(byId('manualCard').dataset.rule==='paper' && byId('answer').dataset.rule===miss.rule,'Correction lost the original');
+    expect(byId('manualCard').dataset.rule===miss.expected && byId('answer').dataset.rule===miss.rule,'Correction lost the original');
     ask('<img alt="commission">', 'abstain');
     ask('Why do autumn leaves change colour?', 'abstain');
     view('batch');
+    for(const [button,moves,v1] of [['batchPolicies',2,'7.50'],['batchIndependent',4,'8.90']]){
+      click(button); subtotal(v1);
+      expect(byId('batchDelta').dataset.changed===String(moves),'Wrong changes');
+      version('v2'); subtotal('0.00');
+      expect(byId('batchDelta').dataset.version==='v2' && report.comparison.changes.length===moves && report.subtotalCents===0 && report.policy.receiptId===policyData.v2.receiptId,'Stale report after switch');
+      version('v1'); subtotal(v1);
+      expect(report.comparison.v1.subtotalCents===Number(v1)*100 && report.comparison.v2.subtotalCents===0,'Incomplete comparison');
+    }
     for (const format of ['csv','json']) {
       byId('batchFormat').value = format;
       byId('batchFormat').dispatchEvent(new Event('change',{bubbles:true}));

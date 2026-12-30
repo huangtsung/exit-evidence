@@ -11,7 +11,7 @@ review is **1,500 ms**, measured to the request.
 | [v2](policy/v2/window.md) · [receipt](policy/v2/window.receipt.json) | 1,000 ms | `null` | Request missed the deadline by 500 ms |
 
 Only strictly positive delays up to and including the stated limit qualify.
-The v2 row is excluded. Its empty subset has count 0 and subtotal 0. A
+The v2 row is excluded. The internal accumulator starts at zero. With no counted rows, the batch report shows count 0 and subtotal `null`. A
 break-even fill would have count 1 and paper cents 0. Both deadlines are
 invented teaching rules. The example makes no claim about actual orders,
 funds or the rules of any venue.

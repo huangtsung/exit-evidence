@@ -2,7 +2,7 @@ name: Verify Exit Evidence
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'candidate-*']
   pull_request:
   workflow_dispatch:
 
@@ -14,9 +14,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -40,3 +40,17 @@ jobs:
       - name: Exercise both interfaces in Chrome
         if: runner.os == 'Linux'
         run: npm run test:web
+      - name: Check out the pinned search preview proposal
+        if: runner.os == 'Linux'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: huangtsung/knolo-core
+          ref: 647154adfaca6a0f8534cd1d9baec78fec152252
+          path: .scratch/upstream
+          persist-credentials: false
+      - name: Rebuild the proposed parser and verify seven searches against the image
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          (cd .scratch/upstream && npm ci --ignore-scripts --no-audit --no-fund && npm run build --workspace @knolo/core && npm run build --workspace @knolo/tools)
+          node preview-demo.mjs .scratch/upstream

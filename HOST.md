@@ -2,9 +2,9 @@
 
 [host-test.mjs](host-test.mjs) drives an installed Codex app-server over
 stdio. Codex launches [Exit Evidence](mcp-server.mjs) as its own MCP child.
-The test asks Codex to discover and invoke four tools. It never starts a
-model turn. It tests tool transport and returned values. It cannot establish
-how a model would choose a tool or interpret its answer.
+The test makes **seven direct calls across four tools** in one ephemeral
+thread. It checks transport, returned values and receipt IDs. No model turn
+runs, so the test cannot establish how a model chooses or interprets tools.
 
 ## Reproduce the check
 
@@ -24,18 +24,26 @@ For another shell, set `CODEX_BIN` to the absolute path of the native
 executable. A shell alias, desktop shortcut or npm shell wrapper may not
 work. Only Windows with the versions below has been checked.
 
-## Observed run
+## Observed Windows run
 
-Windows, Codex CLI **0.180.0-alpha.5.1**, Node **v24.24.0**, MCP server
-**exit-evidence 1.0.0**. The CLI reported a connected server and completed
-all four direct calls in one ephemeral thread.
+All seven calls passed with Codex CLI **0.180.0-alpha.5.1**, Node
+**v24.24.0** and MCP server **exit-evidence 1.0.0**. Check the reported
+`hostVersion`, `nodeVersion`, `serverVersion` and ordered `called` list on each run.
 
-| Call | Check |
-| --- | --- |
-| `exit_find_rule` | “The sale fee is missing. Can I assume zero?” matched `fees`. |
-| `exit_verify_rule` | Receipt `qr_21ae243624c246649a0c90c6` matched the [index](evidence/index.json) and [source card](corpus/fees.md). |
-| `exit_audit_batch` | The [eight synthetic rows](samples/lots.csv) produced three counted lots and −150 cents. Rows 3 and 4 returned `0` and `null`. |
-| `exit_compare_policy` | At 1,500 ms, v1 returned +750 cents and v2 returned `null`. Both results carried their [expected pins and receipt IDs](policy/snapshot.json). |
+| # | Tool | Expected result |
+| --- | --- | --- |
+| 1 | `exit_find_rule` | “The sale fee is missing. Can I assume zero?” matches `fees`. |
+| 2 | `exit_verify_rule` | The receipt matches call 1 and the [index](evidence/index.json). The text matches the [fee card](corpus/fees.md). |
+| 3 | `exit_audit_batch` | The [CSV](samples/lots.csv) yields three counted lots, five excluded and −150 cents. Rows 3 and 4 return `0` and `null`. |
+| 4 | `exit_compare_policy` | With `{}`, a 1,500 ms delay yields +750 cents under v1 and `null` under v2. Both decisions match the [snapshot](policy/snapshot.json). |
+| 5 | `exit_find_rule` | A Traditional Chinese question about the same delay under v2 returns `withinWindow: false`. |
+| 6 | `exit_compare_policy` | The [custom JSON batch](samples/policy-batch.json) changes rows 1 and 3. Subtotals are 750 cents under v1 and 0 under v2. |
+| 7 | `exit_audit_batch` | An explicit v2 audit of that JSON batch also returns 0 cents. |
+
+Calls 5–7 must carry the v2 receipt ID from call 4. The timing result
+checks only when the fallback request was sent. In the custom batch,
+the request at 1,000 ms qualifies under v2 and its fill breaks even.
+See [MCP usage](MCP.md) for inputs, timing limits and pagination.
 
 The script checks each text payload against its structured content and prints
 a short summary only after unsubscribing, host exit and cleanup. Additional
@@ -62,7 +70,7 @@ tools in the server inventory do not affect these assertions.
 
 This test requires permission for Codex to spawn the Node MCP child.
 A restricted Windows runner returned access denied (OS error 5) before
-that child started. The reported pass used an approved run that permitted
-the child. If the runner lacks this permission or the CLI lacks these
+that child started. The successful run permitted the child process.
+If the runner lacks this permission or the CLI lacks these
 experimental methods, report the host check as unverified. The independent
 [stdio test](mcp-test.mjs) still exercises the server directly with Node.

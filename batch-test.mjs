@@ -40,6 +40,19 @@ assert.equal(auditBatch(lines[0] + '\n' + noExit.join(','), 'csv').rows[0].rule,
 const prior = [variants(0), variants(1), variants(2)].map(batch);
 assert.deepEqual(prior.map(r => r.subtotalCents), [-150, -150, 600]);
 assert.deepEqual(prior.map(r => r.rows[0].rule), ['sequence', 'quote', 'paper']);
+// Pure evaluator only. The release receipts are checked in policy-batch-test.
+// Vary one threshold while retaining the same label to exercise the actual
+// numeric cutoff, including a valid break-even sale at the inclusive edge.
+const flat = variants(2)[0];
+flat.fill.amount = flat.buy.amount + flat.buy.fee + flat.fill.fee;
+const delay = flat.exit.requested - flat.primary.at;
+const exercise = fallbackWindowMs => auditBatch(JSON.stringify([flat]), 'json',
+  {version:'exercise', fallbackWindowMs});
+assert.equal(exercise(delay).subtotalCents, 0);
+assert.equal(exercise(delay-1).subtotalCents, null);
+assert.equal(exercise(delay-1).rows[0].rule, 'sequence');
+for (const bad of [null, {}, 'v1', {fallbackWindowMs:0}, {fallbackWindowMs:'1000'}])
+  assert.throws(() => auditBatch(json, 'json', bad), /Invalid fallback window/);
 // Even a failed primary route can carry an identifier. It cannot reuse
 // another lot's sale ticket, whichever row happens to appear first.
 const route = variants(2)[0];
@@ -130,7 +143,11 @@ const cli = (arg, input='') => spawnSync(process.execPath, ['batch-cli.mjs', arg
 for (const format of ['csv', 'json']) {
   for (const r of [cli('samples/lots.' + format), cli('--' + format, sample(format))]) {
     assert.equal(r.status, 0, r.stderr);
-    assert.deepEqual(JSON.parse(r.stdout), report);
+    const {policy,...body}=JSON.parse(r.stdout);
+    assert.equal(policy.version,'v1');
+    assert.equal(policy.fallbackWindowMs,2000);
+    assert.match(policy.receiptId,/^qr_/);
+    assert.deepEqual(body,report);
   }
 }
 for (const r of [cli('--csv', synthetic), cli('--json', '{' + synthetic),

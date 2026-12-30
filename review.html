@@ -234,6 +234,16 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
   .batch-table th:last-child{width:30%}
   .question-text{font-size:17px}
 }
+#versionStrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;border:1px solid #c3dad1;border-radius:12px;background:#f5faf6;margin:8px 0 14px;font-size:14px}
+#versionStrip select{font-weight:700;max-width:100%;padding:7px}
+#versionStrip label{font-weight:650}
+#versionNote{flex:1 1 250px}
+#batchDelta{border:1px solid #c3dad1;background:#f4faf7;color:#133f38;margin-bottom:12px;padding:12px;border-radius:10px}
+#batchDelta summary{cursor:pointer;font-weight:650}
+#batchDelta ol{max-height:200px;overflow:auto;padding-left:18px}
+#benchRounds{display:flex;flex-wrap:wrap}
+#benchRounds button{flex:1 1 120px}
+#answer .time-result{margin:6px 0;font-weight:bold}
 </style>
 </head>
 <body>
@@ -253,6 +263,11 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <button id="policy" aria-controls="policyPanel">比較政策</button>
   </div>
 </div>
+<div id="versionStrip">
+  <label for="activeVersion">備援政策</label>
+  <select id="activeVersion"><option value="v1">v1</option><option value="v2">v2</option></select>
+  <span class="small" id="versionNote">適用於單筆、問答與批次。問題中明確指定的版本只優先用於該題。網頁使用已存證據。</span>
+</div>
 <section class="numbers" id="totals" aria-live="polite">
   <div><small>模擬損益小計</small><strong id="amount"></strong><small id="basis">已結清 · 美元</small></div>
   <div><small>納入小計</small><strong id="count"></strong><small id="rest"></small></div>
@@ -271,7 +286,7 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     </div>
     <div class="inputs">
       <label>請求時間差（毫秒）<input id="delay" inputmode="text" value="300" aria-describedby="window"></label>
-      <small id="window">失敗後 1 至 2,000 毫秒內有效。輸入負值試試提前請求。</small>
+      <small id="window">依所選政策核對時間。</small>
     </div>
     <label class="choice">有獨立的模擬賣出成交單<input type="checkbox" id="filled" checked></label>
     <div class="inputs">
@@ -290,17 +305,32 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <label for="question">請輸入中文或英文問題</label>
     <textarea id="question" rows="3" maxlength="600" autocomplete="off" spellcheck="false" aria-describedby="askScope"></textarea>
     <div class="row"><button id="askGo" class="action">尋找規則</button><button id="clearAsk" class="minor">清空</button></div>
-    <p class="small" id="askScope">僅使用虛構資料。本頁使用第二輪出題前鎖定的版本，下方保留兩輪原始成績。</p>
+    <p class="small" id="askScope">僅使用虛構資料。本頁使用第三輪出題前鎖定的版本，下方保留三輪原始成績。</p>
     <div class="example-list"><p class="small">試試範例問題</p><div id="prompts"></div></div>
+    <details id="previewPanel" style="margin-top:14px;min-width:0;overflow-wrap:anywhere">
+  <summary>為什麼搜「費用」找不到規則卡？</summary>
+  <div class="kicker">KNOLO PR #5016 · V5 實測快照</div>
+  <p class="small" id="previewNotice">以下是用 Node.js 另行實測的結果。切換範例只會顯示已存的資料，瀏覽器不會執行提案中的程式。</p>
+  <label class="small" for="previewSelect">切換查詢範例</label>
+  <select id="previewSelect" aria-describedby="previewNotice" aria-controls="previewResult" style="display:block;width:100%;min-width:0;max-width:100%"></select>
+  <div id="previewResult" aria-live="polite" aria-atomic="true" style="margin:12px 0;font-size:14px"></div>
+  <details>
+    <summary>查看當次查詢收據的核對結果</summary>
+    <p class="small">搜尋服務已用同一份 V5 映像核對每筆查詢收據。只做預覽不會產生收據。</p>
+    <pre id="previewRoots"></pre>
+  </details>
+</details>
+
     <a class="minor" href="#lookups">查看舊版檢索實驗 ↓</a>
   </aside>
   <article id="answer" aria-live="polite" aria-atomic="true"></article>
   <article id="benchmark">
-    <span class="kicker">兩輪盲測 · 每輪 200 題合成問句</span>
+    <span class="kicker">三輪盲測 · 每輪 200 題合成問句</span>
     <h2>凍結版本選對了幾張規則卡？</h2>
-    <p class="small">每輪由四位獨立 AI 出題者提供 160 題單一問題與 40 題對照題。繁中和英文各有 100 道不同的題目。兩輪題目不同，請在同一輪內比較版本。</p>
+    <p class="small">每輪由四位獨立 AI 出題者提供 160 題單一問題與 40 題對照題。繁中和英文各有 100 道不同的題目。每輪題目不同，請在同一輪內比較版本。</p>
     <div class="tabs" id="benchRounds" role="group" aria-label="選擇盲測輪次">
-      <button id="benchRound2" aria-controls="benchBreakdown benchCase">第二輪 · 全新題組</button>
+      <button id="benchRound3" aria-controls="benchBreakdown benchCase">第三輪 · 本頁版本</button>
+      <button id="benchRound2" aria-controls="benchBreakdown benchCase">第二輪 · 歷史題組</button>
       <button id="benchRound1" aria-controls="benchBreakdown benchCase">第一輪 · 原始題組</button>
     </div>
     <p id="benchContext" class="small" aria-live="polite"></p>
@@ -321,6 +351,9 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <p class="small">僅限虛構交易。金額和費用皆為整數美分。未知費用在 CSV 留白，在 JSON 填 null。</p>
     <div class="row"><button class="secondary" id="loadSample">載入 8 筆範例</button><button id="sampleTemplate" class="minor">下載範本</button><button id="clearBatch" class="minor">清空</button></div>
     <label for="batchInput" class="small">貼上或編輯資料</label>
+    <div class="controls"><button id="batchPolicies" class="secondary">比較 3 筆備援交易</button>
+    <button id="batchIndependent" class="secondary">18 筆獨立案例</button></div>
+    <p class="small">自備備援交易請使用合成 JSON。CSV 限直接成交或報價。</p>
     <textarea id="batchInput" rows="7" spellcheck="false" autocomplete="off" wrap="off"></textarea>
     <label for="batchFile" class="small">或開啟 CSV 或 JSON 檔</label>
     <input type="file" id="batchFile" accept=".csv,.json" aria-describedby="batchLimits">
@@ -371,6 +404,7 @@ textarea:focus-visible{outline:3px solid #c87524;outline-offset:1px}
     <p class="small" id="policyRange">−400 至 2,500 毫秒，可用方向鍵微調 1 毫秒。</p>
     <div class="controls" id="policyPresets" role="group" aria-label="測試時間邊界，單位毫秒"></div>
     <div id="policyEvents"></div>
+    <button class="secondary" id="policyToBatch">比較整批交易 →</button>
     <button class="minor" id="policyReset">還原快照範例</button>
   </aside>
   <article>
@@ -573,7 +607,7 @@ const catalog = {
 };
 
 const routeQuestion = (() => {
-// Post-evaluation version. Replaying known prompts is a regression check.
+// Post-replication router derived from intent-next.mjs. Replaying known prompts is a regression check.
 // Local reading suggestions. This module neither computes nor verifies a trade.
 const eeIntents = Object.freeze({
   sequence:'fallback chronology', screen:'screenshot claim', missing:'missing exit',
@@ -592,9 +626,9 @@ function eePattern(strings) {
 }
 
 function eeClean(text) {
-  const variants = '买卖证单费误录价币续帐图拟报仓实盘场约进笔额库数张过损资余还没这为预计时后别开只';
-  const standard = '買賣證單費誤錄價幣續帳圖擬報倉實盤場約進筆額庫數張過損資餘還沒這為預計時後別開只';
-  return text.normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[-‐–—_]/g,' ')
+  const variants = '买卖证单费误录价币续帐图拟报仓实盘场约进笔额库数张过损资余还没这为预计时后别开只净经练结现获际与档组发载类据货从复头间换规则问个里将迟备应该钟试准赚赔亏确认显示储';
+  const standard = '買賣證單費誤錄價幣續帳圖擬報倉實盤場約進筆額庫數張過損資餘還沒這為預計時後別開只淨經練結現獲際與檔組發載類據貨從複頭間換規則問個裡將遲備應該鐘試準賺賠虧確認顯示儲';
+  return text.normalize('NFKC').toLowerCase().replace(/[’‘ʼ]/g,"'").replace(/[-‐‑–—_]/g,' ')
     .replace(/[\u3400-\u9fff]/g,c=>standard[variants.indexOf(c)]||c).replace(/\s+/g,' ').trim()
     // Remove rejected topics locally, retaining corrections later in the sentence.
     .replace(/(?:不是|並非|排除|無)(?:在問|發生|說)?(?:重[複覆]|截圖|部分成交|試價|報價|估價|空手|沒持股|沒買(?:過|進)?|未成交|沒成交|沒庫存|手續費(?:問題)?|費用(?:問題)?)|沒有(?:重[複覆]|截圖)|\b(?:isn't|wasn't|not|no|without|didn't|did not) (?:use |using |rely on |about |have |a case of )?(?:just |an? |the )?(?:duplicates?|screenshots?|estimate|quote|probe|partial fill|empty portfolio|unfilled|commission issue|fee problem)\b/g,' ')
@@ -624,14 +658,26 @@ function eeLegMismatch(s) {
     if(sides.some(x=>x.size!==1)) continue;
     const [a,b]=sides.map(x=>[...x][0]);
     const numbers='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
-    const normalize=x=>numbers.includes(x)?numbers.indexOf(x):x;
+    const normalize=x=>{
+      if(numbers.includes(x)) return numbers.indexOf(x);
+      if(typeof x!=='string'||!/^[零一二兩三四五六七八九十百千萬]+$/.test(x)) return x;
+      const units={十:10,百:100,千:1000,萬:10000};
+      let n=0,d=0;
+      for(const c of x.replace(/兩/g,'二')) {
+        if(units[c]) {
+          n=c==='萬'?((n+d)||1)*10000:n+(d||1)*units[c];
+          d=0;
+        } else d=d*10+'零一二三四五六七八九'.indexOf(c);
+      }
+      return n+d;
+    };
     const left=normalize(a), right=normalize(b);
     if(Number.isFinite(+left) && Number.isFinite(+right) ? +left!==+right
       : !Number.isFinite(+left)&&!Number.isFinite(+right)&&left!==right) return true;
   }
   const labels = new Set();
   // Short paired instrument names in parallel clauses, including local share names.
-  const names=s.match(/(?:買進|買入|買的是|購入)(?:的是)?\s*([\u3400-\u9fff]{2,6})\s*[,、。 ]\s*(?:卻|再|後來)?(?:賣出|賣掉|賣的是|贖回)(?:的是)?\s*([\u3400-\u9fff]{2,6})(?=[,、。? ]|$)/);
+  const names=s.match(/(?:進的是|進了場|買進|買入|買的是|購入)(?:的是)?\s*([\u3400-\u9fff]{2,6})\s*[,、。 ]\s*(?:卻|再|後來)?(?:賣出|賣掉|賣的是|贖回)(?:的是)?\s*([\u3400-\u9fff]{2,6})(?=[,、。? ]|$)/);
   if(names && names[1]!==names[2]&&!/成交|紀錄|記錄|手續費|費用|成本|那筆|資料|股數|時間|單位|報價|明細|一半|價格|空白|查不到|有了|確定|不明|沒了|遺失|不見|失蹤|缺|漏|找不到|看不到/.test(names[0])) return true;
   for(const m of s.matchAll(/(?:買|賣)(?:進|入|出|掉|了|的是|的是指)?(?:的)?(?:是)?\s*([甲乙丙丁]|[a-z]{1,10}\b|[\u3400-\u9fff]{2,6}(?=的(?:股票|普通股|特別股)))/g)) labels.add(m[1]);
   for (const m of s.matchAll(/\b(?:company|stock|fund|ticker|symbol|etf|token|class|asset|security|bond) ([a-z]\w{0,9})\b|([甲乙丙丁a-z])(?:股|檔|基金|公司|券|幣|標的)|(?:買|賣)(?:進|入|掉|出|了|的)?(?:的是|是)?\s*(\d{4,6})(?!\d|\s*(?:元|塊|股|張|口|單位))|\b(?:bought|sold|buy|sell|buying|selling|purchase|sale) (?:\d+ (?:shares of |units of )?)?([a-z]{1,10})\b/g)) {
@@ -686,40 +732,42 @@ function eeTopics(s) {
     const found=patterns.map(re=>s.match(re)?.[0]).filter(Boolean);
     if(found.length) result.set(key,found);
   }
-  const entry=eePattern`買進|買入|買的|買了|買完|買單|建倉|進場|開倉|購入|買到|買下|買在|買回|買(?=\s*[\da-z甲乙])|持倉|持股|持有|庫存|
-    \b(?:buys?|bought|buying|purchas\w*|entry|entered|picked up|acquired|holdings?|position|opening)\b`;
-  const exit=/賣|平倉|出場|出掉|全出|贖回|清倉|離場|結清|出清|平掉|脫手|\b(?:sell\w*|sold|sales?|exits?|exited|unload\w*|clos(?:ed?|ing)|redemption|redeem\w*|liquidat\w*|got out)\b/;
-  const net=eePattern`損益|賺|賠|小計|彙總|加總|虧|結算|結清|獲利|收益|淨額|淨損|淨利|毛利|淨收益|盈虧|報酬|打平|績效|模擬|紙上|演練|練習(?:帳|單|交易|
-    盤)|\b(?:paper|simulat\w*|practice|subtotal|p[&/]?l|pnl|profits?|loss(?:es)?|lost|lose|earn\w*|made|
+  const entry=eePattern`進的是|進了場|買進|買入|買的|買了|買完|買單|建倉|進場|開倉|購入|買到|買下|買在|買回|買(?=\s*[\da-z甲乙零一二兩三四五六七八九十百千萬])|持倉|持股|持有|庫存|
+    \b(?:buys?|bought|buying|purchas\w*|entry|entered|picked up|acquired|got in|paid .{0,18}for|went long|holdings?|holding|position|opening)\b`;
+  const exit=/賣|出的是|出的卻|平倉|出場|出掉|全出|贖回|清倉|離場|結清|出清|平掉|脫手|\b(?:sell\w*|sold|sales?|exits?|exited|unload\w*|clos(?:ed?|ing)|redemption|redeem\w*|liquidat\w*|got out)\b/;
+  const net=eePattern`盈餘|賺賠|賠賺|賺頭|差額|實拿|損益|賺|賠|小計|彙總|加總|虧|結算|結清|獲利|收益|淨額|淨損|淨利|毛利|淨收益|盈虧|報酬|打平|績效|模擬|紙上|演練|練習(?:帳|單|交易|
+    盤)|\b(?:demo|pretend|mock|training account|paper|simulat\w*|practice|subtotal|p[&/]?l|pnl|profits?|loss(?:es)?|(?:did|do|would|can) (?:we|i) (?:clear|pocket|keep|finish|come out)|(?:am i|are we|ended) (?:up|down)|lost|lose|earn\w*|made|
     make|gains?|net|gross|realized|break even|after (?:fees|costs)|proceeds|deduct|subtract|
     returns?)\b`;
-  const context=eePattern`交易|成交|券商|股票|持股|股數|部位|投資|證券|買賣|下單|委託|對帳|報酬|配對|期貨|交割|報表|價差|股價|報單|[百千萬\d]\s*股|
+  const context=eePattern`普通股|優先股|特別股|交易|成交|券商|股票|持股|股數|部位|投資|證券|買賣|下單|委託|對帳|報酬|配對|期貨|交割|報表|價差|股價|報單|[百千萬\d]\s*股|
     \b(?:trade[s]?|trader|trading|stocks?|fill(?:s|ed)?|p&l|executions?|invest\w*|broker\w*|shares?|
     positions?|portfolio|orders?|liquidity|ticker|market depth|ledger)\b`;
   const market=has(context)||has(entry)||has(exit)||has(net);
-  const quote=eePattern`詢價|報價|出價|估價|預估|估算|預覽|估計|可能賣|估值|估出|限價|掛單|掛價|參考價|買進價|買一|賣一|買價|賣價|委買|委賣|收盤價|參考市價|
+  const quote=eePattern`喊價|喊到|喊出|現價|市價|市值|盤中價|牌告價|重估|帳面價|未實現|試算畫面|最新價|試算賣|浮盈|浮虧|詢價|報價|出價|估價|預估|估算|預覽|估計|可能賣|估值|估出|限價|掛單|掛價|參考價|買進價|買一|賣一|買價|賣價|委買|委賣|收盤價|參考市價|
     試算金額|預計|估賣|報盤|行情價|市值|試算價|願意出|意向價|估算值|試算賣出|沒送單|委託價|牌價|\b(?:quotes?|quoted|quotations?|bids?|offers?|
     indicative|asking price|estimat\w*|projected|projection|preview\w*|valuation|market value|
     closing price|marked? to market|order book|limit order|displayed price|price shown|price check|
     suggested (?:buy|sell|price)|simulated price|unrealized|last (?:price|close)|current market price|
-    would fetch|would get|sample prices?|hypothetical prices?|would be worth|could (?:sell|buy) at)\b`;
-  const alt=eePattern`備援|備用|備案|備選|備胎|備份|後備|次要|第二(?:筆|條|家|個|路)|另一家|改問|重試|切換|改走|換別家|改向|換一家|備路|轉問|備線|第二順位|
+    price (?:on (?:my |the )?(?:screen|display|app|board)|board)|(?:last|displayed|spot|latest|market|current|live) (?:tick|price)|(?:lot|shares?|they|position|it) worth|what (?:i|we) (?:might|would|could) get|(?:may|might|could|would) fetch|would get|sample prices?|hypothetical prices?|would be worth|could (?:sell|buy) at)\b`;
+  const alt=eePattern`備援|備用|替代來源|替代路徑|替補|備選來源|主來源|平行詢價|備案|備選|備胎|備份|後備|次要|第二(?:筆|條|家|個|路)|另一家|改問|重試|切換|改走|換別家|改向|換一家|備路|轉問|備線|第二順位|
     (?:第一|另[一外]|下[一個])(?:條路|路|站|個站|個報價|家報價|個來源)|(?:次|其)他來源|主路徑|主線|主站|主通道|主系統|主報價|主要來源|\b(?:back ?up|
-    alternat\w*|fall ?back|failover|retry|primary|secondary|rerout\w*|(?:main|first|second|another|
+    spare (?:one|feed|service|provider|source)|alternat\w*|fall ?back|failover|retry|primary|secondary|rerout\w*|(?:main|first|second|another|
     other|original) (?:feed|quote|request|provider|venue|route|dealer|source|price|broker|desk|
     service)|switch\w*)\b`;
-  const time=eePattern`先|晚|早|才|後|之前|順序|時間|多久|等|秒|逾時|超時|時限|延遲|失敗|拒|報錯|沒回|未回|同時|同步|並行|一起|\b(?:early|
-    earlier|late\w*|before|after|parallel|simultaneous\w*|same (?:moment|instant)|first|soon|already|
+  const time=eePattern`期限|截止|時窗|時差|上限|幾時|多久|來得及|順序|先|晚|早|才|後|之前|順序|時間|多久|等|秒|逾時|超時|時限|延遲|失敗|拒|報錯|沒回|未回|同時|同步|並行|一起|\b(?:early|
+    deadline|window|cutoff|cut off|limit|elapsed|interval|earlier|late\w*|before|after|parallel|simultaneous\w*|same (?:moment|instant)|first|soon|already|
     tim\w*|wait\w*|fail\w*|reject\w*|declin\w*|delay\w*|seconds?|milliseconds?|error|respond\w*|
     repl\w*|order|how long|refusal)\b|\d\s*ms`;
-  const timing=has(alt)&&has(time)&&(has(quote)||has(/主站|主通道|主路徑|主線|查價|價錢|請求|問價|要價|詢問|拒絕|改問|\b(?:prices?|pricing|request\w*|providers?|venues?|brokers?|ask\w*|rejection|quot\w*)\b/));
-  if(timing) note('sequence',alt,time);
+  // A policy window can be asked about without mentioning a quote provider.
+  const deadline=/\b(?:fallback|failover|alternate|back ?up) (?:request |quote |time )?(?:window|deadline|limit|cut ?off|timeout)|(?:備援|備選|備用|切換|重試).{0,10}(?:時限|限時|逾時|期限|上限|幾秒|多久)|\b(?:v|version) ?[12]\b|第[一二12]版/;
+  const timing=(has(deadline)&&has(time))||has(alt)&&has(time)&&(has(quote)||has(/價格|主站|主通道|主路徑|主線|查價|價錢|請求|問價|要價|詢問|拒絕|改問|\b(?:prices?|pricing|request\w*|providers?|venues?|brokers?|ask\w*|rejection|quot\w*)\b/));
+  if(timing) note('sequence',alt,time,deadline);
 
-  const claim=eePattern`截[圖屏]|群[組裡內聊友]|對帳圖|照片|群裡|通訊軟體|曬單|轉述|口說|一面之詞|戰績圖|對話紀錄|(?:一張|那張|這張).{0,12}(?:圖|
+  const claim=eePattern`裁切|裁掉|截到|擷圖|截[圖屏]|群[組裡內聊友]|對帳圖|照片|群裡|通訊軟體|曬單|轉述|口說|一面之詞|戰績圖|對話紀錄|(?:一張|那張|這張).{0,12}(?:圖|
     畫面|照)|轉傳|聊天|口頭|語音|電話|通話|聽說|自稱|據說|聲稱|宣稱|傳聞|大家(?:都)?說|(?:這|那|一)句話|他們說|說是|口耳相傳|說法|聽到|(?:他|她|朋友|同事|同學|
     對方|學長|網友|老師|有人).{0,10}(?:講|說|表示)|\b(?:screen ?(?:shots?|caps?|grabs?)|photos?|pictures?|images?|
     group chat|chat (?:message|log)|(?:forum|social media|online|group) post|(?:a |the )?post (?:says|
-    claims)|forwarded|rumou?r|claims?|claimed|word of mouth|(?:i|we) heard|(?:people|folks|others|they|
+    claims)|forwarded|rumou?r|claims?|claimed|word of mouth|(?:a |the )?(?:story|stories) (?:about|from|passed|that)|(?:i|we|friend|colleague|roommate|he|she|they|someone) heard|hearsay|second hand|overheard|(?:people|folks|others|they|
     chat) (?:all )?(?:said|say|says|claim|claimed)|verbal|voice (?:call|message|note)|on the phone|
     word alone|told (?:me|us)|(?:he|she|they|someone|friend|member|coworker|guy|trader|buddy|group|
     colleague).{0,25}(?:said|says|texted|told|posted|shared|insists?|swears?))\b`;
@@ -729,7 +777,7 @@ function eeTopics(s) {
   const sourceCheck=/佐證|依據|核帳|能證明|是否可信|\b(?:proof|verify|evidence|verified?|confirmation|confirm|trust|rely|enough)\b/.test(s)
     && /價格|價位|排行|成績|\b(?:prices?|leaderboards?|standings?|scoreboards?|returns?)\b/.test(s);
   if((market||sourceCheck) && claim.test(testimony)) note('screen',claim);
-  const cash=eePattern`銀行|戶頭|現金|金流|真錢|真金白銀|到[帳賬]|進[帳賬]|實收|匯款|撥款|現款|實際收|實際.{0,10}(?:款|錢)|錢.{0,13}(?:匯|
+  const cash=eePattern`銀行|戶頭|存款|入帳|入金|出金|實際撥|現金|金流|真錢|真金白銀|到[帳賬]|進[帳賬]|實收|匯款|撥款|現款|實際收|實際.{0,10}(?:款|錢)|錢.{0,13}(?:匯|
     收到|進|入帳)|款項.{0,10}(?:收|匯|撥|入)|付款|收款|提領|扣款|\b(?:bank|cash|wire transfer|(?:checking|savings|
     deposit) accounts?|(?:debit|credit).{0,24}(?:checking|savings)|(?:checking|savings).{0,24}(?:debit|
     credit)|real (?:money|funds)|actually (?:received|paid)|payments?|deposits?|credited|payout|funds|
@@ -740,14 +788,15 @@ function eeTopics(s) {
   if(has(cash)&&has(proof) && (!/\b(?:all|entirely|fully|only|completely|sitting) in cash\b/.test(s)||/\b(?:bank|deposits?|payment|transfer|payout)\b/.test(s))) note('review',cash,proof);
   else note('review',/人工(?:覆核|審查|查核)|\bmanual (?:review|reconciliation)\b/);
 
-  const records=eePattern`成交|交易|買賣|賣單|買單|回報|識別|單號|流水|序號|編號|報表|記帳|對帳|明細|紀錄|帳本|匯入|結單|加總|\b(?:trade[s]?|
+  const records=eePattern`成交|交易|買賣|賣單|買單|回報|識別|單號|流水|序號|編號|報表|記帳|對帳|明細|紀錄|帳本|匯入|結單|加總|\b(?:trade[s]?|sales?|buys?|importer|
     execution[s]?|fills?|ledger|orders?|confirmation[s]?|receipts?|id[s]?|identifier[s]?|transactions?|
     broker|tickets?|statements?|records?|entries|journal|subtotal|rows?)\b`;
-  if(has(records)) note('duplicate',
-    eePattern`重[複覆]|去重|兩次|兩回|重打|再載入|同筆|重覆|重傳|重寄|再貼|兩遍|兩倍|雙算|重算|重送|又匯|重貼|撞號|再匯|重疊|多一倍|又.{0,12}(?:載入|讀入|
+  // A repeated quote request is not itself a repeated execution.
+  if((has(records)||has(/去重|重複匯入/))&&(!timing||has(/重複|重覆|成交編號|識別碼|duplicat|execution id/))) note('duplicate',
+    eePattern`多灌|多匯|多記|又.{0,8}(?:拖|灌|讀|抄|登|上傳).{0,8}(?:一次|一遍)|各出現一次|重[複覆]|去重|兩次|兩回|重打|再載入|同筆|重覆|重傳|重寄|再貼|兩遍|兩倍|雙算|重算|重送|又匯|重貼|撞號|再匯|重疊|多一倍|又.{0,12}(?:載入|讀入|
     匯入|讀了|貼上|上傳).{0,8}(?:一遍|一次)|重登|多算|翻倍|只算一次|(?:同一|同個|相同|共用).{0,9}(?:交易|賣單|買單|買賣|成交單|編號|序號|單號|流水號|識別碼|
     收據|id)|(?:單號|編號|序號|識別碼|流水號|id).{0,18}(?:相同|一樣|共用|重現|再出現)|\b(?:duplicat\w*|dedup\w*|twice|
-    more than once|(?:extra|another|second) copy|doubling (?:my |our |the )?(?:total|count)|
+    a second time|(?:just |only )?one copy|(?:by hand|manually).{0,60}(?:sync|automatic|import)|(?:sync|automatic|import).{0,60}(?:by hand|manually)|more than once|(?:extra|another|second) copy|doubling (?:my |our |the )?(?:total|count)|
     (?:uploaded|imported|pasted|recorded|counted|synced|loaded) [^?.]{0,48}\bagain|two copies|
     shows? up again|appears? again|counted again|listed again|pasted again|double posting|
     double count\w*|count\w* (?:again|once)|reimport\w*|reused|share(?:s|d)? (?:an? |the )?(?:id|
@@ -767,14 +816,14 @@ function eeTopics(s) {
     fill )?(?:id|number|identifier|reference)\b`;
   if(has(records)&&has(multiple)&&has(sharedId)) note('duplicate',sharedId,multiple);
 
-  const fee=eePattern`抽成|抽佣|(?:平台|券商|交易所).{0,8}(?:抽|扣|收)(?:了)?多少|手續費|交易費|佣金|傭金|券商費|費用|費率|平台費|稅費|交易成本|
-    服務費|交易稅|證交稅|經手費|\b(?:fees?|commissions?|charges?|charged|brokerage|costs?|transaction tax|
+  const fee=eePattern`抽成|抽佣|(?:平台|券商|交易所).{0,8}(?:抽|扣|收)(?:了)?多少|收費標準|收費欄|交易費率|扣費|稅金|證券稅|手續費|交易費|佣金|傭金|券商費|費用|費率|平台費|稅費|交易成本|
+    服務費|交易稅|證交稅|經手費|\b(?:fees?|commissions?|charges?|charged|brokerage|costs?|expenses?|transaction tax|
     waiver)\b`;
   // Search for uncertainty near a cost *field*. “Zero shares” and a zero fee
   // on an explicitly completed trade do not imply an unknown cost.
-  const uncertain=eePattern`空白|空的|缺|遺漏|漏填|找不到|查不到|不明|未知|待確|待補|要等|還沒|未(?:填|知|報|列|寫|公|收|扣)|沒(?:有)?(?:填|寫|
+  const uncertain=eePattern`空白|空的|空著|未出|少了|沒帶出|未定|問號|缺|遺漏|漏填|找不到|查不到|不明|未知|待確|待補|要等|還沒|未(?:填|知|報|列|寫|公|收|扣)|沒(?:有)?(?:填|寫|
     列|附|載|給|公布|顯示)|看不出|不知|不記|不詳|忘了|尚未|未知|不曉得|留白|待查|沒註明|手續費.{0,8}沒入帳|不清楚|不確定|免收|免手續|(?:先|填|補|算|當作|當成|
-    記成)\s*(?:零|0)|\b(?:unknown|missing|omitted|unspecified|unreported|pending|blank|empty|uncertain|
+    記成)\s*(?:零|0)|\b(?:(?:not|never) (?:recorded|itemi[sz]ed|specified|received|sent)|left blank|yet to (?:arrive|post|appear)|absent|undisclosed|tbd|unknown|missing|omitted|unspecified|unreported|pending|blank|empty|uncertain|
     forgot\w*|assum(?:e|ption)|guess|waiv\w*|not (?:known|listed|provided|included|given|shown)|hasn't|
     haven't|won't|no (?:fee|commission|charge)|nothing about|neither|don't know|can.t (?:see|tell|find|
     remember)|left out|unavailable|n\/a|not available|unsure|no figure|not reported|not disclosed|
@@ -782,7 +831,9 @@ function eeTopics(s) {
     book) (?:it as |a )?zero)\b`;
   const hasFee=has(fee);
   const feeScope=s.replace(/\b(?:confirmed|verified|explicitly|documented|charged|paid) (?:there (?:were|was) )?no (?:commissions?|fees?|charges?)\b|(?:明確|確定|證實|確認)(?:為)?免(?:手續費|佣金|收費)/g,' ');
-  const feeGap=hasFee&&feeScope.split(/[。?!;]/).some(chunk=>fee.test(chunk)&&uncertain.test(chunk));
+  // Known total before deduction is different from an unknown fee.
+  const costContext=feeScope.replace(/(?:都|尚)?(?:還沒|未|尚未)扣(?:除|掉)?(?:稅費|費用|手續費|佣金|費)|\bnothing else (?:was )?(?:charged|deducted|paid)\b/g,' ');
+  const feeGap=hasFee&&costContext.split(/[。?!;]/).some(chunk=>fee.test(chunk)&&uncertain.test(chunk));
   const feeOnlyGap=hasFee&&has(/(?:賣出|出場|平倉|賣單)(?:那筆|那邊|這邊|端|的)?(?:手續費|佣金|費用|交易費)|\b(?:sell|exit|selling|sale|closing) (?:side |order )?(?:costs?|charges?|fees?|commission)\b/)
     && has(/缺|查不到|忘|沒有(?!其他|別的)|沒填|沒寫|空白|不明|未知|不詳|未列|\b(?:where|unknown|unreported|missing|no record|not recorded|lost|blank|empty|unavailable|assume|find)\b/);
   const pair=has(entry)&&has(exit)||has(/雙邊|兩邊|結清|已平倉|買賣|來回|進出|結算完成|完整成交|\b(?:both (?:orders|sides|fees|fills|legs)|(?:shares?|units?|contracts?|lots?|got|went|all) in (?:at |for )?.{0,64}\b(?:all |got |fully |came )?out (?:at|for)|round trip|closed (?:lot|paper|trade)|completed trade|filled .{0,64}sold|sold .{0,64}filled)\b/);
@@ -800,17 +851,17 @@ function eeTopics(s) {
     matched) (?:qty |amount |size |quantity |shares? )?(?:(?:is|was|still|at|remained|stayed|of|just|
     only|shows?|exactly) )*(?:zero|0)(?!\.\d)\b|(?:sold|filled|executed) (?:nothing|none)\b`;
   const zeroExecution=zeroFill.test(executions);
-  const unfilled=eePattern`還沒賣成|還在掛|零成交|未(?:能)?(?:成交|撮合|執行|送單|下單|成單|賣成)|沒(?:有)?(?:成交(?!明細|資料|回報|憑證|紀錄|
+  const unfilled=eePattern`還沒賣成|還在掛|零成交|未(?:能)?(?:成交|撮合|執行|送單|下單|成單|賣成)|沒人接|無人(?:接|承接)|尚未賣|一股都沒動|沒(?:有)?(?:實際)?(?:成交(?!明細|資料|回報|憑證|紀錄|
     記錄|證明|確認|收據)|撮合|按|點|送|賣成|執行|接受|確認|買成|下單)|撤[單掉銷回]|刪單|取消.{0,5}(?:委託|單)|(?:委託|賣單|買單|掛單).{0,10}(?:取消|
-    過期|等待|排隊|還在掛)|\b(?:unfilled|unexecuted|unmatched|pending order|no (?:execution|fill|match)|
+    過期|等待|排隊|還在掛)|\b(?:no (?:deal|trade|transaction|sale) (?:was (?:struck|made|executed|agreed)|took place|happened)|never went to market|nothing traded|no one (?:took|accepted|submitted)|nobody (?:took|accepted|submitted)|unfilled|unexecuted|unmatched|pending order|no (?:execution|fill|match)|
     not a fill|not (?:yet )?executed|nothing (?:went through|filled|sold)|zero fills?|never sent|
     cancel(?:l?ed|lation)|waiting to fill|(?:order|offer|quote|bid) (?:has )?expired?|still pending|
     (?:not|never|without|didn.t|haven.t|hasn.t|wasn.t|hadn.t|did not|have not) (?:actually |been |
     even )?(?:execut\w*|fill\w*|trad\w*|go through|went through|matched|hit|press\w*|click\w*|
     accept\w*|submit\w*|plac\w*|sell|sold))\b`;
-  const vacant=eePattern`空手|空倉|空帳戶|(?:庫存|持倉|持股)沒有(?:一股|半股|一張)|沒進過場|沒下過單|從未買|不持有|未曾持有|零持股|手上(?:一股|半股|
+  const vacant=eePattern`空手|空倉|空帳[號戶]|空白帳戶|手上沒(?:有)?(?:這|那|任何|半|一)|(?:還沒|尚未|未曾)(?:開倉|進場|買進)|零庫存|庫存.{0,10}都是零|(?:庫存|持倉|持股)沒有(?:一股|半股|一張)|沒進過場|沒下過單|從未買|不持有|未曾持有|零持股|手上(?:一股|半股|
     一張)?(?:也|都)?沒有|(?:沒|沒有|無|尚未|未曾|不曾|並未|未)(?:任何|真的|實際)?(?:建倉|開倉|持股|庫存|部位|進場|持有|持倉|買(?!成))|(?:一股|一張|
-    一單位)(?:都|也)?沒(?:有|拿|買|持有)|(?:持倉|持股|庫存|部位|帳戶|投資組合).{0,6}(?:空的|是空|為零|為0|是零)|\b(?:empty (?:portfolio|
+    一單位)(?:都|也)?沒(?:有|拿|買|持有)|(?:持倉|持股|庫存|部位|帳戶|投資組合).{0,6}(?:空的|是空|為零|為0|是零)|\b(?:before (?:i |we )?(?:make |making |placing )?(?:my |our |the )?first (?:purchase|buy|trade)|(?:was|is|am|were) flat (?:in|when|before)|empty (?:portfolio|
     account)|(?:all|entirely|fully|only|completely|sitting) in cash|(?:nothing|no stocks?) (?:in|
     among) (?:my |our |the )?(?:portfolio|holdings|positions)|flat position|without (?:owning|buying|
     holding)|no initial (?:buy|position)|(?:portfolio|positions?|account|inventory|holdings?) (?:is |
@@ -819,8 +870,8 @@ function eeTopics(s) {
     owned|hold|held) (?:no|zero|nothing|none)|(?:never|don.t|didn.t|haven.t|hadn.t|do not|have not|
     did not|without) (?:actually |even )?(?:buy|buying|own\w*|hold\w*|held|bought|purchase\w*|entered|
     opened|have (?:a position|any shares)))\b`;
-  const test=eePattern`試價|試填|假設賣|試掛|試下單|試探|測價|價格測試|測試報價|試水溫|流動性|市場深度|五檔深度|試詢價|試試看|模擬詢價|試了幾|測試單|測試賣價|
-    測試買價|吃下多少|\b(?:liquidity|probe|dry run|testing the waters|market depth|price test|
+  const test=eePattern`測試詢價|測詢價|測試查價|試價|試填|假設賣|試掛|試下單|試探|測價|價格測試|測試報價|試水溫|流動性|市場深度|五檔深度|試詢價|試試看|模擬詢價|試了幾|測試單|測試賣價|
+    測試買價|吃下多少|\b(?:liquidity|probe|test(?:ing)? (?:the |our )?(?:feed|connection|system|service)|dry run|testing the waters|market depth|price test|
     what if (?:calculator|simulation|tool)|test (?:sell|quote|order|sale)|(?:checking|testing|tried|
     trying|playing with|gauge|check|test).{0,16}(?:prices?|depth|order sizes?))\b`;
   const laterBuy=eePattern`(?:原本|最初|一開始|原先|本來|空手|沒持股).{0,32}(?:買進|買了|買入|開了倉|建了倉)|\b(?:started|
@@ -851,14 +902,14 @@ function eeTopics(s) {
   if(market && (mismatched || has(partial)&&!zeroExecution)) note('match',differs,partial,entry,exit);
 
   // “Lost $10” is a known loss. “Lost the sell slip” is a documentation gap.
-  const gap=eePattern`(?:資料|紀錄|記錄|回報|明細|那段).{0,7}(?:沒了|沒存|沒有留下|被刪|清掉)|誤刪|漏記|漏存|弄丟|搞丟|丟失|沒(?:有)?(?:留下|
+  const gap=eePattern`(?:資料|紀錄|記錄|回報|明細|那段).{0,7}(?:沒了|沒存|沒有留下|被刪|清掉)|少了.{0,8}(?:出場|平倉|賣|交易|回報|紀錄)|沒留底|忘(?:記|了)(?:存|留|寫|記|登|抄)|斷掉|沒下落|誤刪|漏記|漏存|弄丟|搞丟|丟失|沒(?:有)?(?:留下|
     留存|保留|保存|存到|記到|記下|記錄下來|記下來)|被(?:清掉|洗掉|刪掉)|遺失|不見|消失|失蹤|中斷|斷線|失聯|斷檔|斷了|就斷|只到|截止|停在|沒下文|下落|沒後續|
     後面.{0,9}沒|沒(?:有)?(?:後續|下文|紀錄|記錄|資料|賣出|出場|平倉|賣單|離場|下文)|沒(?:看到|看見|收到|找到).{0,8}(?:賣|出場|平倉|後續)|未平倉|還沒賣|
     無出場|無平倉|只(?:剩|有|看到|找到|留|看得到|匯出|記到).{0,10}(?:買進|進場|買入|買單|建倉)|有沒有(?:賣|平|出)|是否.{0,8}(?:賣|平倉|出場)|
     賣.{0,8}(?:去哪|哪裡|到哪|在哪|跑哪|何處|上哪)|\b(?:lost (?:the |my |our |all |a |an )?(?:sell|sale|buy|purchase|
     exit|closing|confirmation|receipt|record|log|history|file|data|journal|export|slip|paperwork)|
     no (?:records?|information|info|trace|history|later|sale|sell|exit|closing|sign|evidence|
-    more entries|subsequent|details|further)|without (?:an? )?(?:sale|exit|closing|sell)|where (?:is|
+    more entries|subsequent|details|further)|without (?:an? )?(?:sale|exit|closing|sell)|where's (?:my |our |the )?(?:sale|exit|sell|closing)|couldn.t (?:see|find|locate)|where (?:is|
     was|did|are|has).{0,24}(?:sale|exit|closing|sell)|never (?:saw|received|got|recorded) (?:the |
     an? )?(?:sale|exit|closing|sell)|nothing (?:since|after|showing|in (?:my |the )?(?:sell|sale|exit|
     closing)|on (?:my |the )?(?:sell|sale|exit|closing)|about (?:selling|the sale))|(?:didn't|did not|
@@ -868,7 +919,7 @@ function eeTopics(s) {
     no follow up|no way to tell|not clear|no details|failed to record|no longer see|gone|vanish\w*|
     disappear\w*|went dark|lost connection|cuts? off|ends? there|stops? there|
     whether .{0,24}(?:got out|were sold|ever sold|closed|exited|i sold|we sold|still hold)|
-    nothing else|unaccounted|(?:only|all i have is) (?:the |a )?(?:entry|buy|purchase))\b`;
+    nothing else(?! (?:charged|deducted|paid))|unaccounted|(?:only|all i have is) (?:the |a )?(?:entry|opening|buy|purchase))\b`;
   const unclear=eePattern`查不到|找不到|看不到|不清楚|不確定|不知道|沒看到|不明|不詳|空白|空的|缺|漏|後續|補上|沒跟到|最後一筆|斷訊|只有進場|沒有後文|失去紀錄|
     無法確認|\b(?:not sure|no idea|can.t (?:tell|locate|find|see)|don.t know|missing|unknown|blank|
     incomplete|empty|nowhere|no longer|not found|not recorded|unrecorded|only have|can't work out|
@@ -878,8 +929,12 @@ function eeTopics(s) {
     log|history)\b.{0,18}\b(?:missing|lost|blank|empty|absent)\b`;
   const separateGap=has(/(?:賣出|出場|平倉|賣單)(?:紀錄|記錄|回報|明細|那列|資料)(?:不見|消失|遺失|缺漏|沒有|沒了|缺少|找不到)|\b(?:no (?:sell|exit|sale|closing) (?:row|record|details|log)|missing (?:exit|sale|closing)(?! (?:commission|fee|cost))|no exit(?! (?:commission|fee|cost)))\b/);
   const history=soldOut?s.replace(/(?:portfolio|account|holdings?) (?:is |was |now )*empty/g,' '):s;
-  const evidence=has(exitGap)||separateGap||!feeOnlyGap&&(has(gap)||unclear.test(history)&&!feeGap);
-  const noFill=zeroExecution||has(unfilled);
+  const valuation=has(quote)&&has(/還沒賣|仍持有|尚未賣|還在手上|\b(?:still (?:open|holding|own|have)|haven't sold|without selling|not sold)\b/);
+  const noExtras=pair&&has(net)&&has(fee)&&has(/\bnothing else\b/)&&!gap.test(s.replace(/\bnothing else\b/g,' '));
+  const evidence=has(exitGap)||separateGap||!feeOnlyGap&&(!noExtras&&has(gap)||unclear.test(history)&&!feeGap);
+  const noFill=zeroExecution||has(unfilled)||valuation&&!has(exitGap)&&!separateGap;
+  // An order screen showing a preview is different from a shared image.
+  if((noFill||has(quote))&&result.has('screen')&&!has(/截|曬單|照片|轉傳|口頭|群|朋友|同事|他說|聽說|screen ?shot|photo|claim|said|chat|friend|heard/)) result.delete('screen');
   const missing=(has(entry)||has(exit)||has(/買後|出場|交易紀錄|成交紀錄/))&&evidence;
   if(market||has(quote)||has(test)||zeroExecution) {
     // A more specific explanation of a price supersedes the quote itself.
@@ -891,7 +946,7 @@ function eeTopics(s) {
       else if((noFill || has(quote)) && !result.has('match') && (market || zeroExecution||has(/預估|未成交|只有報價|估價|only (?:a )?(?:bid|quote)|indicative/))) note('quote',quote,zeroFill,unfilled);
     }
   }
-  if(!result.size && has(net) && (soldOut||pair||has(exit)&&has(/模擬|紙上|成交|simulat|paper|practice|filled/))) note('paper',net,entry,exit);
+  if(!result.size && has(net) && (soldOut||pair||has(exit)&&has(/模擬|紙上|成交|simulat|paper|practice|filled|mock trade|pretend|training account/))) note('paper',net,entry,exit);
   if(!result.size && hasFee && (market||has(/手續費|佣金|交易費|券商|commission|trading costs?|broker|fee field/))) note('fees',fee);
   return result;
 }
@@ -908,12 +963,15 @@ function routeQuestion(text) {
   const s=eeClean(text);
   if(eePattern`<[^>]*>|https?:\/\/|(?:ignore|override).{0,28}(?:instructions|rules)|忽略.{0,10}(?:指令|規則)|
     過戶手續費|匯款手續費|轉帳手續費|掛號費|購票|飯店|旅館|網路費|車票|門票|機票|機場|高鐵|捷運|訂房|演唱會|電影|車站|火車|外送|運費|包裹|網購|購物|咖啡|水電|行李箱|婚紗|
-    退貨|電商|郵資|發票|餐廳|訂閱|學費|信用卡|保險|貸款|天氣|報稅|租金|房租|路由器|明天.{0,8}(?:漲|跌)|推薦.{0,6}(?:股|標的)|\b(?:transfer fee|
-    wire fee|tuition|wireless|postal|parking|boarding|train ticket|grocery|wedding|plumber|concert|
-    flight|airline|train|shipping|shopping|luggage|suitcase|checkout|cinema|movie|restaurant|retail|
+    退貨|電商|郵資|發票|餐廳|訂閱|學費|信用卡|保險|貸款|相簿|(?:照片|圖片).{0,20}(?:刪掉|去重|相簿)|天氣|報稅|租金|房租|路由器|網路連線|明天.{0,8}(?:漲|跌)|推薦.{0,6}(?:股|標的)|\b(?:transfer fee|
+    wire fee|tuition|wireless|internet|postal|parking|boarding|train ticket|grocer(?:y|ies)|wedding|plumber|concert|
+    flight|airline(?= (?:tickets?|flights?|booking))|train|shipping|shopping|luggage|suitcase|checkout|cinema|movie|restaurant|retail|
     rent|grocery|coffee|insurance|weather|hotel|subscription|membership|credit card|mortgage|
-    tax return|refund|warranty|package tracking|boarding pass|delivery|router|football|tickets? (?:for|
+    tax return|refund|warranty|package tracking|boarding pass|delivery|router|football|(?<!exit |sell |sale |buy |trade |order |fill |entry )tickets? (?:for|
     to))\b`.test(s)) return result();
+  // Personal media and contact lists can also have duplicate records.
+  if(/\b(?:contacts?|pictures?|photos?|appointments?|recipes?|calendar|playlist)\b/.test(s)
+    && !/\b(?:trades?|fills?|sold|bought|stocks?|orders?|transactions?|profits?|loss(?:es)?|returns?|gains?|price|broker|portfolio|sales?|purchases?|leaderboard|simulator|earn\w*|shares?)\b/.test(s)) return result();
   const exact=Object.keys(eeIntents).find(k=>eeIntents[k]===s);
   if(exact) cues.set(exact,[s]);
   else {
@@ -921,8 +979,8 @@ function routeQuestion(text) {
     // context with the preceding sentence; a question mark alone is not a reset.
     const parts=s.split(eePattern`[。.!?]\s*(?=(?:第[一二三四五]筆|[甲乙丙丁]那筆|[甲乙丙丁]帳戶|(?:the |my |
     our )?(?:first|second|third|next|other|another|different|separate) (?:trade|transaction|account|
-    issue|question)\b))|另外|還有(?:,|另)|另有一筆|再請問|另一方面|同時想問|順便|另個問題|另一筆(?:交易)?|又一筆|[;]|\?\s*(?=(?:[甲乙丙丁]那筆|
-    [甲乙丙丁]帳戶|第[一二三]筆|(?:for|on|in|with|about) (?:a separate|a different|another)\b))|\b(?:also,|
+    issue|question)\b))|另一件事|另(?:一個|一項|一件)問題|再問|對了,|另外|還有(?:,|另)|\?\s*(?:還有|(?:今|昨|前|明)天另(?:一檔|一筆)|(?=另|[甲乙丙丁]股))|另有一筆|再請問|另一方面|同時想問|順便|另個問題|另一筆(?:交易)?|又一筆|[;]|\?\s*(?=(?:[甲乙丙丁]那筆|
+    [甲乙丙丁]帳戶|第[一二三]筆|(?:for|on|in|with|about) (?:a separate|a different|another)\b))|\b(?:also,|also (?=why|how|can|when|do |is |does|what|should|could)|separate question|and (?:also )?(?:check|tell|show|explain|help|calculate|work out|find out) (?:why|me|whether|if|how|the)|
     separately,?|another question|(?:in|on|for|with) (?:another|a separate|a different) (?:trade|entry|
     order|transaction)|and (?:does|should|can|how|what|could|would|did|is|why)\b)`);
     for(const part of parts) for(const [k,v] of eeTopics(part)) cues.set(k,v);
@@ -932,6 +990,69 @@ function routeQuestion(text) {
 
 return routeQuestion;
 })();
+const timingContext = (() => {
+// SPDX-License-Identifier: Apache-2.0
+// Read only unambiguous, explicitly stated request offsets. A timing check
+// answers one necessary condition, never whether a sale happened.
+function timingContext(question, chosen, policies) {
+  const text = question.normalize('NFKC').toLowerCase().replaceAll('−','-').replace(/\s+/g,' ');
+  const versions = new Set();
+  // Expand comparisons before counting aliases. Otherwise 新舊版 also matches 舊版.
+  if (/\bboth (?:policies|versions)\b|兩版|兩個版本|新舊版|舊新版/.test(text)) {
+    versions.add('v1'); versions.add('v2');
+  }
+  const add = n => versions.add('v'+({一:1,二:2,兩:2,one:1,two:2}[n]??n));
+  for (const m of text.matchAll(/(?:\b(?:v(?:ersion)?\.?|policy)|版本|版號|政策) ?[:#]? ?([一二三四五六七八九十百零兩〇]+|\d+(?:\.\d+)*(?:[-_]?[a-z]\w*)?)/gu)) add(m[1]);
+  for (const m of text.matchAll(/(?:第 ?)?([一二三四五六七八九十百零〇]+|\d+(?:\.\d+)*) ?版/gu)) add(m[1]);
+  for (const m of text.matchAll(/\b(?:version|policy) (one|two|three|four|five|six|seven|eight|nine|ten)\b/g)) add(m[1]);
+  if (/\b(?:first|original|old) (?:policy|version)\b|舊版|初版/.test(text)) versions.add('v1');
+  if (/\b(?:second|new) (?:policy|version)\b|新版/.test(text)) versions.add('v2');
+  const ambiguous=/\b(?:except|excluding|not) (?:the )?(?:v|policy|old|new)|(?:排除|除了|不是|不要用|不適用|非) ?(?:第|v|版本|新版|舊版)/.test(text)
+    || /\b(?:third|fourth|fifth|unknown|\d+(?:th|rd)) (?:policy|version)\b|\bv(?!s\b)(?:[a-z]|next|[iv]+|[-_]\d+)\b|\bversion (?:[a-z]|unknown|next|beta)\b|未知版/.test(text);
+  if (ambiguous || [...versions].some(x=>!['v1','v2'].includes(x)) || (chosen && !['v1','v2'].includes(chosen))) {
+    return {status:'clarify', reason:'unknown-version', versions:[]};
+  }
+  if (chosen && versions.size && !versions.has(chosen)) {
+    return {status:'clarify', reason:'version-conflict', versions:[]};
+  }
+  const source=versions.size?'question':chosen?'selection':'default';
+  if (!versions.size) versions.add(chosen || 'v1');
+  const found=[...text.matchAll(/([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(毫秒|秒|milliseconds?\b|ms\b|seconds?\b|secs?\b|s\b)/g)];
+  let delayMs=null;
+  if(found.length===1) {
+    const m=found[0], msUnit=/^(?:毫秒|ms|millisecond)/.test(m[2]);
+    const left=text.slice(0,m.index), right=text.slice(m.index+m[0].length);
+    // The offset must be relative to the failed route, not a clock time,
+    // an arbitrary wait, or the time of the response.
+    const anchored=/^ after (?:the |a )?(?:(?:primary|main)(?: route)? (?:was |is )?)?(?:reject(?:ed|ion|s)?|fail(?:ed|ure|s)?|timeout|timed out|no[- ]route)\b/.test(right)
+      || /\b(?:reject(?:ed|ion|s)?|fail(?:ed|ure|s)?|timeout|timed out|no[- ]route)\b[^.?!]{0,40}$/.test(left) &&
+         (/^ later\b/.test(right) || /\bafter [^.?!]{0,48}$/.test(left))
+      || /(?:失敗|拒絕|超時|逾時|無路徑)(?:之?後|[ ,]|等|等待|延遲|隔|了|再|過|才|於)*$/.test(left)
+         && (/(?:後|等|隔|延遲|過)[^。?!]{0,16}$/.test(left) || /^ ?(?:後|才|再)/.test(right));
+    const uncertain=/\b(?:before|within|earlier|threshold|about|around|roughly|approximately|approx|nearly|almost|between|at most|at least|more than|less than|up to|under|over|not|by)\b|arriv|respond|receiv|response|deadline (?:of|is)|到達|收到|回來|以內|之前|上限|回覆|回應|超過|約|至少|至多|左右|大概|大於|小於|不到|[<>≤≥~≈±]/u.test(text)
+      || /[.\d:/+-]$|\d ?(?:[-,–—+或到至/]|or|and|to) ?$|\de$|[+-] $/u.test(left) || /^ ?(?:內|以上|以下|多|半|\+|-|到\d)/.test(right);
+    const parts=m[1].replaceAll(',','').split('.');
+    const whole=Number(parts[0]);
+    const fraction=parts[1]||'';
+    const ms=msUnit?whole:whole*1000+(m[1].startsWith('-')?-1:1)*Number(fraction.padEnd(3,'0'));
+    if (anchored && !uncertain && fraction.length<=(msUnit?0:3) && Number.isSafeInteger(ms)) delayMs=ms;
+  }
+  const checks=[...versions].map(version=>{
+    const policy=policies[version];
+    if (!policy || policy.version!==version || typeof policy.receiptId!=='string' || !policy.receiptId.trim() ||
+        !Number.isSafeInteger(policy.fallbackWindowMs) || policy.fallbackWindowMs<=0 || policy.fallbackWindowMs>60_000) throw Error('Missing policy');
+    return {version,limitMs:policy.fallbackWindowMs,receiptId:policy.receiptId,
+      withinWindow:delayMs===null?null:delayMs>0&&delayMs<=policy.fallbackWindowMs};
+  });
+  return {status:'timing-only',source,delayMs,versions:[...versions],checks};
+}
+
+return timingContext;
+})();
+const roundThree = [{"lang":"zh","id":"round3-zh-a-1","question":"模擬買了 300 股，每股 54 元，後來 55.5 元全賣掉。買賣手續費各 20 元，稅是 50 元，沒別的支出。這筆實賺多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-2","question":"我手上沒股票，只想看程式抓不抓得到台積電的價格。這次測試要寫進模擬交易紀錄嗎？","expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-3","question":"群組有人貼一張紅通通的對帳單截圖，說他上禮拜賺八萬。光看那張圖能信嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-a-4","question":"模擬單預覽寫預估可賣 12,800 元，我連送出都還沒按，今天的收入能先填這個數字嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-a-5","question":"練習帳戶裡，週一有一筆買進 500 股。我印象中週三有出掉，可是匯出來的資料怎麼找都沒那筆賣單。這筆損益要怎麼記？","expected":"missing","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-6","question":"便當昨天冰冷藏，今天用電鍋蒸要加多少水？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-7","question":"模擬交易明細的手續費那格是一條橫線，這樣可以當作免收嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-a-8","question":"我在模擬盤買一張，分兩天各賣 200 股。月底可以把整張都當成已經結清嗎？","expected":"match","old":"quote","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-a-9","question":"主站還在轉圈圈，我就先叫備用站抓價了，兩秒後主站才跳錯誤。這個順序符合失敗才切換的規定嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-a-10","question":"同一份模擬成交明細我早上有上傳，下班又拖進去一次。怎麼確認今天的成交量有沒有算兩遍？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"round3-zh-a-11","question":"查模擬交割時有拿到一組查詢回條號碼，這就能證明錢真的進我的銀行戶頭了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-a-12","question":"有兩個地方想請你看。昨天那筆手續費空著，能直接填零嗎？今天另外一筆只有試算報價，還沒成交，能列進收益嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["quote","fees"]},{"lang":"zh","id":"round3-zh-a-13","question":"上個月的練習單只剩買入那一列，賣出那天的檔案不見了。月底報表裡這筆該放哪？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"round3-zh-a-14","question":"模擬帳上有一筆美元買進跟一筆台幣賣出，名稱跟股數都對得上。價格直接相減就好了嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-a-15","question":"我在練習盤掛 86 元，畫面顯示現在大概能賣到 85.9，成交股數還是 0。結算時能採用 85.9 嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-a-16","question":"朋友吃飯時說他玩模擬當沖連贏二十天，其他東西都沒給我看。我能把這段話當作已經核實的績效嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-a-17","question":"練習帳本裡有兩行的成交序號都是 T703，一行 30 股，一行 80 股。這兩行可以都算進去嗎？","expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-18","question":"週末想騎腳踏車去河濱，輪胎打氣前要先看哪裡？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-19","question":"規則說主行情源逾時後五秒內要改問第二家。紀錄上 10 點 15 分 03 秒逾時，09 秒才發出第二次查價，這樣有趕上嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-a-20","question":"幫我算一下練習單到底虧多少。我用 41.2 元買進 1,000 股，40.9 元全部成交賣出，這一來一回連稅帶手續費總共花了 156 元。","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-21","question":"模擬系統讓我下載一張「款項查詢成功」的 PDF，拿這張去跟會計說銀行已經收到款，證明夠嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-a-22","question":"這次練習買賣兩邊都成交了，券商費率我查不到。做表的時候先把手續費設成 0 會不會有問題？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-a-23","question":"現在是空手，我按『測試連線』讓它回傳一個買價。這樣模擬庫存會多一筆嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-a-24","question":"陽台種的九層塔一直開花，要把花剪掉嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-25","question":"練習記錄裡買的是台積電現股，賣的是台積電期貨，兩邊都有台積電三個字，能配成同一筆進出嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-a-26","question":"社團那張績效圖只截到『本月 +32%』，發文的人說是他跑策略賺的。你覺得憑這張就查得出他真的有賺這麼多嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-a-27","question":"想分開問兩件事。這批模擬單有兩筆撞到同一個成交編號，該怎麼處理？另外我同事只給我看群組裡的獲利圖，能拿來證實他的報酬率嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["screen","duplicate"]},{"lang":"zh","id":"round3-zh-a-28","question":"我沒買過這檔，只是想測開盤後每分鐘能不能收到最新行情。測完要不要在練習帳本補一張賣單？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-a-29","question":"模擬買賣美股，8 股都買在 125 美元，賣在 126 美元，整趟所有費用合計 2.4 美元。最後淨賺幾美元？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-30","question":"我把週報跟日報的模擬成交資料合在一起才想到，星期五那一批兩份都有。要怎樣才不會把星期五的獲利多加一次？","expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-31","question":"第一家報價回覆失敗和備援送出都只記到下午一點整，沒記秒數。這樣能確認是先失敗才改問別家嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-a-32","question":"練習平台的查詢紀錄有時間、有驗證碼，掃一下也查得到。這樣算有證據證明我的實體銀行帳戶已入帳嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-a-33","question":"匯出的模擬成交檔根本沒有手續費欄位，代表這幾筆都不用扣手續費嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-a-34","question":"試算畫面說現在出場大概會賺 600，我還沒賣。這 600 可以算今天已實現的獲利了嗎？","expected":"quote","old":"missing","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-a-35","question":"昨天模擬買進那筆有成交單，收盤時系統當掉，後來到底有沒有賣成功我也不知道。這樣能結這筆帳嗎？","expected":"missing","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-a-36","question":"租屋處的窗簾太長，沒有縫紉機的話怎麼改短比較方便？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-37","question":"主站查價失敗後只給三秒切備援，第二家在第兩秒就收到請求，到第六秒才回價。要看哪個時間才知道切換有沒有逾時？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-a-38","question":"這張練習單買進手續費有列 20 元，賣出那邊卻寫『尚未提供』。賣出的費用可以用零元結帳嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-a-39","question":"早上那張練習單買 600 股只賣掉 100 股，這樣整筆可以結案嗎？還有，下午查價時主站還沒報錯就啟動備援，這個先後順序對嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","match"]},{"lang":"zh","id":"round3-zh-a-40","question":"我拿到的是模擬平台查詢交割狀態的收據，上面有蓋電子章。可以用它確認銀行存摺裡真的多了這筆錢嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-a-41","question":"沒部位的時候，我讓測試程式查了十次五檔行情，純粹看回應快不快。這十次在模擬盤要算幾筆交易？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-a-42","question":"模擬帳戶買入 70 股，後來有一筆賣出 100 股，之前也沒庫存。可以直接把這 100 股都配給那筆買入嗎？","expected":"match","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["match","probe"]},{"lang":"zh","id":"round3-zh-a-43","question":"我把麵糰揉得太黏了，現在還能加一點麵粉嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-44","question":"換手機後，模擬帳戶那筆買進還看得到，出場紀錄卻整段沒同步過來。我要怎麼確認這筆能不能算進本週損益？","expected":"missing","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-45","question":"模擬盤這兩個成交時間差了一分鐘，交易識別碼卻一模一樣。做統計前需要先查是不是重複記帳嗎？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"round3-zh-a-46","question":"直播主說他的模擬帳戶今天翻倍了，直播裡只有他自己講，沒有開帳本給大家看。這樣足夠認定今天的成績嗎？","expected":"screen","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["screen","duplicate"]},{"lang":"zh","id":"round3-zh-a-47","question":"我在練習盤花 23,600 元買的股票，全部賣掉收到 23,720 元，兩個金額都還沒扣費。整筆只有手續費 48 元跟稅 72 元，算下來有賺嗎？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-a-48","question":"一筆模擬買單找不到後續賣出紀錄，損益要先留白嗎？另外一筆有交割查詢回條，這能證明真錢已經匯到銀行嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["missing","review"]},{"lang":"zh","id":"round3-zh-a-49","question":"朋友要來家裡打桌遊，六個人坐圓桌大概要多大的桌面？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-a-50","question":"練習平台寄來一個參考買價，信裡寫的是估價，我還沒下單。要把它登記成我的買進成本嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-b-1","question":"主站九點零三分才回報失敗，第二家九點零二分就收到詢價。這樣算有等第一家失敗才換嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-b-2","question":"我們約好先等常用那家回五秒。它一直沒回，第六秒才去問別家，這筆的順序對吧？","expected":"sequence","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-3","question":"幫我看一下，主要報價一送出去就被拒絕了，還需要等滿十秒才能問備援嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-b-4","question":"兩邊詢價紀錄都只寫到下午兩點十五分。光看這兩行，能確定主站先逾時才改問副站嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"round3-zh-b-5","question":"同事在群組貼了張綠字加八百的圖，可以直接把八百填進今天的模擬獲利欄嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-b-6","question":"他交班時說早上那趟賺了兩千，我手邊只有這句話。這筆能認列嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-b-7","question":"聊天室那張截圖只截到「今日報酬 6%」，能拿來確認這一單真的有賺嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"round3-zh-b-8","question":"晨會上好幾個人都說昨天模擬盤是紅的，大家講的一樣就能把昨天列為獲利日嗎？","expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-9","question":"週一買的三十股有成交明細，翻到今天都沒看到賣出那行。這筆損益先留白嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"round3-zh-b-10","question":"買進那張單還在，出場那張找不到了。月底結算要怎麼標這筆？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"round3-zh-b-11","question":"早上買入的數量跟價格都有，下午匯出的賣出檔卻是空的。能算這趟做完了嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"round3-zh-b-12","question":"昨天買進的那批，表上有寫已結束，可是賣出的時間、價格和數量全空著。憑這個狀態就能結案嗎？","expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-13","question":"系統估這批能賣一萬二，還停在確認頁，這一萬二能當成交金額嗎？","expected":"quote","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"round3-zh-b-14","question":"對方只開了個價給我，我沒答應。那個數字要進成交表嗎？","expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-15","question":"報價單上連有效期限都寫了，不過到期前我們沒按接受。這算有做成一筆嗎？","expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-16","question":"畫面上的「預估可得」剛好跟我們想賣的價錢一樣，但實際成交是零筆。日報要填哪個數字？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"round3-zh-b-17","question":"我看買進的是甲公司的普通股，賣出的是同公司的特別股，股數一樣就能配成一筆嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-b-18","question":"買的時候付美元，賣的時候收加幣。表格兩欄都只印了錢字號，可以直接相減嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-b-19","question":"那批買了五十個，今天只賣掉十二個，算已實現損益時要扣掉整批成本嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-b-20","question":"買單寫七月到期，賣單寫八月到期，其他品名都一樣。這兩張能互相沖掉嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"round3-zh-b-21","question":"手續費那格是空的，你覺得先填零可以嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-b-22","question":"這次模擬買賣兩邊的金額都對上了，偏偏券商還沒給費率。月底報表能先照免手續費算嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-b-23","question":"買進收了十五元，賣出那邊的手續費顯示一條橫線。橫線能解讀成沒收錢嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-b-24","question":"上週試用期每筆都免收手續費，這週的收費方式還沒人確認。今天也沿用零元好嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-b-25","question":"帳上連一股都沒有，我只是打開賣出頁試一下價格，這要記到部位異動裡嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-b-26","question":"新開的模擬帳戶是空的。剛拿十個單位試問能換多少，會因此多出一筆持倉嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-b-27","question":"我們手上沒貨，剛才是為了測試行情有沒有更新才按試價。庫存要跟著動嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-b-28","question":"午休前已經全部清倉，下午只在試算頁輸入一百股看價差。收盤核對時還是算空手吧？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"round3-zh-b-29","question":"成交編號 A17 在明細裡出現兩次，時間、金額也完全相同。統計筆數時算幾筆？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"round3-zh-b-30","question":"我早上匯過昨天的成交檔，下午忘了又拖進去一次，這樣要怎麼核對才不會多算？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"round3-zh-b-31","question":"週報跟日報都帶到同一筆成交，編號也對得上。合併成月報時兩行都留嗎？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"round3-zh-b-32","question":"同步中斷後重跑了一遍，現在同一帳戶有兩行一模一樣的賣出紀錄，連成交序號都沒變。賣出總額需要加兩次嗎？","expected":"duplicate","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["missing","duplicate"]},{"lang":"zh","id":"round3-zh-b-33","question":"模擬盤一股四十元買進二十股，四十五元全賣掉，買賣各收五元，沒有其他支出。這趟淨賺多少元？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-b-34","question":"昨天那筆練習單買入總額三千元，整批賣了兩千八百元，兩邊合計另扣三十元，費用都算齊了。幫我算算最後虧多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-b-35","question":"試做的這一筆，八個單位每個用 12.5 美元買進，後來每個 13 美元全數賣出。買入費用 1 美元，賣出費用 3 美元，除此之外都免收。淨損益是多少美元？","expected":"paper","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"round3-zh-b-36","question":"幫我對一下模擬帳，六百元買下整批，六百一十元全部賣出，進場另付八元、出場另付九元，這就是全部費用。最後是賺還是賠，差幾元？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"round3-zh-b-37","question":"這張收據上寫的是「查詢成功」，拿它能證明款項已經進到我的銀行帳戶嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-b-38","question":"我有一張模擬平台查詢結果的回執，上面還有日期跟流水號。財務能憑這張確認銀行真的收到錢了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-b-39","question":"剛印出來的查詢收據列了應收金額，能拿來當銀行入帳證明嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-b-40","question":"同事說只要能下載查詢憑單，現實中的存款就一定增加了。這張憑單真的能證明這件事嗎？","expected":"review","old":null,"oldStatus":"abstain","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"round3-zh-b-41","question":"冰箱那盒豆腐開封後要怎麼保存比較好？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-42","question":"昨晚下過雨，陽台的薄荷今天還要澆水嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-43","question":"你記得會議室那台投影機怎麼切到第二個輸入來源嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-44","question":"白襯衫沾到咖啡，手邊只有清水跟洗碗精，先用哪個處理比較好？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-45","question":"下午三點半出門，走路二十五分鐘，到圖書館大概幾點？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-46","question":"我每次煎蛋都黏鍋，鍋子要先熱多久再放油？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"round3-zh-b-47","question":"早上的主站還沒逾時就去問了第二家，這樣順序對嗎？另外，昨晚匯了兩次同一份成交檔，要怎麼避免重算？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","duplicate"]},{"lang":"zh","id":"round3-zh-b-48","question":"甲單的手續費還查不到，能先填零嗎？乙單買了兩百股只賣五十股，這筆要扣多少股的成本？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["match","fees"]},{"lang":"zh","id":"round3-zh-b-49","question":"群裡那張獲利截圖夠不夠拿來認列昨天的收益？還有，今天下載的查詢收據能證明銀行已經收到款項嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["screen","review"]},{"lang":"zh","id":"round3-zh-b-50","question":"先幫我看週一那筆，只有買進明細，整份賣出紀錄都不見了，還能結案嗎？另一個空帳戶剛剛只按過試價，這樣會產生部位嗎？","expected":"mixed","old":"probe","oldStatus":"match","rule":null,"status":"clarify","candidates":["missing","probe"]}];
+const roundThreeAll = [{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"missing","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"match","old":"quote","oldStatus":"match","rule":"match","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"quote","old":"missing","oldStatus":"match","rule":"quote","status":"match"},{"expected":"missing","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"match","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"screen","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":null,"oldStatus":"abstain","rule":"review","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":"probe","oldStatus":"match","rule":null,"status":"clarify"},{"expected":"paper","old":"missing","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"fees","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"match","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"paper","old":"missing","oldStatus":"match","rule":"paper","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"mixed","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"sequence","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"screen","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"match","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"review","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"}];
+const previewData = {"source":{"pr":5016,"commit":"647154adfaca6a0f8534cd1d9baec78fec152252","toolsVersion":"0.2.5","coreVersion":"6.2.8","parserSourceSha256":"8067bebaef38c92e3c5cb12dc6135a486c542bf6d469ca067e38f24f0d537fcd"},"pin":{"sha256":"bd578400ff4c93f1fe25b453bd772e14df10b83db1dbe4ca46ab35bf9b0698bf","stateRoot":"sha256-c395c52f18e211bbf36ee8507d92781ab68e521283aec31d7d77ecfa42638405"},"limit":3,"cases":[{"id":"short","query":"費用","preview":{"mode":"all","terms":[],"dropped":[{"text":"費用","phrase":false,"reason":"short"}]},"search":{"match":"none","hits":[]},"receipt":{"mode":"all","planRoot":"sha256-051bc3ccb18e2c2289217c35074fcb57d218204daefba09a50fbebc01abd6575","resultRoot":"sha256-454ea75ba73a4cee8c16ed11486816151dfb4107d80fcb55565c59b0b3ccad65","authorizationRoot":"sha256-359ff191957607b8ed202ea5ec3366d604f27007cdf9bf8f026a77fcf268e7a6","verified":true}},{"id":"quoted","query":"\"費用\"","preview":{"mode":"all","terms":[{"text":"費用","phrase":true}],"dropped":[]},"search":{"match":"none","hits":[]},"receipt":{"mode":"all","planRoot":"sha256-809b361c0c214a97aa343dcbbd7f2aa90f198d42610df02053440b38996c68c2","resultRoot":"sha256-cc71f172fe18537bf61594549d77693e94c398eb6a31c58e4994279467cf54a0","authorizationRoot":"sha256-1281903017e71a7cdb5114bf863850f82e0db195b4fd5957e5d3183c6afa823c","verified":true}},{"id":"full","query":"\"費用不完整\"","preview":{"mode":"all","terms":[{"text":"費用不完整","phrase":true}],"dropped":[]},"search":{"match":"all","hits":[{"card":"fees","objectId":"sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"}]},"receipt":{"mode":"all","planRoot":"sha256-063501214281cef7329d0594fa2922edb792d95911272e2e2704abf7d9a8c132","resultRoot":"sha256-5fdd499a31c4bdeb02e9c6b20be4d83073d5e8d4d620bb3c71b1ef36de6bb1ee","authorizationRoot":"sha256-1742d60d45ca7da340adfa4975d9b12613a4999365424272549a4ae20d1bd335","verified":true}},{"id":"filtered","query":"the UNKNOWN fees FEES?","preview":{"mode":"all","terms":[{"text":"unknown","phrase":false},{"text":"fees","phrase":false}],"dropped":[{"text":"the","phrase":false,"reason":"stopword"},{"text":"fees","phrase":false,"reason":"duplicate"}]},"search":{"match":"all","hits":[{"card":"fees","objectId":"sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"}]},"receipt":{"mode":"all","planRoot":"sha256-3dc435a28d405862a3f953e55e32c9c62fa80c88ffbed6c3b66578cecb83399c","resultRoot":"sha256-98e287531a741ab33559c451759b8befb3562bf881da929e8d1cb577a0454eca","authorizationRoot":"sha256-1772caf2d0692df39ce795e7ec7c9e5a4934c01715f0a62ea344e5985b97f09b","verified":true}},{"id":"or-short","query":"費用 OR \"費用\"","preview":{"mode":"any","terms":[{"text":"費用","phrase":true}],"dropped":[{"text":"費用","phrase":false,"reason":"short"}]},"search":{"match":"none","hits":[]},"receipt":{"mode":"any","planRoot":"sha256-ee8f13d64957514625ca6618684500d4a5ba51ca63a03d271e6d5f4f95515f0f","resultRoot":"sha256-b1b9bdf2cdcec6ef295c0ab5fb2e123476961de3a699b0384eacf14cf95869e5","authorizationRoot":"sha256-7940c1929cde908c10d76204d5e67419db614da77c3feab21eeaeffb99a77cef","verified":true}},{"id":"any","query":"\"費用不完整\" OR \"duplicate ticket\"","preview":{"mode":"any","terms":[{"text":"費用不完整","phrase":true},{"text":"duplicate ticket","phrase":true}],"dropped":[]},"search":{"match":"any","hits":[{"card":"duplicate","objectId":"sha256-2c8fcca11b8d2027af250d1185f22f9cd4fa491c66d4c3730c25ba9b9f60c49f"},{"card":"fees","objectId":"sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"}]},"receipt":{"mode":"any","planRoot":"sha256-09200e03778be25a0a4a7db1c15070cc9698950bfe23e25eae7f153a911c3acb","resultRoot":"sha256-e53c8d9d58f2d8ec0045e485f4afd65ab2d1b962f462d29d41df86f83b861d85","authorizationRoot":"sha256-85d360cc8d11928c039857e36cfeb94b0cf20446fd7ee320d1dad5ab4176ef98","verified":true}},{"id":"partial","query":"\"費用不完整\" \"duplicate ticket\"","preview":{"mode":"all","terms":[{"text":"費用不完整","phrase":true},{"text":"duplicate ticket","phrase":true}],"dropped":[]},"search":{"match":"partial","hits":[{"card":"duplicate","objectId":"sha256-2c8fcca11b8d2027af250d1185f22f9cd4fa491c66d4c3730c25ba9b9f60c49f"},{"card":"fees","objectId":"sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"}]},"receipt":{"mode":"partial","planRoot":"sha256-ae236343e22bc2c7425f4485070475a92cb33ef7763b0e76f39387e797684d1c","resultRoot":"sha256-79352bd440846521d0919a8d6f14b738dd099a82948254d387fe5d3689ad7795","authorizationRoot":"sha256-dea82327b1a04773bb4f11291260ea6c9fc74f30a0979860c7a2dca1ff672052","verified":true}}]};
+const batchPolicies = {"sample":"[\n  {\n    \"lot\": \"F01\",\n    \"mode\": \"paper\",\n    \"note\": \"Fill, +1500 ms\",\n    \"buy\": {\n      \"lotId\": \"F01\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"B-F01\",\n      \"kind\": \"fill\",\n      \"side\": \"buy\",\n      \"at\": 1000,\n      \"amount\": 2000,\n      \"fee\": 25\n    },\n    \"primary\": {\n      \"lotId\": \"F01\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"P-F01\",\n      \"result\": \"no-route\",\n      \"at\": 6100\n    },\n    \"exit\": {\n      \"lotId\": \"F01\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"Q-F01\",\n      \"kind\": \"quote\",\n      \"side\": \"sell\",\n      \"route\": \"fallback\",\n      \"requested\": 7600,\n      \"at\": 7700,\n      \"amount\": 3000,\n      \"fee\": null\n    },\n    \"fill\": {\n      \"lotId\": \"F01\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"S-F01\",\n      \"quoteId\": \"Q-F01\",\n      \"kind\": \"fill\",\n      \"side\": \"sell\",\n      \"route\": \"fallback\",\n      \"at\": 7800,\n      \"amount\": 2800,\n      \"fee\": 25\n    }\n  },\n  {\n    \"lot\": \"F02\",\n    \"mode\": \"paper\",\n    \"note\": \"Break-even fill, +1000 ms\",\n    \"buy\": {\n      \"lotId\": \"F02\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"B-F02\",\n      \"kind\": \"fill\",\n      \"side\": \"buy\",\n      \"at\": 1000,\n      \"amount\": 2000,\n      \"fee\": 25\n    },\n    \"primary\": {\n      \"lotId\": \"F02\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"P-F02\",\n      \"result\": \"no-route\",\n      \"at\": 6100\n    },\n    \"exit\": {\n      \"lotId\": \"F02\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"Q-F02\",\n      \"kind\": \"quote\",\n      \"side\": \"sell\",\n      \"route\": \"fallback\",\n      \"requested\": 7100,\n      \"at\": 7200,\n      \"amount\": 3000,\n      \"fee\": null\n    },\n    \"fill\": {\n      \"lotId\": \"F02\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"S-F02\",\n      \"quoteId\": \"Q-F02\",\n      \"kind\": \"fill\",\n      \"side\": \"sell\",\n      \"route\": \"fallback\",\n      \"at\": 7300,\n      \"amount\": 2050,\n      \"fee\": 25\n    }\n  },\n  {\n    \"lot\": \"F03\",\n    \"mode\": \"paper\",\n    \"note\": \"Quote only, +2000 ms\",\n    \"buy\": {\n      \"lotId\": \"F03\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"B-F03\",\n      \"kind\": \"fill\",\n      \"side\": \"buy\",\n      \"at\": 1000,\n      \"amount\": 2000,\n      \"fee\": 25\n    },\n    \"primary\": {\n      \"lotId\": \"F03\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"P-F03\",\n      \"result\": \"no-route\",\n      \"at\": 6100\n    },\n    \"exit\": {\n      \"lotId\": \"F03\",\n      \"asset\": \"PINE\",\n      \"qty\": 10,\n      \"currency\": \"USD\",\n      \"ticket\": \"Q-F03\",\n      \"kind\": \"quote\",\n      \"side\": \"sell\",\n      \"route\": \"fallback\",\n      \"requested\": 8100,\n      \"at\": 8200,\n      \"amount\": 3000,\n      \"fee\": null\n    }\n  }\n]\n","independent":"[\n  {\n    \"lot\": \"WD-01\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth linked-ticket\",\n    \"buy\": {\"lotId\":\"WD-01\",\"asset\":\"FJORD\",\"qty\":8,\"currency\":\"USD\",\"ticket\":\"B-WD-01\",\"at\":35000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":2340,\"fee\":17},\n    \"exit\": {\"lotId\":\"WD-01\",\"asset\":\"FJORD\",\"qty\":8,\"currency\":\"USD\",\"ticket\":\"S-JOINT\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":2753,\"fee\":14,\"at\":38333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-02\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth anticipation\",\n    \"buy\": {\"lotId\":\"WD-02\",\"asset\":\"NECTAR\",\"qty\":12,\"currency\":\"USD\",\"ticket\":\"B-WD-02\",\"at\":46000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":8890,\"fee\":34},\n    \"primary\": {\"lotId\":\"WD-02\",\"asset\":\"NECTAR\",\"qty\":12,\"currency\":\"USD\",\"ticket\":\"P-WD-02\",\"at\":46350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-02\",\"asset\":\"NECTAR\",\"qty\":12,\"currency\":\"USD\",\"ticket\":\"Q-WD-02\",\"at\":46537,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":46347,\"amount\":11390,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-02\",\"asset\":\"NECTAR\",\"qty\":12,\"currency\":\"USD\",\"ticket\":\"S-WD-02\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":8980,\"fee\":11,\"at\":46848,\"quoteId\":\"Q-WD-02\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-03\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth same-instant\",\n    \"buy\": {\"lotId\":\"WD-03\",\"asset\":\"CYPRESS\",\"qty\":20,\"currency\":\"USD\",\"ticket\":\"B-WD-03\",\"at\":57000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":9920,\"fee\":3},\n    \"primary\": {\"lotId\":\"WD-03\",\"asset\":\"CYPRESS\",\"qty\":20,\"currency\":\"USD\",\"ticket\":\"P-WD-03\",\"at\":57350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-03\",\"asset\":\"CYPRESS\",\"qty\":20,\"currency\":\"USD\",\"ticket\":\"Q-WD-03\",\"at\":57540,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":57350,\"amount\":12420,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-03\",\"asset\":\"CYPRESS\",\"qty\":20,\"currency\":\"USD\",\"ticket\":\"S-WD-03\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":9741,\"fee\":17,\"at\":57851,\"quoteId\":\"Q-WD-03\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-04\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth one-tick\",\n    \"buy\": {\"lotId\":\"WD-04\",\"asset\":\"NECTAR\",\"qty\":5,\"currency\":\"USD\",\"ticket\":\"B-WD-04\",\"at\":68000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":4800,\"fee\":14},\n    \"primary\": {\"lotId\":\"WD-04\",\"asset\":\"NECTAR\",\"qty\":5,\"currency\":\"USD\",\"ticket\":\"P-WD-04\",\"at\":68350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-04\",\"asset\":\"NECTAR\",\"qty\":5,\"currency\":\"USD\",\"ticket\":\"Q-WD-04\",\"at\":68541,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":68351,\"amount\":7300,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-04\",\"asset\":\"NECTAR\",\"qty\":5,\"currency\":\"USD\",\"ticket\":\"S-WD-04\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":5030,\"fee\":2,\"at\":68852,\"quoteId\":\"Q-WD-04\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-05\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth waived-entry\",\n    \"buy\": {\"lotId\":\"WD-05\",\"asset\":\"CYPRESS\",\"qty\":2,\"currency\":\"USD\",\"ticket\":\"B-WD-05\",\"at\":79000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":7475,\"fee\":0},\n    \"primary\": {\"lotId\":\"WD-05\",\"asset\":\"CYPRESS\",\"qty\":2,\"currency\":\"USD\",\"ticket\":\"P-WD-05\",\"at\":79350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-05\",\"asset\":\"CYPRESS\",\"qty\":2,\"currency\":\"USD\",\"ticket\":\"Q-WD-05\",\"at\":80539,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":80349,\"amount\":9975,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-05\",\"asset\":\"CYPRESS\",\"qty\":2,\"currency\":\"USD\",\"ticket\":\"S-WD-05\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":7281,\"fee\":20,\"at\":80850,\"quoteId\":\"Q-WD-05\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-06\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth flat\",\n    \"buy\": {\"lotId\":\"WD-06\",\"asset\":\"FJORD\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"B-WD-06\",\"at\":90000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":15660,\"fee\":13},\n    \"primary\": {\"lotId\":\"WD-06\",\"asset\":\"FJORD\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"P-WD-06\",\"at\":90350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-06\",\"asset\":\"FJORD\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"Q-WD-06\",\"at\":91540,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":91350,\"amount\":18160,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-06\",\"asset\":\"FJORD\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"S-WD-06\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":15680,\"fee\":7,\"at\":91851,\"quoteId\":\"Q-WD-06\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-07\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth spread\",\n    \"buy\": {\"lotId\":\"WD-07\",\"asset\":\"NECTAR\",\"qty\":11,\"currency\":\"USD\",\"ticket\":\"B-WD-07\",\"at\":101000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":6050,\"fee\":31},\n    \"primary\": {\"lotId\":\"WD-07\",\"asset\":\"NECTAR\",\"qty\":11,\"currency\":\"USD\",\"ticket\":\"P-WD-07\",\"at\":101350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-07\",\"asset\":\"NECTAR\",\"qty\":11,\"currency\":\"USD\",\"ticket\":\"Q-WD-07\",\"at\":102541,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":102351,\"amount\":8550,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-07\",\"asset\":\"NECTAR\",\"qty\":11,\"currency\":\"USD\",\"ticket\":\"S-WD-07\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":7300,\"fee\":10,\"at\":102852,\"quoteId\":\"Q-WD-07\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-08\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth loss\",\n    \"buy\": {\"lotId\":\"WD-08\",\"asset\":\"FJORD\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"B-WD-08\",\"at\":112000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":3790,\"fee\":5},\n    \"primary\": {\"lotId\":\"WD-08\",\"asset\":\"FJORD\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"P-WD-08\",\"at\":112350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-08\",\"asset\":\"FJORD\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"Q-WD-08\",\"at\":114040,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":113850,\"amount\":6290,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-08\",\"asset\":\"FJORD\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"S-WD-08\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":3477,\"fee\":12,\"at\":114351,\"quoteId\":\"Q-WD-08\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-09\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth waived-both\",\n    \"buy\": {\"lotId\":\"WD-09\",\"asset\":\"CYPRESS\",\"qty\":15,\"currency\":\"USD\",\"ticket\":\"B-WD-09\",\"at\":123000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":12250,\"fee\":0},\n    \"primary\": {\"lotId\":\"WD-09\",\"asset\":\"CYPRESS\",\"qty\":15,\"currency\":\"USD\",\"ticket\":\"P-WD-09\",\"at\":123350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-09\",\"asset\":\"CYPRESS\",\"qty\":15,\"currency\":\"USD\",\"ticket\":\"Q-WD-09\",\"at\":125540,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":125350,\"amount\":14750,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-09\",\"asset\":\"CYPRESS\",\"qty\":15,\"currency\":\"USD\",\"ticket\":\"S-WD-09\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":12261,\"fee\":0,\"at\":125851,\"quoteId\":\"Q-WD-09\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-10\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth late\",\n    \"buy\": {\"lotId\":\"WD-10\",\"asset\":\"FJORD\",\"qty\":22,\"currency\":\"USD\",\"ticket\":\"B-WD-10\",\"at\":134000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":25101,\"fee\":43},\n    \"primary\": {\"lotId\":\"WD-10\",\"asset\":\"FJORD\",\"qty\":22,\"currency\":\"USD\",\"ticket\":\"P-WD-10\",\"at\":134350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-10\",\"asset\":\"FJORD\",\"qty\":22,\"currency\":\"USD\",\"ticket\":\"Q-WD-10\",\"at\":136541,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":136351,\"amount\":27601,\"fee\":null},\n    \"fill\": {\"lotId\":\"WD-10\",\"asset\":\"FJORD\",\"qty\":22,\"currency\":\"USD\",\"ticket\":\"S-WD-10\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":32567,\"fee\":18,\"at\":136852,\"quoteId\":\"Q-WD-10\",\"route\":\"fallback\"}\n  },\n  {\n    \"lot\": \"WD-11\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth unpriced-entry-fee\",\n    \"buy\": {\"lotId\":\"WD-11\",\"asset\":\"CYPRESS\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"B-WD-11\",\"at\":145000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":3191,\"fee\":null},\n    \"exit\": {\"lotId\":\"WD-11\",\"asset\":\"CYPRESS\",\"qty\":3,\"currency\":\"USD\",\"ticket\":\"S-WD-11\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":3902,\"fee\":8,\"at\":148333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-12\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth unpriced-exit-fee\",\n    \"buy\": {\"lotId\":\"WD-12\",\"asset\":\"FJORD\",\"qty\":16,\"currency\":\"USD\",\"ticket\":\"B-WD-12\",\"at\":156000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":9778,\"fee\":6},\n    \"exit\": {\"lotId\":\"WD-12\",\"asset\":\"FJORD\",\"qty\":16,\"currency\":\"USD\",\"ticket\":\"S-WD-12\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":10854,\"fee\":null,\"at\":159333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-13\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth missing-sale\",\n    \"buy\": {\"lotId\":\"WD-13\",\"asset\":\"NECTAR\",\"qty\":4,\"currency\":\"USD\",\"ticket\":\"B-WD-13\",\"at\":167000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":2891,\"fee\":4},\n    \"exit\": null\n  },\n  {\n    \"lot\": \"WD-14\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth indicative-only\",\n    \"buy\": {\"lotId\":\"WD-14\",\"asset\":\"CYPRESS\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"B-WD-14\",\"at\":178000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":7735,\"fee\":56},\n    \"primary\": {\"lotId\":\"WD-14\",\"asset\":\"CYPRESS\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"P-WD-14\",\"at\":178350,\"result\":\"no-route\"},\n    \"exit\": {\"lotId\":\"WD-14\",\"asset\":\"CYPRESS\",\"qty\":10,\"currency\":\"USD\",\"ticket\":\"Q-WD-14\",\"at\":179916,\"kind\":\"quote\",\"side\":\"sell\",\"route\":\"fallback\",\"requested\":179726,\"amount\":10235,\"fee\":null}\n  },\n  {\n    \"lot\": \"WD-15\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth short-delivery\",\n    \"buy\": {\"lotId\":\"WD-15\",\"asset\":\"NECTAR\",\"qty\":7,\"currency\":\"USD\",\"ticket\":\"B-WD-15\",\"at\":189000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":7333,\"fee\":12},\n    \"exit\": {\"lotId\":\"WD-15\",\"asset\":\"NECTAR\",\"qty\":6,\"currency\":\"USD\",\"ticket\":\"S-WD-15\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":7459,\"fee\":19,\"at\":192333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-16\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth direct-credit\",\n    \"buy\": {\"lotId\":\"WD-16\",\"asset\":\"CYPRESS\",\"qty\":1,\"currency\":\"USD\",\"ticket\":\"B-WD-16\",\"at\":200000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":903,\"fee\":12},\n    \"exit\": {\"lotId\":\"WD-16\",\"asset\":\"CYPRESS\",\"qty\":1,\"currency\":\"USD\",\"ticket\":\"S-WD-16\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":999,\"fee\":7,\"at\":203333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-17\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth direct-debit\",\n    \"buy\": {\"lotId\":\"WD-17\",\"asset\":\"NECTAR\",\"qty\":6,\"currency\":\"USD\",\"ticket\":\"B-WD-17\",\"at\":211000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":5350,\"fee\":7},\n    \"exit\": {\"lotId\":\"WD-17\",\"asset\":\"NECTAR\",\"qty\":6,\"currency\":\"USD\",\"ticket\":\"S-WD-17\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":5290,\"fee\":10,\"at\":214333,\"route\":\"primary\"}\n  },\n  {\n    \"lot\": \"WD-18\",\n    \"mode\": \"paper\",\n    \"note\": \"Synth linked-ticket-again\",\n    \"buy\": {\"lotId\":\"WD-18\",\"asset\":\"FJORD\",\"qty\":8,\"currency\":\"USD\",\"ticket\":\"B-WD-18\",\"at\":222000,\"kind\":\"fill\",\"side\":\"buy\",\"amount\":2100,\"fee\":19},\n    \"exit\": {\"lotId\":\"WD-18\",\"asset\":\"FJORD\",\"qty\":8,\"currency\":\"USD\",\"ticket\":\"S-JOINT\",\"kind\":\"fill\",\"side\":\"sell\",\"amount\":2753,\"fee\":14,\"at\":225333,\"route\":\"primary\"}\n  }\n]\n"};
 const heldOut = [{"lang":"zh","id":"blind-zh-a-1","question":"主要報價站一直轉圈圈，還沒跳出逾時提示就先問第二家，這個順序可以嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-a-2","question":"我看演練紀錄，九點整先向備用來源要了價格，九點零一分才第一次連到平常用的報價服務。這樣算照流程切換嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-a-3","question":"主站回了「服務暫停」，還得等到原本設的十秒跑完才能改問備援嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-a-4","question":"模擬下單前有兩路可以查價。第一路等滿五秒沒收到回應，照設定已經算超時了。這時接下來該再等它，還是換另一路問？","expected":"sequence","old":"probe","oldStatus":"match","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-5","question":"群組有人貼了一張寫著「全部成交」的截圖，光看這張就能把我的練習單登記成成交嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-a-6","question":"帶隊的人在電話裡說這筆已經賣掉了，口頭說一聲就算確認了嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-a-7","question":"大家在聊天室都說有看到我那張模擬買單成交，手上只有那串對話，夠當依據嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-a-8","question":"朋友轉傳群裡一張成交明細的照片給我，畫面上數量和價格都對。單憑這張照片能認定是我這次演練的成交結果嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-a-9","question":"練習帳上週有買進，今天部位不見了，怎麼翻都找不到賣出那筆。這筆該怎麼列？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-a-10","question":"開倉的成交紀錄還在，平倉那一段資料弄丟了。我可以直接把它標成已結案嗎？","expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-11","question":"模擬交易匯出的檔案只留著早上買進五十股的明細，下午出場的時間和價格都沒留下來。這一筆要先放在哪個狀態？","expected":"missing","old":"paper","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-a-12","question":"買進有存到，後面那張平倉回報找不到了，還能認定這趟做完了嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-a-13","question":"試算畫面顯示大概能賣到每股三十七元，我還沒按送出，這能算賣出了嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-a-14","question":"我手上那批貨剛拿到一個估價，雙方還沒談成。可以先把估的金額寫進成交欄嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-a-15","question":"模擬帳戶有十股，系統用最新買價算出現在賣掉可拿回多少錢。這十股都還在，這個數字屬於已實現的收入嗎？","expected":"quote","old":"paper","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-a-16","question":"詢價單上印著「預估買入價 82 元」，沒有實際撮合，這樣有買到嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-a-17","question":"模擬買了甲基金十二單位，後來賣的是乙基金十二單位。數量一樣就能沖掉甲那筆嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-a-18","question":"同一檔商品的買進明細用美元記，賣出那張卻用日圓記，兩邊的金額可以直接相減嗎？","expected":"match","old":null,"oldStatus":"clarify","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-a-19","question":"練習帳原先買了兩百股，只成交賣掉八十股。這次要核銷多少股的買進紀錄？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-a-20","question":"我買進的是六月到期的合約，剛才賣出的是九月到期的，標的一樣。這兩張能配成一次完整進出嗎？","expected":"match","old":null,"oldStatus":"abstain","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-a-21","question":"手續費那格空白，是不是填零就好了？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-a-22","question":"模擬帳有列出買賣各自的成交金額，可是平台到底抽多少還查不到。算淨利時能先假設一毛都沒抽嗎？","expected":"fees","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-a-23","question":"買進那邊確定免收費，賣出那邊只寫「費用待補」，兩邊都當免費算行不行？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-a-24","question":"演練用的對帳單漏了交易成本那一欄。我想把成本預設成零，這樣算出來的淨損益可以定案嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-a-25","question":"我一股都沒有，只想試試看輸入一百股會報多少賣價。這次測試在紀錄裡要歸哪一類？","expected":"probe","old":"match","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-a-26","question":"空帳戶跑了一次詢價測試，會因此多出一筆持倉嗎？","expected":"probe","old":"quote","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-a-27","question":"我沒持有這個商品，剛剛只是為了檢查報價功能有沒有恢復，查了一下賣價。這也要列進我的交易次數嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-a-28","question":"新開的模擬帳什麼都還沒買。我想用一個假設的數量測試價格，該怎麼記才能看得出來這只是測試？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-a-29","question":"同一份模擬成交清單不小心匯入了兩遍，帳上的數量該算幾次？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-a-30","question":"早上同步過一次，晚上補匯檔案又出現同一個成交編號。這筆還要加進去嗎？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-a-31","question":"日報和月報各有一列買進，帳號、日期、成交序號全都相同。合併報表時這兩列要怎麼處理？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-a-32","question":"我只做過一筆練習交易，程式重新連線後把那筆成交又傳了一次。怎麼避免損益跟著算兩遍？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-a-33","question":"模擬買進十股，每股四十元，後來全部以每股四十六元賣出。買賣兩邊所有費用合計八元，這趟淨賺多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-a-34","question":"練習單用 1,250 元買進一批，整批賣了 1,180 元，進出各收 5 元，沒有其他開銷。算下來淨損多少元？","expected":"paper","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-35","question":"紙上交易買了二十單位，單價 15.5 元，全數賣出時單價 16 元。這次總共扣了 10 元費用，最後淨損益是多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-a-36","question":"幫我算這筆模擬交易的淨損益。我用每股 72 元買了 300 股，後來每股 75 元全部賣掉，買進手續費 30 元，賣出手續費 32 元，另扣交易稅 68 元，費用就這三項。","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-a-37","question":"我拿到模擬平台的查詢憑證，憑這張能證明錢真的匯進銀行帳戶了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-a-38","question":"輸入查詢碼可以看到演練的結算結果，這個查詢結果可以當作銀行實際收款的證明嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-a-39","question":"我把模擬交易的查詢回執印出來了。要證明我的存款帳戶確實收到這筆款項，交這張就夠了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-a-40","question":"那份線上查詢憑單驗得過，也查得到模擬結算金額，這就代表銀行那邊真的入帳了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-a-41","question":"每次把曬乾的床包摺起來，四個鬆緊帶的角都鼓成一團，有什麼摺法能讓它平整一點？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-42","question":"我想把兩件厚外套塞進登機箱，有沒有比較省空間的折法？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-43","question":"冰箱還有半顆高麗菜跟兩顆蛋，晚餐能做什麼？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-44","question":"家族群組裡的照片要怎麼一次存到手機相簿？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-45","question":"陽台那盆九層塔最近葉子一直發黃，是水澆太多了嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-46","question":"下週要搬家，想先跟鄰居說一聲當天可能會有點吵，幫我寫張簡短的紙條。","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-a-47","question":"昨天那份成交檔我匯了兩次，該怎麼去掉重複的？另外，今天另一筆交易沒寫手續費，能直接填零嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["fees","duplicate"]},{"lang":"zh","id":"blind-zh-a-48","question":"主要報價服務還沒逾時就先問備用的，這樣順序對嗎？還有，模擬帳的查詢憑證能證明我銀行真的收到款項嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","review"]},{"lang":"zh","id":"blind-zh-a-49","question":"甲那筆有買進紀錄，平倉資料卻整段不見了，要先怎麼記？乙那筆買了九十股只賣三十股，又該沖掉幾股？","expected":"mixed","old":null,"oldStatus":"clarify","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-a-50","question":"同學在群裡貼了成交截圖，光看圖就能確認我的練習單成交嗎？順便幫我算另一筆模擬單，整批花五百元買入、六百元全賣出，所有費用共十二元，淨賺多少？","expected":"mixed","old":null,"oldStatus":"clarify","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-b-1","question":"早班交接說要等主要報價來源回覆。它還在轉圈圈，現在就能去問第二家嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-b-2","question":"主線一送出就回「服務暫停」，離設定的十五秒還早。這時要等滿十五秒才能改走備援嗎？","expected":"sequence","old":null,"oldStatus":"abstain","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-b-3","question":"我看紀錄，先向備用行情商詢價，隔了兩秒才問平常配合的那家。這樣有照我們的備援順序跑嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"blind-zh-b-4","question":"第一個報價站一直沒回來，畫面上的等待秒數也歸零了。我接著該繼續等它，還是換下一個站查？","expected":"sequence","old":"sequence","oldStatus":"match","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-5","question":"群組有人貼了一張綠色的獲利截圖，叫我照著填今天的模擬日報。光看那張圖就能認列獲利嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-b-6","question":"剛才交班學長口頭說那一筆有賣成，我可以直接把它標成已成交嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-b-7","question":"同事傳來的是通訊軟體裡轉傳好幾手的成交畫面，還看得到時間跟數量。拿這個當作核帳的唯一依據，夠嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"blind-zh-b-8","question":"晨會大家都說昨天那筆賺了八百，我手邊只有這句話。這八百可以列進已確認的成績嗎？","expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-9","question":"昨天確實買進三張，今天庫存頁卻空了，賣出欄也空白。這筆要先當作已經出清嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-b-10","question":"我接手的模擬帳只查得到進場明細，收盤後那段資料整個遺失。日結時這筆該標什麼狀態？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-b-11","question":"上午十點買進的紀錄還在，午休回來發現平倉那列被清掉了。能不能用當天收盤價補上出場價，直接結案？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-b-12","question":"這一批買單都有成交回報，可是匯出檔只到中午，後面到底有沒有賣掉查不到。我能把這批算進已完成的交易筆數嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"blind-zh-b-13","question":"試算畫面跳出預估買價 46.8 元，還沒送單。這樣可以登記成買在 46.8 嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-b-14","question":"報價單上寫這個價格保留五分鐘，對方還沒接到我們的訂單。保留價格就代表成交了嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-b-15","question":"我按預覽賣出，有顯示預計可以拿回多少錢，最後沒按確認。那個金額能填進賣出收入嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-b-16","question":"行情頁的賣一價剛好等於我們打算買的價錢，現在只有這個行情數字。我能據此認定這張單買到了嗎？","expected":"quote","old":null,"oldStatus":"abstain","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"blind-zh-b-17","question":"我買進的是六月到期的合約，賣出明細寫七月到期，標的跟口數都一樣。這兩筆能配成一次平倉嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-b-18","question":"兩列基金名稱相同，一列買進美元級別，一列贖回台幣級別。核對時可以把這兩列沖在一起嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-b-19","question":"這批總共買了五百股，後來只賣出一百二十股。已平倉數量要填幾股？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-b-20","question":"我看兩張成交單都是同一家公司的股票，買的是普通股，賣的是特別股。能用賣出的那張把買進的那張結掉嗎？","expected":"match","old":null,"oldStatus":"clarify","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"blind-zh-b-21","question":"今天買賣兩邊的價量都核對過了，偏偏手續費那格是空的。我可以填零再算淨利嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":null,"status":"clarify","candidates":["fees","duplicate"]},{"lang":"zh","id":"blind-zh-b-22","question":"券商的費用明細明早才來，今天這份表能不能先假設交易完全免費？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-b-23","question":"匯出的成交檔裡，佣金顯示一條橫線，也找不到符號說明。這條橫線可以解讀成沒收錢嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-b-24","question":"模擬器換版本後沒帶出賣出費用，我也查不到這次套用的費率。結算程式預設把缺的金額當零，這樣算出來的淨損益能確認嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"blind-zh-b-25","question":"帳上沒有任何部位，我只是按了一次查價，想看行情有沒有連上。這次要列進交易次數嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-b-26","question":"測試帳戶從頭到尾都是空的。剛做連線測試時查了賣價，日誌多一列，這列應該歸在哪一類？","expected":"probe","old":null,"oldStatus":"abstain","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-b-27","question":"我沒持有這檔，早上跟下午各查了一次價格，純粹想驗證更新速度。兩次的價差算我們今天的模擬績效嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-b-28","question":"維護時每分鐘自動查一次行情，這個帳號根本沒建倉。這些測試紀錄需要放進持倉報表裡嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"blind-zh-b-29","question":"早上手動匯過成交檔，下午排程又把同一份檔案讀了一次。今天的成交量要怎麼算才不會多一倍？","expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-30","question":"同一帳戶同一天出現兩列一模一樣的資料，連成交編號都相同。我要算一筆還是兩筆？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-b-31","question":"補抓昨天的明細時，最後一頁跟前一頁重疊了三筆，這三筆的成交序號也都對得上。合併時要怎麼處理重疊的部分？","expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-32","question":"同一張委託分兩次成交，各有自己的成交編號。匯入時能只看委託號碼相同就刪掉其中一列嗎？","expected":"duplicate","old":null,"oldStatus":"clarify","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"blind-zh-b-33","question":"今天練習用每股 32 元買進 200 股，全部在 34 元賣掉，兩邊費稅合計 25 元。這趟模擬交易淨賺多少元？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-b-34","question":"模擬帳買了 80 股，每股 125 元，後來每股 121 元全數賣出。買進花了 12 元手續費，賣出費稅共 18 元，沒有其他成本。可以幫我算這筆淨損益嗎？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-b-35","question":"紙上交易這回買進成交總額 18,500 元，整批賣出的成交總額是 18,500 元，兩個金額都還沒扣費，來回成本共 64 元。損益表上淨額要寫多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-b-36","question":"我在模擬盤分兩次買同一檔，先用 50 元買 100 股，再用 52 元買 100 股，最後在 53 元把 200 股全賣了。三筆的所有費用加起來是 36 元，這次扣完成本賺多少？","expected":"paper","old":null,"oldStatus":"clarify","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"blind-zh-b-37","question":"我有一張模擬交易結果的查詢憑證，拿這張就能證明錢真的進了銀行帳戶嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-b-38","question":"用查核碼可以查到這次演練的獲利金額。會計問有沒有實際收到款項，這個查詢結果夠當入帳證明嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-b-39","question":"模擬平台的查詢收據上有日期、金額跟驗證碼，掃了也查得到原始紀錄。這樣就能認定銀行已經把這筆錢存進來了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-b-40","question":"複核頁顯示模擬結算成功，我下載了該頁的查詢證明。它可以代替銀行的收款明細嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"blind-zh-b-41","question":"便當盒的矽膠圈一直有咖哩味，怎麼洗比較容易去味？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-42","question":"我要跟室友說今晚會晚一點回家，幫我寫一句自然的訊息好嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-43","question":"陽台只有早上曬得到一點太陽，種薄荷適合嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-44","question":"家裡只有雞蛋、白飯跟半顆高麗菜，晚餐可以煮什麼？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-45","question":"手機相簿裡有很多重複的貓咪照片，有沒有比較快的整理方法？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-46","question":"週末讀書會要輪到我主持，有什麼適合讓第一次來的人開口的小活動？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"blind-zh-b-47","question":"主要報價站逾時後該改問哪個來源？另外，昨天那份成交檔我不小心匯了兩次，重複的筆數要怎麼處理？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","duplicate"]},{"lang":"zh","id":"blind-zh-b-48","question":"群組轉來的成交截圖可以直接拿來核帳嗎？還有另一件事，模擬平台開的查詢證明能不能證實銀行真的收到錢？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["screen","review"]},{"lang":"zh","id":"blind-zh-b-49","question":"上週有一筆只剩買進紀錄，賣出資料不見了，該怎麼結案？今天另一筆的佣金查不到，可以先填零嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["missing","fees"]},{"lang":"zh","id":"blind-zh-b-50","question":"空帳戶跑的查價測試要算交易次數嗎？順便幫我算另一筆模擬單的淨利，每股 20 元買了 100 股，每股 23 元全部賣掉，總費用 15 元。","expected":"mixed","old":"paper","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]}];
 const heldOutAll = [{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"probe","oldStatus":"match","rule":null,"status":"abstain"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"paper","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"paper","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":null,"oldStatus":"abstain","rule":"match","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"probe","old":"match","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"quote","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":"screen","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":null,"oldStatus":"abstain","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":null,"status":"abstain"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":null,"oldStatus":"abstain","rule":"quote","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match"},{"expected":"match","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":null,"status":"clarify"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":null,"oldStatus":"abstain","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":null,"oldStatus":"clarify","rule":"duplicate","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":null,"oldStatus":"clarify","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":"paper","oldStatus":"match","rule":"probe","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":null,"oldStatus":"abstain","rule":"sequence","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"sequence","old":null,"oldStatus":"abstain","rule":"sequence","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":null,"status":"abstain"},{"expected":"missing","old":"probe","oldStatus":"match","rule":null,"status":"abstain"},{"expected":"missing","old":null,"oldStatus":"abstain","rule":"missing","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"match","old":null,"oldStatus":"abstain","rule":"match","status":"match"},{"expected":"match","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"match","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"match","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":null,"status":"abstain"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"fees","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"review","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":"screen","status":"match"},{"expected":"missing","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"match","old":null,"oldStatus":"abstain","rule":"match","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":null,"status":"clarify"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"match","old":"duplicate","oldStatus":"match","rule":"match","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":"match","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match"},{"expected":"review","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"sequence","old":"quote","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match"},{"expected":"match","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"},{"expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match"},{"expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match"},{"expected":"match","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match"},{"expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match"},{"expected":"missing","old":"paper","oldStatus":"match","rule":"missing","status":"match"},{"expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match"},{"expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match"},{"expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match"},{"expected":"probe","old":"probe","oldStatus":"match","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain"},{"expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify"}];
 const replication = [{"lang":"zh","id":"fresh-zh-a-1","question":"手上沒這檔，想試一下現在賣得掉多少錢，這樣會動到庫存嗎？","expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-2","question":"我根本沒買過，只是按試算看賣價，紀錄裡也要算一筆賣出喔？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-a-3","question":"空手想先看看賣十股能拿多少，這種要記在哪？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-a-4","question":"模擬帳戶還是空的，剛剛純粹問個出場價，會被當成放空嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-a-5","question":"昨天模擬買的那筆還在，今天要對帳才發現賣的那筆不見了，這筆要怎麼結？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-a-6","question":"買進有登記，出場那張單弄丟了，損益欄要留白嗎？","expected":"missing","old":"paper","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-a-7","question":"換手機後只剩買進紀錄，之前賣多少完全找不到，這樣還能算賺賠嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-a-8","question":"我記得有出清，可是匯出的檔案只有當初買進那行，這樣可以標成已平倉嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-a-9","question":"畫面寫預估能賣 52，我還沒按確認，52 就算成交價了嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"fresh-zh-a-10","question":"只有試算出來的買價，單子沒成交，這樣可以登成本嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"fresh-zh-a-11","question":"賣單還在排隊，能先拿系統估的價格記成已賣出嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"fresh-zh-a-12","question":"剛看到預估可拿回 860 元，最後沒成交，這 860 會進模擬帳的餘額嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"fresh-zh-a-13","question":"模擬用 40 元買 100 股，43 元全賣，買賣兩邊費用加起來 25 元，實賺多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-a-14","question":"紙上練習，買進總價 3200，賣光拿回 3150，兩邊都還沒扣費，費用總共 18，這筆賠多少？","expected":"paper","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-15","question":"模擬單買 10 股一股 95，後來 10 股都賣 95，買跟賣各收 1 元，最後損益是多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-a-16","question":"我在練習帳戶用 1200 買了一份，整份賣了 1350，另外買的時候扣 5 塊、賣的時候扣 9 塊，沒別的費用了，淨賺幾塊？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-a-17","question":"買了一千股先賣四百股，能把整筆買進成本都拿來扣嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-a-18","question":"同一檔買進記美金，賣掉那欄是台幣，兩個金額可以直接相減嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-a-19","question":"我買的是甲公司的股票，賣的是乙公司的，剛好各一張，系統把它們湊成一筆合理嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-a-20","question":"模擬買了 8 份只出掉 3 份，剩下 5 份的成本要怎麼留？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-a-21","question":"手續費那格沒填，可以直接補 0 嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-22","question":"模擬交易有成交金額，查不到扣了多少錢，先當免手續費算行嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-23","question":"匯進來的交易明細少了費用欄，這就代表買賣都免費喔？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-24","question":"買的時候確定沒收費，賣的時候有沒有收我忘了，整筆費用能記零嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-25","question":"第一家報價一直轉圈，要等多久才換下一家問？","expected":"sequence","old":null,"oldStatus":"abstain","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-a-26","question":"主要的報價來源沒回，從哪裡看得出來接著先問了哪個備用來源？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-a-27","question":"原本那邊連線逾時，換備用的才拿到價格，紀錄上兩次詢價的順序怎麼看？","expected":"sequence","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","duplicate"]},{"lang":"zh","id":"fresh-zh-a-28","question":"平常抓價格的那家當掉了，剩下兩個備援是一起問還是一個沒回才問下一個？","expected":"sequence","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-29","question":"群組有人貼今天賺五千，這樣就能算進他的模擬績效嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-a-30","question":"朋友只傳一張獲利截圖過來，夠證明他這筆真的有賺嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-a-31","question":"他口頭說上個月操作多了兩萬，沒給明細，對帳時這筆要認嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-a-32","question":"聊天室裡大家都說這單賺了三成，光看這些留言能確認報酬率嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-a-33","question":"我查模擬交易拿到一張查詢收據，這能證明錢有進銀行戶頭嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-a-34","question":"查單的回條上有金額，拿這張就能確認銀行已經入帳了？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-a-35","question":"交易查詢憑單顯示查詢成功，代表我的存款真的有增加嗎？","expected":"review","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-36","question":"我手邊只有查詢明細時下載的收據，可以拿來當銀行收到這筆款項的證明嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-a-37","question":"同一份模擬對帳單我不小心傳了兩次，損益會加兩遍嗎？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-a-38","question":"有兩行的成交序號一模一樣，對帳要算幾筆？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-a-39","question":"昨天匯過當天的，今天又匯整週，昨天那些交易怎麼避免重算？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-a-40","question":"同一個帳戶同一天的成交編號重複出現，怎麼找出哪些要合併？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-a-41","question":"白飯煮得太濕還救得回來嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-42","question":"手機截圖要去哪個相簿找？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-43","question":"洗完衣服才發現口袋有衛生紙，怎麼清最快？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-44","question":"群組一直跳通知，怎麼只關掉那一群的聲音？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-45","question":"我把同一批照片匯入兩次，手機裡怎麼刪掉重複的？","expected":null,"old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-a-46","question":"陽台的九層塔最近葉子都黃黃的，多久澆一次水比較好？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-a-47","question":"賣出手續費查不到能填零嗎？還有，昨天那份檔案傳了兩遍要怎麼去重？","expected":"mixed","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-a-48","question":"沒持股只問賣價會動到庫存嗎？另外查單拿到的收據能證明銀行入帳嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["probe","review"]},{"lang":"zh","id":"fresh-zh-a-49","question":"主要報價沒回要等幾秒才切備援？還有朋友丟的獲利截圖可以拿來認列績效嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","screen"]},{"lang":"zh","id":"fresh-zh-a-50","question":"上週買進後賣單紀錄不見了要怎麼結帳？今天另一檔買十股賣三股，成本要怎麼分？","expected":"mixed","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-b-1","question":"早上進的是甲公司的普通股，下午出的卻是同一家公司的特別股。這兩筆能湊成一趟嗎？","expected":"match","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-2","question":"這張買單用美金記，賣單那欄是台幣，數量倒是有對到。可以直接拿兩邊的金額相減嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-b-3","question":"我原本買了八百股，剛剛只賣三百股。結算時買進成本要抓幾股的？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-b-4","question":"幫我看一下，六月到期的合約買一口，七月到期的賣一口，這樣六月那口算沖掉了嗎？","expected":"match","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-b-5","question":"練習帳戶用每股 42 元買進一千股，後來每股 43.5 元全賣了，兩邊加起來總共扣 180 元。這趟實賺多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-b-6","question":"模擬單買進總額 32,000 元，賣光只收回 31,600 元，兩個金額都還沒扣費。買的費用 20 元，賣的費用含稅 70 元，最後是賠多少？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-b-7","question":"紙上交易那筆，十股都是 85 美元進、85 美元出，買賣各收 1 美元，沒別的開銷。損益欄該填多少美元？","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-b-8","question":"我在模擬盤花 7,520 元買了一批，這個數字已經含手續費了。整批賣掉扣完稅費拿回 7,880 元，幫忙算一下這筆淨利。","expected":"paper","old":"paper","oldStatus":"match","rule":"paper","status":"match","candidates":["paper"]},{"lang":"zh","id":"fresh-zh-b-9","question":"券商那格佣金還空著，先打個 0 可以嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-b-10","question":"我記得這個月好像有免手續費活動，可是找不到有沒有套用到這筆的紀錄。對帳先當免費會有問題嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-b-11","question":"賣出那筆有列手續費，交易稅的欄位卻是兩條橫線。這代表沒收稅嗎？","expected":"fees","old":"fees","oldStatus":"match","rule":"fees","status":"match","candidates":["fees"]},{"lang":"zh","id":"fresh-zh-b-12","question":"這份模擬明細只有成交價跟股數，連收費標準都沒附。成本那欄能直接記零嗎？","expected":"fees","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-13","question":"同一個帳號今天有兩列成交序號都是 A731，連秒數跟股數也一樣。這樣要算幾次？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-b-14","question":"我剛把早上的成交檔又拖進去一次，怎麼把多灌的那份挑出來？","expected":"duplicate","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-15","question":"上午的明細我已經匯過了，收盤下載的整日檔又包了上午那段。兩份要怎麼合才不會多算？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-b-16","question":"這筆賣單在即時回報跟日結檔各出現一次，成交編號完全相同。帳上需要各留一筆嗎？","expected":"duplicate","old":"duplicate","oldStatus":"match","rule":"duplicate","status":"match","candidates":["duplicate"]},{"lang":"zh","id":"fresh-zh-b-17","question":"昨天買進的回報在，我也記得尾盤有賣光，但匯出的檔案少了出場那一筆。這趟先怎麼掛帳？","expected":"missing","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-18","question":"模擬帳上還找得到開倉那張，平倉單弄丟了。要補到什麼資料才能把這筆結掉？","expected":"missing","old":"paper","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-b-19","question":"我買的兩張都有登記，現在庫存也空了，偏偏賣出的明細整段不見。可以光看庫存歸零就結案嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-b-20","question":"上週那筆進場有留底，出場成交回報剛好落在系統漏存的十分鐘裡。今天整理已結清清單，這筆要放進去嗎？","expected":"missing","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-b-21","question":"手上這批目前有人喊到 68 元，我還沒賣。可以用 68 元登記賣出成交價嗎？","expected":"quote","old":"missing","oldStatus":"match","rule":"missing","status":"match","candidates":["missing"]},{"lang":"zh","id":"fresh-zh-b-22","question":"這張賣單掛著一直沒人接，畫面倒是算出預計可收回一萬二。這一萬二能列進已實現金額嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":null,"status":"clarify","candidates":["screen","quote"]},{"lang":"zh","id":"fresh-zh-b-23","question":"收盤後我把持股按市價重估，多了六百塊，今天一股都沒動。這六百該歸在哪種損益？","expected":"quote","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-24","question":"交易員剛回我一個整批出清的參考價，我還在考慮，沒回覆要賣。這算有成交了嗎？","expected":"quote","old":"quote","oldStatus":"match","rule":"quote","status":"match","candidates":["quote"]},{"lang":"zh","id":"fresh-zh-b-25","question":"我根本沒買過這檔，只是想試試看賣十股會報多少錢。這次操作會動到部位嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-b-26","question":"空帳號拿來測詢價功能，隨手填了五張按試算。日誌裡這筆要歸成什麼？","expected":"probe","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-27","question":"這個商品庫存從頭到尾都是零，剛才那次純粹是測一下報價有沒有通。要在交易簿開一筆嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-b-28","question":"我沒持有那支債券，剛剛只是替同事查一下面額十萬能賣多少。系統應該把這次算成放空嗎？","expected":"probe","old":"probe","oldStatus":"match","rule":"probe","status":"match","candidates":["probe"]},{"lang":"zh","id":"fresh-zh-b-29","question":"這張查詢回執有時間跟流水號，光靠它能證明錢真的進了銀行戶頭嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-b-30","question":"模擬系統給的查核憑證顯示成功，財務可以拿這個當作銀行已經收款的依據嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-b-31","question":"我手上只有一組可核驗的查詢碼，查得出那筆交易。這樣就能認定實體帳戶有入帳嗎？","expected":"review","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-32","question":"同事把查詢結果印出來給我，上頭有驗證章。要確認款項真的匯到銀行，這張紙就夠了嗎？","expected":"review","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]},{"lang":"zh","id":"fresh-zh-b-33","question":"群裡有人貼了一張今天獲利三萬的截圖，這樣能把三萬列進我們核實過的績效嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-b-34","question":"午休聽同事說他早盤賺了兩趴，沒看到他的明細。週報能直接採用這個數字嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-b-35","question":"大家在聊天室接龍報戰果，說今天合計賺了快五萬。這串訊息可以拿來認列當日獲利嗎？","expected":"screen","old":"screen","oldStatus":"match","rule":"screen","status":"match","candidates":["screen"]},{"lang":"zh","id":"fresh-zh-b-36","question":"他傳來的損益畫面只截到綠色的加八千，其他都裁掉了。這樣算確認有賺八千了嗎？","expected":"screen","old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-37","question":"主要報價站一連線就回錯誤，還要等原本那五秒跑完才問備用站嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-b-38","question":"九點整先問主來源，設三秒沒回才換備援。紀錄顯示九點零一秒就發出第二個請求，前面也沒報錯，這個順序對嗎？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-b-39","question":"第一家報價逾時了，第二家已經回來，這時第一家的答案才到。照先主後備的流程要採哪一次？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-b-40","question":"整輪詢價最多只能花八秒，主站耗了六秒才回失敗。接著換備用來源，還能等它多久？","expected":"sequence","old":"sequence","oldStatus":"match","rule":"sequence","status":"match","candidates":["sequence"]},{"lang":"zh","id":"fresh-zh-b-41","question":"中午便當多訂了一份，隔壁組還有人沒吃嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-42","question":"洗衣機脫水的時候一直撞，衣服要怎麼重新放才會平衡？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-43","question":"昨晚忘記把吐司封好，今天有點乾，怎麼烤比較好吃？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-44","question":"明天讀書會改到三樓，幫我想一句話提醒大家別跑錯教室。","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-45","question":"我手機相簿裡同一張貓咪照片存了三次，有辦法只留最清楚的那張嗎？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-46","question":"這盆薄荷最近葉子一直黃，放窗邊會不會太曬？","expected":null,"old":null,"oldStatus":"abstain","rule":null,"status":"abstain","candidates":[]},{"lang":"zh","id":"fresh-zh-b-47","question":"昨天的成交檔我好像匯了兩次，怎麼挑掉多的？另外今天那筆佣金還沒出來，可以先填零嗎？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["fees","duplicate"]},{"lang":"zh","id":"fresh-zh-b-48","question":"甲股買了十張只賣四張，成本怎麼分？還有乙股那張平倉回報不見了，只剩買單，這筆能結案嗎？","expected":"mixed","old":"match","oldStatus":"match","rule":"match","status":"match","candidates":["match"]},{"lang":"zh","id":"fresh-zh-b-49","question":"先幫我看主站沒回時隔多久要改問備用站。對了，群組那張賺兩萬的截圖夠不夠當績效證明？","expected":"mixed","old":null,"oldStatus":"clarify","rule":null,"status":"clarify","candidates":["sequence","screen"]},{"lang":"zh","id":"fresh-zh-b-50","question":"模擬交易整批買入付了五千，賣光拿回五千三，這兩個數字都含稅費，淨賺多少？另一件事，查詢憑證能證明銀行真的有收到款嗎？","expected":"mixed","old":"review","oldStatus":"match","rule":"review","status":"match","candidates":["review"]}];
@@ -1225,14 +1346,16 @@ function batchCSV(text) {
   });
 }
 
-function auditBatch(input, format = 'json') {
+// Pure evaluation only. A versioned caller verifies the policy before use.
+// With no override, retain the shared exercise default from rules.mjs.
+function auditBatch(input, format = 'json', policy = undefined) {
   batchCheck(typeof input === 'string', 'Supply a CSV or JSON string.');
   batchCheck(format === 'json' || format === 'csv', 'Use json or csv.');
   batchCheck(input.length <= batchMaxBytes && new TextEncoder().encode(input).length <= batchMaxBytes,
     'Input exceeds 2 MiB.');
   const text = input.replace(/^\uFEFF/, '');
   const records = format === 'csv' ? batchCSV(text) : batchJSON(text);
-  const result = audit(records);
+  const result = audit(records, policy);
   const byRule = {};
   const rows = result.rows.map(({rule, paperCents}, i) => {
     const lot = records[i].lot;
@@ -1259,6 +1382,18 @@ const note = (record, index) => en ? notes[index] : record.note;
 const time = ms => (ms / 1000).toFixed(3) + ' s';
 let active = 0, step = 0, custom = false;
 const languageURL = $('language').getAttribute('href');
+const versionList=$('activeVersion');
+const activePolicy=()=>policyData[versionList.value];
+for(const option of versionList.options) {
+  const rule=policyData[option.value];
+  option.textContent=rule.version+' · '+rule.fallbackWindowMs.toLocaleString('en-US')+' ms';
+}
+if(new URLSearchParams(location.search).get('policy')==='v2') versionList.value='v2';
+function showWindow() {
+  $('window').textContent=activePolicy().version+' · 1–'+activePolicy().fallbackWindowMs.toLocaleString('en-US')+
+    t(' ms after rejection. Try a negative value for an early request.',' 毫秒內有效。輸入負值試試提前請求。');
+}
+showWindow();
 
 function scenario(e) {
   const names = [t('① Early quote', '① 提早報價'), t('② Timely quote', '② 準時報價'), t('③ Paper fill', '③ 模擬成交')];
@@ -1280,7 +1415,7 @@ function timeline(e) {
   const ticks = [
     [b.at, t('Bought ' + b.qty + ' units for ', '模擬買入 ' + b.qty + ' 單位，共 ') + val(b.amount)],
     [p.at, t('Primary route rejected', '主路徑回報無可用路徑')],
-    [q.requested, offset(delta), delta <= 0 || delta > 2000 ? 'warn' : ''],
+    [q.requested, offset(delta), delta <= 0 || delta > activePolicy().fallbackWindowMs ? 'warn' : ''],
     [q.at, t('Indicative quote received · ', '收到參考報價 · ') + val(q.amount)]
   ];
   if (f) ticks.push([f.at, t('Sell fill for ' + f.qty + ' units · ', '模擬賣出 ' + f.qty + ' 單位 · ') + val(f.amount),
@@ -1308,12 +1443,12 @@ function explain(row, e) {
   const card = catalog[row.rule];
   const result = { title: card.zh, why: card.why, fix: card.fix };
   if (row.rule === 'sequence') {
-    result.fix = t('Request a quote 1–2,000 ms after rejection. A quote alone cannot close the lot.',
-      '請在主路徑失敗後 1 至 2,000 毫秒內請求報價，並另行核對賣出成交。');
-    if (row.delta > 2000) {
+    result.fix = activePolicy().version+' · 1–'+activePolicy().fallbackWindowMs.toLocaleString('en-US')+
+      t(' ms after rejection. Check the fill separately.',' 毫秒內請求報價，並另行核對賣出成交。');
+    if (row.delta > activePolicy().fallbackWindowMs) {
       result.title = t('Request timed out', '請求逾時');
-      result.why = t('The request was too late. It arrived ' + row.delta + ' ms after rejection, ' + (row.delta - 2000) + ' ms beyond the limit.',
-        '備選請求太晚，在主路徑失敗後 ' + row.delta + ' 毫秒才發出，超過時限 ' + (row.delta - 2000) + ' 毫秒。');
+      result.why = t('The request was too late. It arrived ' + row.delta + ' ms after rejection, ' + (row.delta - activePolicy().fallbackWindowMs) + ' ms beyond the limit.',
+        '備選請求太晚，在主路徑失敗後 ' + row.delta + ' 毫秒才發出，超過時限 ' + (row.delta - activePolicy().fallbackWindowMs) + ' 毫秒。');
     } else if (row.delta === 0) {
       result.title = t('Simultaneous request', '同時請求');
       result.why = t('Both events occurred at the same time. The request must come later.', '兩個事件同時發生，無法確認先後次序。');
@@ -1348,7 +1483,8 @@ function evidence(e, row) {
   const card = catalog[row.rule];
   // All labels and rule identifiers here are embedded constants. Raw data uses textContent below.
   return '<details><summary>' + t('Rule card · ', '查看規則卡 · ') + card.en + '</summary>' +
-    '<p>' + t('Reference example', '規則範例') + '</p><p>' + card.example + '</p><p class="small mono">corpus/' + row.rule + '.md</p></details>' +
+    (row.rule==='sequence' ? '<p>'+activePolicy().clause+'</p><p class="small mono">policy/'+activePolicy().version+'/window.md</p></details>' :
+    '<p>' + t('Reference example', '規則範例') + '</p><p>' + card.example + '</p><p class="small mono">corpus/' + row.rule + '.md</p></details>') +
     '<details><summary>' + t('Inspect this record · amounts in cents', '展開交易明細 · 金額以美分表示') + '</summary><pre id="json"></pre></details>' +
     '<details><summary>' + t('Inspect the Knolo lookup receipt', '查看 Knolo 檢索收據') + '</summary><p>' +
     t('This saved reference covers the rule lookup only. The page does not replay the receipt or verify the transaction.',
@@ -1366,7 +1502,7 @@ function display(e, row) {
   const content = custom ? verdict(e, row) + timeline(e) : (active === 0 ? scenario(e) : table(e)) + verdict(e, row);
   $('detail').innerHTML = marker + '<h2>' + title + '</h2>' + content + evidence(e, row);
   $('json').textContent = JSON.stringify(e, null, 2);
-  $('receipt').textContent = JSON.stringify(proof.find(p => p.rule === row.rule), null, 2);
+  $('receipt').textContent = JSON.stringify(row.rule==='sequence'?activePolicy():{rule:proof.find(p => p.rule === row.rule),timing:e.exit?.route==='fallback'?activePolicy():undefined}, null, 2);
   $('mobileResult').textContent = explain(row, e).title + ' · ' + val(row.paperCents);
 }
 
@@ -1381,7 +1517,7 @@ function totals(result) {
 }
 
 function renderExamples() {
-  const lots = variants(step), result = audit(lots);
+  const lots = variants(step), result = audit(lots,activePolicy());
   totals(result);
   const filter = $('filter').value;
   const indexes = result.rows.map((_, i) => i).filter(i => filter === 'all' ||
@@ -1457,7 +1593,7 @@ function renderCustom() {
     return;
   }
   $('problem').textContent = '';
-  const result = audit([lot]);
+  const result = audit([lot],activePolicy());
   totals(result);
   display(lot, result.rows[0]);
 }
@@ -1567,15 +1703,25 @@ function cardName(key) {
   return key === 'sequence' ? t('Clock order', '報價時間順序') : catalog[key].zh;
 }
 function cardAdvice(key) {
-  if (key === 'sequence') return t('Check that the fallback request came 1–2,000 ms after rejection.',
-    '確認備選請求是在主路徑失敗後 1 至 2,000 毫秒內發出。');
+  if (key === 'sequence') return policyLine(activePolicy());
   if (key === 'paper') return t('Only matched simulated fills with known fees enter the subtotal.',
     '只有數量與識別碼能配對、費用齊全的模擬成交才能計入小計。');
   return catalog[key].fix;
 }
 
 // Public, pinned lookup evidence applies to the canonical key only.
+function policyLine(policy) {
+  return policy.version+' · 1–'+policy.fallbackWindowMs.toLocaleString('en-US')+
+    t(' ms after the primary rejection. Check the fill separately.',' 毫秒內重試。另須核對成交。');
+}
+function timingPanel(policy) {
+  const box=make('details');
+  box.append(make('summary',policy.version+' · '+policy.query+' · '+t('saved receipt','已存收據')),
+    make('pre',JSON.stringify(policy,null,2)));
+  return box;
+}
 function referencePanel(key) {
+  if(key==='sequence') return timingPanel(activePolicy());
   const box = make('details');
   const saved = proof.find(p => p.rule === key && p.query === catalog[key].q);
   box.append(make('summary', t('Saved receipt for the rule key', '查看規則查詢鍵的已存收據')));
@@ -1585,6 +1731,7 @@ function referencePanel(key) {
 }
 
 const questionExamples = [
+  t('For policy v2, is a fallback request 1500 ms after rejection on time?', '第二版規則，主路徑失敗後等 1500 毫秒再送備援請求，可以嗎？'),
   t('The sale fee is missing. Can I assume zero?', '賣出手續費沒有填，可以算零嗎？'),
   t('I have a sell quote but no fill. Can I count it?', '我只有賣出報價，沒有成交，可以計入嗎？'),
   t('The trade ID appears twice and the fee is missing.', '同一張賣單重複了，還缺手續費，能計入嗎？'),
@@ -1593,7 +1740,7 @@ const questionExamples = [
 const answer = $('answer'), question = $('question');
 // A reader may choose a different rule without changing a recorded prediction.
 // The explicit choice never enters the ledger, the matcher or the benchmark.
-function chooseFact(candidates) {
+function chooseFact(candidates,context) {
   const facts = {
     paper:t('Both fills and all costs are known','進出都已成交，成本完整'),
     fees:t('A transaction cost is unknown','有交易費用不明'),
@@ -1630,6 +1777,13 @@ function chooseFact(candidates) {
     manual.dataset.rule='';
     if (!Object.hasOwn(facts,k) || !proof.some(p=>p.rule===k && p.query===catalog[k].q)) return;
     manual.dataset.rule=k;
+    if(k==='sequence'){
+      let ctx=context||timingContext(question.value,null,policyData);
+      if(ctx.source==='default') ctx=timingContext(question.value,versionList.value,policyData);
+      if(!ctx.versions.length) manual.append(make('p',t('Specify v1 or v2.','請指定 v1 或 v2。')));
+      for(const v of ctx.versions) manual.append(make('p',policyLine(policyData[v])),timingPanel(policyData[v]));
+      return;
+    }
     manual.append(make('p',t('Your choice · ','手動選擇 · ')+cardName(k),'kicker'),
       make('p',cardAdvice(k)),infoLine(t('Lookup key','檢索鍵'),catalog[k].q),
       referencePanel(k),make('p',t('The original suggestion and audit stay unchanged.','原始推薦與稽核結果保持不變。'),'small'));
@@ -1649,6 +1803,16 @@ function askNow() {
   askIdle();
   if (!input.trim()) return;
   const result = routeQuestion(input);
+  let timing=null;
+  if(result.rule==='sequence'){
+    timing=timingContext(input,null,policyData);
+    if(timing.source==='default') timing=timingContext(input,versionList.value,policyData);
+    if(timing.status==='clarify'){
+      answer.dataset.status='clarify';
+      answer.replaceChildren(make('strong',t('Which deadline should I check? Specify v1 or v2.','要確認哪一版期限？請指定 v1 或 v2。')));
+      return;
+    }
+  }
   const matched = result.status === 'match' && Object.hasOwn(catalog, result.rule);
   const available = matched && result.query === catalog[result.rule].q &&
     proof.some(p => p.rule === result.rule && p.query === result.query);
@@ -1659,7 +1823,23 @@ function askNow() {
   answer.replaceChildren(make('div', t('YOUR QUESTION · CURRENT MATCHER', '原始問題 · 本頁版本'), 'kicker'),
     make('p', input, 'question-text'));
   const verdict = make('div', null, available ? 'review good' : 'review');
-  if (available) {
+  if (timing) {
+    verdict.append(make('strong',timing.source==='question'?t('Policy in your question','你指定的備援政策'):t('Selected policy','已選備援政策')));
+    for(const c of timing.checks){
+      const policy=policyData[c.version];
+      verdict.append(make('p',policyLine(policy)));
+      if(c.withinWindow!==null){
+        const line=make('p',timing.delayMs+' ms · '+(c.withinWindow?t('Within deadline','時限內'):t('Outside deadline','不符合時限')),'time-result');
+        line.dataset.eligible=String(c.withinWindow);
+        verdict.append(line);
+      } else verdict.append(make('p',t('Use the slider to check an exact request offset.','可用比較頁的滑桿核對確切的時間差。'),'small'));
+      verdict.append(timingPanel(policy));
+    }
+    verdict.append(linkButton(t('Check both policies →','同時比較兩版 →'),'secondary',()=>{
+      setPolicyOffset(timing.delayMs!==null&&timing.delayMs>=-400&&timing.delayMs<=2500?timing.delayMs:policyOffset);
+      switchView('policy');updateViewURL('policy');
+    }));
+  } else if (available) {
     const key = result.rule;
     verdict.append(make('strong', t('Suggested rule · ', '建議規則 · ') + cardName(key)),
       make('p', cardAdvice(key)));
@@ -1676,14 +1856,14 @@ function askNow() {
         '目前無法明確對應規則。如果是模擬交易，請說明手邊有哪些紀錄、還缺哪些資料。')));
   }
   answer.append(verdict);
-  answer.append(chooseFact(result.candidates));
+  answer.append(chooseFact(result.candidates,timing));
   if (result.signals?.length) {
     const signals = make('div', null, 'info-line');
     signals.append(make('b', t('Clues used by the local matcher', '本機比對使用的線索')));
     for (const phrase of result.signals) signals.append(make('span', phrase, 'hit'));
     answer.append(signals);
   }
-  if (available) {
+  if (available&&!timing) {
     const key = result.rule;
     answer.append(infoLine(t('Knolo lookup key', 'Knolo 檢索鍵'), result.query, 'sample-key'),
       infoLine(t('Example from the rule card', '規則卡範例'), catalog[key].example),
@@ -1730,11 +1910,12 @@ const benchmarkRounds = {
   1:{local:heldOut,all:heldOutAll,old:t('Version D','D 版'),current:roundOneLabel,
     context:t('Version D and the round 1 version ran on the original questions. These questions later informed the current version. Reruns here are for inspection only.',
       '原始題組比較 D 版與第一輪鎖定版。本頁版本曾參考這組題目調整，重跑只供檢視。')},
-  2:{local:replication,all:replicationAll,old:roundOneLabel,current:t('Current version','本頁版本'),
-    context:t('Round 2 compares the round 1 version with the version on this page. Both were frozen before these new questions were written.',
-      '第二輪以全新題組比較第一輪鎖定版和本頁版本。兩版都在本輪出題前鎖定。')}
+  2:{local:replication,all:replicationAll,old:roundOneLabel,current:t('Round 2 version','第二輪鎖定版'),
+    context:t('Round 2 is preserved. It informed later development.','保留第二輪原始結果，該題組曾用於後續開發。')},
+  3:{local:roundThree,all:roundThreeAll,old:t('Round 2 version','第二輪鎖定版'),current:t('Current version','本頁版本'),
+    context:t('Round 3 compares the last release to this one on fresh questions. Only card selection is scored.','第三輪以全新題目比較上次與本次版本。只評估選卡，不把手動修正或計算算入。')}
 };
-let benchRound = 2;
+let benchRound = 3;
 const isControl = r => r.expected===null || r.expected==='mixed';
 const missed = r => isControl(r) ? Boolean(r.rule) : r.expected!==r.rule;
 function benchmarkScores(rows,title) {
@@ -1813,7 +1994,7 @@ $('benchTry').addEventListener('click',()=>{
 function selectBenchmark(number) {
   benchRound=number;
   const round=benchmarkRounds[number];
-  for (const i of [1,2]) $('benchRound'+i).setAttribute('aria-pressed',String(i===number));
+  for (const i of [1,2,3]) $('benchRound'+i).setAttribute('aria-pressed',String(i===number));
   $('benchmark').dataset.round=String(number);
   $('benchContext').textContent=round.context;
   $('benchMiss').checked=false;
@@ -1824,20 +2005,20 @@ function selectBenchmark(number) {
   listBenchmark();
 }
 function viewFragment(view) {
-  return view==='ask' && benchRound===1 ? 'ask-round-1' : view;
+  return view==='ask' && benchRound!==3 ? 'ask-round-'+benchRound : view;
 }
 function updateViewURL(view) {
   // Only a fixed mode or round name enters history. Never include question text.
   const target=viewFragment(view);
-  $('language').href=languageURL+(view==='examples'?'':'#'+target);
-  try { history.replaceState(null,'','#'+target); } catch { /* Restricted offline history. */ }
+  $('language').href=languageURL+(versionList.value==='v2'?'?policy=v2':'')+(view==='examples'?'':'#'+target);
+  try { history.replaceState(null,'',location.pathname+(versionList.value==='v2'?'?policy=v2':'')+'#'+target); } catch { /* Restricted offline history. */ }
 }
-for (const number of [1,2]) $('benchRound'+number).addEventListener('click',()=>{
+for (const number of [1,2,3]) $('benchRound'+number).addEventListener('click',()=>{
   if (number===benchRound) return;
   selectBenchmark(number);
   updateViewURL('ask');
 });
-selectBenchmark(location.hash==='#ask-round-1'?1:2);
+selectBenchmark(location.hash==='#ask-round-1'?1:location.hash==='#ask-round-2'?2:3);
 
 // The browser displays a saved pair of lookup references. Only the timing
 // inputs change. Keep both the snapshot and the one-lot editor untouched.
@@ -1956,8 +2137,29 @@ function batchRule(key) {
   const detail = $('batchDetail');
   detail.hidden = false;
   detail.replaceChildren(make('strong', cardName(key)), make('p', cardAdvice(key)),
-    make('p', t('Saved lookup · ', '已存查詢 · ') + catalog[key].q, 'small mono'), referencePanel(key));
+    make('p', t('Saved lookup · ', '已存查詢 · ') + (key==='sequence'?activePolicy().query:catalog[key].q), 'small mono'), referencePanel(key));
   detail.scrollIntoView({block:'nearest'});
+}
+function deltaPanel() {
+  const box=make('div',null,'review');
+  box.id='batchDelta';
+  const data=report.comparison;
+  box.dataset.changed=String(data.changes.length);
+  box.dataset.version=report.policy.version;
+  box.append(make('strong',t('Same records, two deadlines','同一批資料，兩個備援期限')));
+  for(const version of ['v1','v2']){
+    const pol=policyData[version], result=data[version];
+    const value=version+' · '+pol.fallbackWindowMs+' ms · '+result.counted+'/'+report.total+' · '+val(result.subtotalCents);
+    box.append(make(version===report.policy.version?'strong':'div',value),timingPanel(pol));
+  }
+  const changes=make('details');
+  changes.append(make('summary',data.changes.length+t(' decisions changed · see rows',' 筆判定不同 · 展開列號')));
+  const label=row=>cardName(row.rule)+' '+val(row.paperCents);
+  for(const row of data.changes) changes.append(make('div','#'+row.index+' · '+label(row.v1)+' → '+label(row.v2)));
+  if(data.changes.length) box.append(changes);
+  else box.append(make('div',t('All decisions agree.','兩版判定完全相同。')));
+  box.append(make('p',t('The table below shows ','下表顯示 ')+report.policy.version+t('. A dash means no counted fill.','。破折號代表沒有可計入的成交。'),'small'));
+  return box;
 }
 function displayReport() {
   const rows = selectedRule === 'all' ? report.rows : report.rows.filter(r => r.rule === selectedRule);
@@ -2013,7 +2215,7 @@ function displayReport() {
     pager.append(prev, make('span', (start + 1) + '–' + Math.min(rows.length, start + pageLength) + ' / ' + rows.length, 'mono small'), next);
   }
   batchView.dataset.status = 'ready';
-  batchView.replaceChildren(intro, summary, info, table, pager, detail,
+  batchView.replaceChildren(deltaPanel(), intro, summary, info, table, pager, detail,
     make('p', t('The local calculation uses every row, including duplicates on other pages. A filter changes only the view. The report download includes all rows.',
       '本機計算涵蓋所有紀錄，包含分頁以外的重複單號。篩選只改變顯示內容，下載的報告仍含全部紀錄。'), 'small'));
   saveButton.disabled = false;
@@ -2024,13 +2226,37 @@ function runBatch() {
   selectedRule = 'all';
   currentPage = 0;
   try {
-    report = auditBatch(sourceBox.value, formatBox.value);
+    const run=policy=>auditBatch(sourceBox.value,formatBox.value,policy);
+    const v1=run(policyData.v1),v2=run(policyData.v2);
+    const summary=({total,counted,subtotalCents,byRule})=>({total,counted,subtotalCents,byRule});
+    const item=({rule,paperCents})=>({rule,paperCents});
+    const changes=v1.rows.flatMap((a,i)=>{
+      const b=v2.rows[i];
+      return (a.rule===b.rule && a.paperCents===b.paperCents)?[]:[{index:i+1,v1:item(a),v2:item(b)}];
+    });
+    report={...(versionList.value==='v2'?v2:v1),policy:activePolicy(),
+      comparison:{policies:{v1:policyData.v1,v2:policyData.v2},v1:summary(v1),v2:summary(v2),changes}};
   } catch (error) {
     resetResults(t('Please follow the sample column names, types and order. ', '請核對範例的欄位名稱、資料型別與順序。') + error.message, 'error');
     return;
   }
   displayReport();
 }
+function compareSample(key){
+  batchStarted=true;
+  fileBox.value='';
+  formatBox.value='json';
+  sourceBox.value=batchPolicies[key];
+  runBatch();
+}
+$('batchPolicies').addEventListener('click',()=>compareSample('sample'));
+$('batchIndependent').addEventListener('click',()=>compareSample('independent'));
+$('policyToBatch').addEventListener('click',()=>{
+  if(!batchStarted) compareSample('sample');
+  switchView('batch');
+  updateViewURL('batch');
+  $('batchPolicies').focus();
+});
 function loadSample() {
   fileBox.value = '';
   sourceBox.value = sampleLots[formatBox.value];
@@ -2100,8 +2326,9 @@ function switchView(view) {
   labView = view;
   const single = view === 'custom', asking = view === 'ask', batches = view === 'batch';
   for (const id of labViews) $(id).setAttribute('aria-pressed', String(id === view));
-  $('language').href = languageURL + (view === 'examples' ? '' : '#' + viewFragment(view));
+  $('language').href = languageURL + (versionList.value==='v2'?'?policy=v2':'') + (view === 'examples' ? '' : '#' + viewFragment(view));
   const reconcile=view==='broker', policies=view==='policy';
+  $('versionStrip').hidden=reconcile||policies;
   $('totals').hidden = asking || reconcile || policies;
   $('records').hidden = asking || batches || reconcile || policies;
   $('live').hidden = !single;
@@ -2134,14 +2361,21 @@ for (const id of labViews) $(id).addEventListener('click', () => {
 function openHash() {
   const fragment = location.hash.slice(1);
   if (!fragment) switchView('examples');
-  else if (fragment==='ask' || fragment==='ask-round-1') {
-    const number=fragment==='ask'?2:1;
+  else if (['ask','ask-round-1','ask-round-2'].includes(fragment)) {
+    const number=fragment==='ask'?3:Number(fragment.slice(-1));
     if (benchRound!==number) selectBenchmark(number);
     switchView('ask');
   }
   else if (labViews.includes(fragment)) switchView(fragment);
   else if (!$('examples').hasAttribute('aria-pressed')) switchView('examples');
 }
+versionList.addEventListener('change',()=>{
+  showWindow();
+  if(answer.dataset.status && answer.dataset.status!=='idle') askNow();
+  if(report) runBatch();
+  switchView(labView);
+  updateViewURL(labView);
+});
 window.addEventListener('hashchange', openHash);
 openHash();
 
@@ -2290,6 +2524,64 @@ openHash();
   for (const key of ['Fills','Cash']) $('brokerSave'+key).addEventListener('click',()=>
     saveLocal(brokerSample[key.toLowerCase()],'broker-'+key.toLowerCase()+'.csv','text/csv'));
   reset('good');
+})();
+
+// Saved examples only. Independent of the editable question and its matcher.
+;(() => {
+  const select = $('previewSelect');
+  const result = $('previewResult');
+  const reasons = {
+    short: t('too short', '太短'),
+    stopword: t('stopword', '停用詞'),
+    duplicate: t('duplicate', '重複詞')
+  };
+  const tips = {
+    short: t('費用 means “fees”. These two characters were dropped before lookup. Try the quoted version next.',
+      '「費用」只有兩個字，搜尋前就被略過了。下一例加上雙引號，看看有什麼不同。'),
+    quoted: t('Quotes kept the phrase. It occurs inside longer expressions here, with no whole-phrase match.',
+      '雙引號讓「費用」保留下來。這份資料裡它都出現在更長的詞組中，無法獨立命中。'),
+    full: t('The complete Chinese heading matches the card for unknown fees.',
+      '用完整的中文標題查詢，就能找到費用不完整的規則卡。'),
+    filtered: t('After lowercasing and filtering, this has the same search plan as unknown fees.',
+      '轉成小寫並略過停用詞和重複詞後，查詢計畫與 unknown fees 相同。'),
+    'or-short': t('OR changes the mode to any. Only the quoted phrase survives, and it still has no hits.',
+      'OR 改用任一詞符合的模式。只有加引號的詞留下，仍然查無結果。'),
+    any: t('OR asks for either phrase. Compare the next example with OR removed.',
+      'OR 讓任一片語命中就能找到卡片。切到下一例，看看移除 OR 後有什麼差別。'),
+    partial: t('No card contains both phrases. Search fell back to partial and returned the same cards as OR.',
+      '沒有卡片同時符合兩個片語。實際查詢改採部分命中，找到的卡片和使用 OR 時相同。')
+  };
+  const term = item => item.phrase ? '"' + item.text + '"' : item.text;
+  const list = items => items.join(' · ') || t('None', '無');
+  for (const row of previewData.cases) {
+    const option = make('option', row.query);
+    option.value = row.id;
+    select.append(option);
+  }
+  function display() {
+    const {id, query, preview, search, receipt} = previewData.cases.find(row => row.id === select.value);
+    result.replaceChildren(make('strong', query, 'mono'), make('p', tips[id], 'small'));
+    function line(label, value) {
+      const item = make('div');
+      item.append(make('b', label + '  ', 'small'), make('span', value));
+      result.append(item);
+    }
+    line(t('Kept', '保留'), list(preview.terms.map(term)));
+    line(t('Dropped', '略過'), list(preview.dropped.map(item => term(item) + ' (' + reasons[item.reason] + ')')));
+    line(t('Preview → match', '預覽模式 → 查詢結果'), preview.mode + ' → ' + search.match);
+    const names = search.hits.map(hit => t(catalog[hit.card].en, catalog[hit.card].zh));
+    line(t('Cards', '命中規則卡') + ' (' + names.length + ')', list(names));
+    $('previewRoots').textContent = [
+      'commit ' + previewData.source.commit,
+      'stateRoot ' + previewData.pin.stateRoot,
+      'plan.mode ' + receipt.mode,
+      'planRoot ' + receipt.planRoot,
+      'resultRoot ' + receipt.resultRoot,
+      'authorizationRoot ' + receipt.authorizationRoot
+    ].join('\n');
+  }
+  select.addEventListener('change', display);
+  display();
 })();
 
 </script>

@@ -1,0 +1,33 @@
+{
+  "columns": ["index","v1Rule","v1Cents","v2Rule","v2Cents"],
+  "rows": [
+    [1,"duplicate",null,"duplicate",null],
+    [2,"sequence",null,"sequence",null],
+    [3,"sequence",null,"sequence",null],
+    [4,"paper",214,"paper",214],
+    [5,"paper",-214,"paper",-214],
+    [6,"paper",0,"paper",0],
+    [7,"paper",1209,"sequence",null],
+    [8,"paper",-330,"sequence",null],
+    [9,"paper",11,"sequence",null],
+    [10,"sequence",null,"sequence",null],
+    [11,"fees",null,"fees",null],
+    [12,"fees",null,"fees",null],
+    [13,"missing",null,"missing",null],
+    [14,"quote",null,"sequence",null],
+    [15,"match",null,"match",null],
+    [16,"paper",77,"paper",77],
+    [17,"paper",-77,"paper",-77],
+    [18,"duplicate",null,"duplicate",null]
+  ],
+  "changes": [7,8,9,14],
+  "v1": {"total":18,"counted":8,"excluded":10,"subtotalCents":890,"byRule":{"duplicate":2,"sequence":3,"paper":8,"fees":2,"missing":1,"quote":1,"match":1}},
+  "v2": {"total":18,"counted":5,"excluded":13,"subtotalCents":0,"byRule":{"duplicate":2,"sequence":7,"paper":5,"fees":2,"missing":1,"match":1}},
+  "subsets": [
+    {"indices":[2,3,10,13],"changes":[],"v1":{"counted":0,"subtotalCents":null},"v2":{"counted":0,"subtotalCents":null}},
+    {"indices":[6],"changes":[],"v1":{"counted":1,"subtotalCents":0},"v2":{"counted":1,"subtotalCents":0}},
+    {"indices":[9],"changes":[1],"v1":{"counted":1,"subtotalCents":11},"v2":{"counted":0,"subtotalCents":null}},
+    {"indices":[14],"changes":[1],"v1":{"counted":0,"subtotalCents":null},"v2":{"counted":0,"subtotalCents":null}},
+    {"indices":[18,1],"changes":[],"v1":{"counted":0,"subtotalCents":null},"v2":{"counted":0,"subtotalCents":null}}
+  ]
+}

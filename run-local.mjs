@@ -163,15 +163,15 @@ async function main(){
         console.log('Replayed held-out comparison',result.receipts,'distinct lookups',result.scores);
         // Only the ten fixed keys reach Knolo. Never send a user's question
         // or expected answer. Check every routed question, including misses.
-        const {routeQuestion} = await import('./intent-next.mjs');
+        const {routeQuestion} = await import('./router.mjs');
         const cards = new Map();
         let recommendations = 0;
-        for (const name of ['blind-results','replication-results']) {
+        for (const name of ['blind-results','replication-results','round3-results']) {
           const rows = json(join(root,'benchmarks',name+'.json')).rows;
           assert.equal(rows.length,200);
           for (const row of rows) {
             const {query,rule,status} = routeQuestion(row.question);
-            if (name==='replication-results') {
+            if (name==='round3-results') {
               assert.deepEqual([rule,status],[row.rule,row.status],row.id);
             }
             if (!rule) {
@@ -184,7 +184,7 @@ async function main(){
           }
         }
         assert.equal(cards.size,10);
-        console.log('400 synthetic prompts,',recommendations,'suggestions bound to',cards.size,'verified search keys.');
+        console.log('600 synthetic prompts,',recommendations,'suggestions bound to',cards.size,'verified search keys.');
       },
       exportReceipt(id){
         const file=join(questionDir,id+'.json');

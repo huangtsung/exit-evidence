@@ -1,0 +1,147 @@
+[
+  {
+    "lot": "WD-01",
+    "mode": "paper",
+    "note": "Synth linked-ticket",
+    "buy": {"lotId":"WD-01","asset":"FJORD","qty":8,"currency":"USD","ticket":"B-WD-01","at":35000,"kind":"fill","side":"buy","amount":2340,"fee":17},
+    "exit": {"lotId":"WD-01","asset":"FJORD","qty":8,"currency":"USD","ticket":"S-JOINT","kind":"fill","side":"sell","amount":2753,"fee":14,"at":38333,"route":"primary"}
+  },
+  {
+    "lot": "WD-02",
+    "mode": "paper",
+    "note": "Synth anticipation",
+    "buy": {"lotId":"WD-02","asset":"NECTAR","qty":12,"currency":"USD","ticket":"B-WD-02","at":46000,"kind":"fill","side":"buy","amount":8890,"fee":34},
+    "primary": {"lotId":"WD-02","asset":"NECTAR","qty":12,"currency":"USD","ticket":"P-WD-02","at":46350,"result":"no-route"},
+    "exit": {"lotId":"WD-02","asset":"NECTAR","qty":12,"currency":"USD","ticket":"Q-WD-02","at":46537,"kind":"quote","side":"sell","route":"fallback","requested":46347,"amount":11390,"fee":null},
+    "fill": {"lotId":"WD-02","asset":"NECTAR","qty":12,"currency":"USD","ticket":"S-WD-02","kind":"fill","side":"sell","amount":8980,"fee":11,"at":46848,"quoteId":"Q-WD-02","route":"fallback"}
+  },
+  {
+    "lot": "WD-03",
+    "mode": "paper",
+    "note": "Synth same-instant",
+    "buy": {"lotId":"WD-03","asset":"CYPRESS","qty":20,"currency":"USD","ticket":"B-WD-03","at":57000,"kind":"fill","side":"buy","amount":9920,"fee":3},
+    "primary": {"lotId":"WD-03","asset":"CYPRESS","qty":20,"currency":"USD","ticket":"P-WD-03","at":57350,"result":"no-route"},
+    "exit": {"lotId":"WD-03","asset":"CYPRESS","qty":20,"currency":"USD","ticket":"Q-WD-03","at":57540,"kind":"quote","side":"sell","route":"fallback","requested":57350,"amount":12420,"fee":null},
+    "fill": {"lotId":"WD-03","asset":"CYPRESS","qty":20,"currency":"USD","ticket":"S-WD-03","kind":"fill","side":"sell","amount":9741,"fee":17,"at":57851,"quoteId":"Q-WD-03","route":"fallback"}
+  },
+  {
+    "lot": "WD-04",
+    "mode": "paper",
+    "note": "Synth one-tick",
+    "buy": {"lotId":"WD-04","asset":"NECTAR","qty":5,"currency":"USD","ticket":"B-WD-04","at":68000,"kind":"fill","side":"buy","amount":4800,"fee":14},
+    "primary": {"lotId":"WD-04","asset":"NECTAR","qty":5,"currency":"USD","ticket":"P-WD-04","at":68350,"result":"no-route"},
+    "exit": {"lotId":"WD-04","asset":"NECTAR","qty":5,"currency":"USD","ticket":"Q-WD-04","at":68541,"kind":"quote","side":"sell","route":"fallback","requested":68351,"amount":7300,"fee":null},
+    "fill": {"lotId":"WD-04","asset":"NECTAR","qty":5,"currency":"USD","ticket":"S-WD-04","kind":"fill","side":"sell","amount":5030,"fee":2,"at":68852,"quoteId":"Q-WD-04","route":"fallback"}
+  },
+  {
+    "lot": "WD-05",
+    "mode": "paper",
+    "note": "Synth waived-entry",
+    "buy": {"lotId":"WD-05","asset":"CYPRESS","qty":2,"currency":"USD","ticket":"B-WD-05","at":79000,"kind":"fill","side":"buy","amount":7475,"fee":0},
+    "primary": {"lotId":"WD-05","asset":"CYPRESS","qty":2,"currency":"USD","ticket":"P-WD-05","at":79350,"result":"no-route"},
+    "exit": {"lotId":"WD-05","asset":"CYPRESS","qty":2,"currency":"USD","ticket":"Q-WD-05","at":80539,"kind":"quote","side":"sell","route":"fallback","requested":80349,"amount":9975,"fee":null},
+    "fill": {"lotId":"WD-05","asset":"CYPRESS","qty":2,"currency":"USD","ticket":"S-WD-05","kind":"fill","side":"sell","amount":7281,"fee":20,"at":80850,"quoteId":"Q-WD-05","route":"fallback"}
+  },
+  {
+    "lot": "WD-06",
+    "mode": "paper",
+    "note": "Synth flat",
+    "buy": {"lotId":"WD-06","asset":"FJORD","qty":10,"currency":"USD","ticket":"B-WD-06","at":90000,"kind":"fill","side":"buy","amount":15660,"fee":13},
+    "primary": {"lotId":"WD-06","asset":"FJORD","qty":10,"currency":"USD","ticket":"P-WD-06","at":90350,"result":"no-route"},
+    "exit": {"lotId":"WD-06","asset":"FJORD","qty":10,"currency":"USD","ticket":"Q-WD-06","at":91540,"kind":"quote","side":"sell","route":"fallback","requested":91350,"amount":18160,"fee":null},
+    "fill": {"lotId":"WD-06","asset":"FJORD","qty":10,"currency":"USD","ticket":"S-WD-06","kind":"fill","side":"sell","amount":15680,"fee":7,"at":91851,"quoteId":"Q-WD-06","route":"fallback"}
+  },
+  {
+    "lot": "WD-07",
+    "mode": "paper",
+    "note": "Synth spread",
+    "buy": {"lotId":"WD-07","asset":"NECTAR","qty":11,"currency":"USD","ticket":"B-WD-07","at":101000,"kind":"fill","side":"buy","amount":6050,"fee":31},
+    "primary": {"lotId":"WD-07","asset":"NECTAR","qty":11,"currency":"USD","ticket":"P-WD-07","at":101350,"result":"no-route"},
+    "exit": {"lotId":"WD-07","asset":"NECTAR","qty":11,"currency":"USD","ticket":"Q-WD-07","at":102541,"kind":"quote","side":"sell","route":"fallback","requested":102351,"amount":8550,"fee":null},
+    "fill": {"lotId":"WD-07","asset":"NECTAR","qty":11,"currency":"USD","ticket":"S-WD-07","kind":"fill","side":"sell","amount":7300,"fee":10,"at":102852,"quoteId":"Q-WD-07","route":"fallback"}
+  },
+  {
+    "lot": "WD-08",
+    "mode": "paper",
+    "note": "Synth loss",
+    "buy": {"lotId":"WD-08","asset":"FJORD","qty":3,"currency":"USD","ticket":"B-WD-08","at":112000,"kind":"fill","side":"buy","amount":3790,"fee":5},
+    "primary": {"lotId":"WD-08","asset":"FJORD","qty":3,"currency":"USD","ticket":"P-WD-08","at":112350,"result":"no-route"},
+    "exit": {"lotId":"WD-08","asset":"FJORD","qty":3,"currency":"USD","ticket":"Q-WD-08","at":114040,"kind":"quote","side":"sell","route":"fallback","requested":113850,"amount":6290,"fee":null},
+    "fill": {"lotId":"WD-08","asset":"FJORD","qty":3,"currency":"USD","ticket":"S-WD-08","kind":"fill","side":"sell","amount":3477,"fee":12,"at":114351,"quoteId":"Q-WD-08","route":"fallback"}
+  },
+  {
+    "lot": "WD-09",
+    "mode": "paper",
+    "note": "Synth waived-both",
+    "buy": {"lotId":"WD-09","asset":"CYPRESS","qty":15,"currency":"USD","ticket":"B-WD-09","at":123000,"kind":"fill","side":"buy","amount":12250,"fee":0},
+    "primary": {"lotId":"WD-09","asset":"CYPRESS","qty":15,"currency":"USD","ticket":"P-WD-09","at":123350,"result":"no-route"},
+    "exit": {"lotId":"WD-09","asset":"CYPRESS","qty":15,"currency":"USD","ticket":"Q-WD-09","at":125540,"kind":"quote","side":"sell","route":"fallback","requested":125350,"amount":14750,"fee":null},
+    "fill": {"lotId":"WD-09","asset":"CYPRESS","qty":15,"currency":"USD","ticket":"S-WD-09","kind":"fill","side":"sell","amount":12261,"fee":0,"at":125851,"quoteId":"Q-WD-09","route":"fallback"}
+  },
+  {
+    "lot": "WD-10",
+    "mode": "paper",
+    "note": "Synth late",
+    "buy": {"lotId":"WD-10","asset":"FJORD","qty":22,"currency":"USD","ticket":"B-WD-10","at":134000,"kind":"fill","side":"buy","amount":25101,"fee":43},
+    "primary": {"lotId":"WD-10","asset":"FJORD","qty":22,"currency":"USD","ticket":"P-WD-10","at":134350,"result":"no-route"},
+    "exit": {"lotId":"WD-10","asset":"FJORD","qty":22,"currency":"USD","ticket":"Q-WD-10","at":136541,"kind":"quote","side":"sell","route":"fallback","requested":136351,"amount":27601,"fee":null},
+    "fill": {"lotId":"WD-10","asset":"FJORD","qty":22,"currency":"USD","ticket":"S-WD-10","kind":"fill","side":"sell","amount":32567,"fee":18,"at":136852,"quoteId":"Q-WD-10","route":"fallback"}
+  },
+  {
+    "lot": "WD-11",
+    "mode": "paper",
+    "note": "Synth unpriced-entry-fee",
+    "buy": {"lotId":"WD-11","asset":"CYPRESS","qty":3,"currency":"USD","ticket":"B-WD-11","at":145000,"kind":"fill","side":"buy","amount":3191,"fee":null},
+    "exit": {"lotId":"WD-11","asset":"CYPRESS","qty":3,"currency":"USD","ticket":"S-WD-11","kind":"fill","side":"sell","amount":3902,"fee":8,"at":148333,"route":"primary"}
+  },
+  {
+    "lot": "WD-12",
+    "mode": "paper",
+    "note": "Synth unpriced-exit-fee",
+    "buy": {"lotId":"WD-12","asset":"FJORD","qty":16,"currency":"USD","ticket":"B-WD-12","at":156000,"kind":"fill","side":"buy","amount":9778,"fee":6},
+    "exit": {"lotId":"WD-12","asset":"FJORD","qty":16,"currency":"USD","ticket":"S-WD-12","kind":"fill","side":"sell","amount":10854,"fee":null,"at":159333,"route":"primary"}
+  },
+  {
+    "lot": "WD-13",
+    "mode": "paper",
+    "note": "Synth missing-sale",
+    "buy": {"lotId":"WD-13","asset":"NECTAR","qty":4,"currency":"USD","ticket":"B-WD-13","at":167000,"kind":"fill","side":"buy","amount":2891,"fee":4},
+    "exit": null
+  },
+  {
+    "lot": "WD-14",
+    "mode": "paper",
+    "note": "Synth indicative-only",
+    "buy": {"lotId":"WD-14","asset":"CYPRESS","qty":10,"currency":"USD","ticket":"B-WD-14","at":178000,"kind":"fill","side":"buy","amount":7735,"fee":56},
+    "primary": {"lotId":"WD-14","asset":"CYPRESS","qty":10,"currency":"USD","ticket":"P-WD-14","at":178350,"result":"no-route"},
+    "exit": {"lotId":"WD-14","asset":"CYPRESS","qty":10,"currency":"USD","ticket":"Q-WD-14","at":179916,"kind":"quote","side":"sell","route":"fallback","requested":179726,"amount":10235,"fee":null}
+  },
+  {
+    "lot": "WD-15",
+    "mode": "paper",
+    "note": "Synth short-delivery",
+    "buy": {"lotId":"WD-15","asset":"NECTAR","qty":7,"currency":"USD","ticket":"B-WD-15","at":189000,"kind":"fill","side":"buy","amount":7333,"fee":12},
+    "exit": {"lotId":"WD-15","asset":"NECTAR","qty":6,"currency":"USD","ticket":"S-WD-15","kind":"fill","side":"sell","amount":7459,"fee":19,"at":192333,"route":"primary"}
+  },
+  {
+    "lot": "WD-16",
+    "mode": "paper",
+    "note": "Synth direct-credit",
+    "buy": {"lotId":"WD-16","asset":"CYPRESS","qty":1,"currency":"USD","ticket":"B-WD-16","at":200000,"kind":"fill","side":"buy","amount":903,"fee":12},
+    "exit": {"lotId":"WD-16","asset":"CYPRESS","qty":1,"currency":"USD","ticket":"S-WD-16","kind":"fill","side":"sell","amount":999,"fee":7,"at":203333,"route":"primary"}
+  },
+  {
+    "lot": "WD-17",
+    "mode": "paper",
+    "note": "Synth direct-debit",
+    "buy": {"lotId":"WD-17","asset":"NECTAR","qty":6,"currency":"USD","ticket":"B-WD-17","at":211000,"kind":"fill","side":"buy","amount":5350,"fee":7},
+    "exit": {"lotId":"WD-17","asset":"NECTAR","qty":6,"currency":"USD","ticket":"S-WD-17","kind":"fill","side":"sell","amount":5290,"fee":10,"at":214333,"route":"primary"}
+  },
+  {
+    "lot": "WD-18",
+    "mode": "paper",
+    "note": "Synth linked-ticket-again",
+    "buy": {"lotId":"WD-18","asset":"FJORD","qty":8,"currency":"USD","ticket":"B-WD-18","at":222000,"kind":"fill","side":"buy","amount":2100,"fee":19},
+    "exit": {"lotId":"WD-18","asset":"FJORD","qty":8,"currency":"USD","ticket":"S-JOINT","kind":"fill","side":"sell","amount":2753,"fee":14,"at":225333,"route":"primary"}
+  }
+]

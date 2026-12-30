@@ -114,6 +114,16 @@ async function test(run) {
     assert.deepEqual([audit.total,audit.counted,audit.excluded,audit.subtotalCents],[8,3,5,-150]);
     assert.deepEqual(audit.rows.slice(2,4).map(row => row.paperCents),[0,null]);
     const {status,delayMs,v1,v2} = await call('exit_compare_policy',{});
+    const own=read('samples/policy-batch.json');
+    const timingHit=await call('exit_find_rule',{question:'第二版規則，主路徑失敗後等 1500 毫秒再送備援請求，可以嗎？'});
+    const changed=await call('exit_compare_policy',{input:own});
+    const selected=await call('exit_audit_batch',{input:own,format:'json',version:'v2'});
+    assert.deepEqual([timingHit.timing.delayMs,timingHit.timing.checks[0].withinWindow],[1500,false]);
+    assert.equal(timingHit.citations[0].receiptId,v2.receiptId);
+    assert.deepEqual(changed.changes.map(c=>c.index),[1,3]);
+    assert.equal(changed.policies.v2.receiptId,v2.receiptId);
+    assert.equal(selected.policy.receiptId,v2.receiptId);
+    assert.deepEqual([changed.v1.subtotalCents,changed.v2.subtotalCents,selected.subtotalCents],[750,0,0]);
     const expected = JSON.parse(read('policy/snapshot.json'));
     assert.equal(status,'verified');
     assert.equal(delayMs,1500);
@@ -121,7 +131,7 @@ async function test(run) {
     assert.deepEqual(v2,{...expected.v2,rule:'sequence',paperCents:null,delta:1500});
     result = {hostVersion,nodeVersion:process.version,serverVersion:item.serverInfo.version,called,
       rule:hit.rule,receiptId:proof.receiptId,counted:audit.counted,total:audit.total,subtotalCents:audit.subtotalCents,
-      delayMs,policyCents:{v1:v1.paperCents,v2:v2.paperCents}};
+      changedRows:changed.changes.map(c=>c.index),selectedSubtotal:selected.subtotalCents,delayMs,policyCents:{v1:v1.paperCents,v2:v2.paperCents}};
     const end = await request('thread/unsubscribe',{threadId});
     assert.equal(end.status,'unsubscribed');
     stage = 'closing app-server';

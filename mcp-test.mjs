@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
+import { cpSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -119,6 +119,11 @@ async function checkServer() {
       const { citations, status } = await call(check, { rule: entry.rule });
       assert.equal(status, 'verified');
       assert.equal(citations.length, 1);
+      if(entry.rule==='sequence'){
+        assert.equal(citations[0].version,'v1');
+        assert.equal(citations[0].fallbackWindowMs,2000);
+        continue;
+      }
       const { card, source, ...proof } = citations[0];
       assert.equal(source, 'corpus/' + entry.rule + '.md');
       assert.equal(card, read(source).replace(/\r\n/g, '\n').trim());
@@ -140,6 +145,33 @@ async function checkServer() {
       assert.equal(r.rule, null);
       assert.deepEqual(r.citations, []);
     }
+    const sample=read('samples/policy-batch.json');
+    const changed=await call('exit_compare_policy',{input:sample});
+    assert.deepEqual(changed.changes.map(r=>r.index),[1,3]);
+    assert.deepEqual([changed.v1.subtotalCents,changed.v2.subtotalCents],[750,0]);
+    assert(!JSON.stringify(changed).includes('F01'));
+    const v2Question='For policy v2, is a fallback request 1500 ms after rejection on time?';
+    for(const version of ['v2','v1','v2']){
+      const lookup=await call(check,{rule:'sequence',version});
+      const audited=await call(batch,{format:'json',input:sample,version});
+      const q=await call(find,{question:v2Question.replace('v2',version)});
+      const id=policies[version].receiptId;
+      assert.equal(lookup.citations[0].receiptId,id);
+      assert.equal(audited.policy.receiptId,id);
+      assert.equal(changed.policies[version].receiptId,id);
+      assert.equal(q.citations[0].receiptId,id);
+      assert.equal(q.timing.checks[0].withinWindow,version==='v1');
+      assert.equal(audited.subtotalCents,version==='v1'?750:0);
+      assert(!('subtotalCents' in q));
+    }
+    for (const question of [v2Question.replace('v2','v3'),'第三版 主路徑失敗後等1500毫秒再送備援請求可以嗎？']) {
+      const r=await call(find,{question});
+      assert.equal(r.status,'clarify'); assert.deepEqual(r.citations,[]);
+    }
+    assert.equal((await call(find,{question:v2Question,version:'v1'})).status,'clarify');
+    await call(batch,{format:'json',input:sample,version:'v3'},true);
+    await call('exit_compare_policy',{input:'not a json array'},true);
+    await call('exit_compare_policy',{input:sample,offset:2},true);
     const base = await call(batch, { format: 'csv', input: csv });
     lots[0].note = marker;
     assert.deepEqual(await call(batch, json(lots)), base);
@@ -176,7 +208,7 @@ async function checkServer() {
   const scratch = join(root, '.scratch');
   mkdirSync(scratch, { recursive: true });
   const copy = mkdtempSync(join(scratch, 'mcp-crossed-'));
-  for (const name of ['mcp-server.mjs', 'policy-core.mjs', 'cases.mjs', 'catalog.mjs', 'intent-next.mjs', 'batch.mjs', 'rules.mjs', 'bind.mjs']) {
+  for (const name of ['mcp-server.mjs', 'policy-core.mjs', 'cases.mjs', 'catalog.mjs', 'router.mjs','policy-context.mjs','policy-batch.mjs', 'batch.mjs', 'rules.mjs', 'bind.mjs']) {
     copyFileSync(join(root, name), join(copy, name));
   }
   for (const dir of ['corpus', 'evidence']) {
@@ -188,9 +220,16 @@ async function checkServer() {
   }
   await session(copy, async call => {
     await call('exit_compare_policy', {}, true); // no pinned policy, no totals
+    await call('exit_compare_policy', {input:read('samples/policy-batch.json')}, true);
+    await call(check,{rule:'sequence',version:'v2'},true);
+    await call(find,{question:'fallback deadline'},true);
     assert.equal((await call(check, { rule: 'paper' })).status, 'verified');
     await call(check, { rule: 'fees' }, true);
     await call(find, { question: 'The sale fee is missing. Can I assume zero?' }, true);
+    await call(batch, json([lots[2]]), true);
+    cpSync(join(root,'policy'),join(copy,'policy'),{recursive:true});
+    assert.equal((await call(batch,json([lots[2]]))).subtotalCents,0);
+    assert.equal((await call(check,{rule:'sequence',version:'v2'})).status,'verified');
     await call(batch, json(lots), true);
     await call(batch, json(offPage), true);
   });

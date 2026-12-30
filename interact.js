@@ -8,6 +8,18 @@ const note = (record, index) => en ? notes[index] : record.note;
 const time = ms => (ms / 1000).toFixed(3) + ' s';
 let active = 0, step = 0, custom = false;
 const languageURL = $('language').getAttribute('href');
+const versionList=$('activeVersion');
+const activePolicy=()=>policyData[versionList.value];
+for(const option of versionList.options) {
+  const rule=policyData[option.value];
+  option.textContent=rule.version+' · '+rule.fallbackWindowMs.toLocaleString('en-US')+' ms';
+}
+if(new URLSearchParams(location.search).get('policy')==='v2') versionList.value='v2';
+function showWindow() {
+  $('window').textContent=activePolicy().version+' · 1–'+activePolicy().fallbackWindowMs.toLocaleString('en-US')+
+    t(' ms after rejection. Try a negative value for an early request.',' 毫秒內有效。輸入負值試試提前請求。');
+}
+showWindow();
 
 function scenario(e) {
   const names = [t('① Early quote', '① 提早報價'), t('② Timely quote', '② 準時報價'), t('③ Paper fill', '③ 模擬成交')];
@@ -29,7 +41,7 @@ function timeline(e) {
   const ticks = [
     [b.at, t('Bought ' + b.qty + ' units for ', '模擬買入 ' + b.qty + ' 單位，共 ') + val(b.amount)],
     [p.at, t('Primary route rejected', '主路徑回報無可用路徑')],
-    [q.requested, offset(delta), delta <= 0 || delta > 2000 ? 'warn' : ''],
+    [q.requested, offset(delta), delta <= 0 || delta > activePolicy().fallbackWindowMs ? 'warn' : ''],
     [q.at, t('Indicative quote received · ', '收到參考報價 · ') + val(q.amount)]
   ];
   if (f) ticks.push([f.at, t('Sell fill for ' + f.qty + ' units · ', '模擬賣出 ' + f.qty + ' 單位 · ') + val(f.amount),
@@ -57,12 +69,12 @@ function explain(row, e) {
   const card = catalog[row.rule];
   const result = { title: card.zh, why: card.why, fix: card.fix };
   if (row.rule === 'sequence') {
-    result.fix = t('Request a quote 1–2,000 ms after rejection. A quote alone cannot close the lot.',
-      '請在主路徑失敗後 1 至 2,000 毫秒內請求報價，並另行核對賣出成交。');
-    if (row.delta > 2000) {
+    result.fix = activePolicy().version+' · 1–'+activePolicy().fallbackWindowMs.toLocaleString('en-US')+
+      t(' ms after rejection. Check the fill separately.',' 毫秒內請求報價，並另行核對賣出成交。');
+    if (row.delta > activePolicy().fallbackWindowMs) {
       result.title = t('Request timed out', '請求逾時');
-      result.why = t('The request was too late. It arrived ' + row.delta + ' ms after rejection, ' + (row.delta - 2000) + ' ms beyond the limit.',
-        '備選請求太晚，在主路徑失敗後 ' + row.delta + ' 毫秒才發出，超過時限 ' + (row.delta - 2000) + ' 毫秒。');
+      result.why = t('The request was too late. It arrived ' + row.delta + ' ms after rejection, ' + (row.delta - activePolicy().fallbackWindowMs) + ' ms beyond the limit.',
+        '備選請求太晚，在主路徑失敗後 ' + row.delta + ' 毫秒才發出，超過時限 ' + (row.delta - activePolicy().fallbackWindowMs) + ' 毫秒。');
     } else if (row.delta === 0) {
       result.title = t('Simultaneous request', '同時請求');
       result.why = t('Both events occurred at the same time. The request must come later.', '兩個事件同時發生，無法確認先後次序。');
@@ -97,7 +109,8 @@ function evidence(e, row) {
   const card = catalog[row.rule];
   // All labels and rule identifiers here are embedded constants. Raw data uses textContent below.
   return '<details><summary>' + t('Rule card · ', '查看規則卡 · ') + card.en + '</summary>' +
-    '<p>' + t('Reference example', '規則範例') + '</p><p>' + card.example + '</p><p class="small mono">corpus/' + row.rule + '.md</p></details>' +
+    (row.rule==='sequence' ? '<p>'+activePolicy().clause+'</p><p class="small mono">policy/'+activePolicy().version+'/window.md</p></details>' :
+    '<p>' + t('Reference example', '規則範例') + '</p><p>' + card.example + '</p><p class="small mono">corpus/' + row.rule + '.md</p></details>') +
     '<details><summary>' + t('Inspect this record · amounts in cents', '展開交易明細 · 金額以美分表示') + '</summary><pre id="json"></pre></details>' +
     '<details><summary>' + t('Inspect the Knolo lookup receipt', '查看 Knolo 檢索收據') + '</summary><p>' +
     t('This saved reference covers the rule lookup only. The page does not replay the receipt or verify the transaction.',
@@ -115,7 +128,7 @@ function display(e, row) {
   const content = custom ? verdict(e, row) + timeline(e) : (active === 0 ? scenario(e) : table(e)) + verdict(e, row);
   $('detail').innerHTML = marker + '<h2>' + title + '</h2>' + content + evidence(e, row);
   $('json').textContent = JSON.stringify(e, null, 2);
-  $('receipt').textContent = JSON.stringify(proof.find(p => p.rule === row.rule), null, 2);
+  $('receipt').textContent = JSON.stringify(row.rule==='sequence'?activePolicy():{rule:proof.find(p => p.rule === row.rule),timing:e.exit?.route==='fallback'?activePolicy():undefined}, null, 2);
   $('mobileResult').textContent = explain(row, e).title + ' · ' + val(row.paperCents);
 }
 
@@ -130,7 +143,7 @@ function totals(result) {
 }
 
 function renderExamples() {
-  const lots = variants(step), result = audit(lots);
+  const lots = variants(step), result = audit(lots,activePolicy());
   totals(result);
   const filter = $('filter').value;
   const indexes = result.rows.map((_, i) => i).filter(i => filter === 'all' ||
@@ -206,7 +219,7 @@ function renderCustom() {
     return;
   }
   $('problem').textContent = '';
-  const result = audit([lot]);
+  const result = audit([lot],activePolicy());
   totals(result);
   display(lot, result.rows[0]);
 }

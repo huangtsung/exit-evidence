@@ -1,0 +1,249 @@
+{
+  "source": {
+    "pr": 5016,
+    "commit": "647154adfaca6a0f8534cd1d9baec78fec152252",
+    "toolsVersion": "0.2.5",
+    "coreVersion": "6.2.8",
+    "parserSourceSha256": "8067bebaef38c92e3c5cb12dc6135a486c542bf6d469ca067e38f24f0d537fcd"
+  },
+  "pin": {
+    "sha256": "bd578400ff4c93f1fe25b453bd772e14df10b83db1dbe4ca46ab35bf9b0698bf",
+    "stateRoot": "sha256-c395c52f18e211bbf36ee8507d92781ab68e521283aec31d7d77ecfa42638405"
+  },
+  "limit": 3,
+  "cases": [
+    {
+      "id": "short",
+      "query": "費用",
+      "preview": {
+        "mode": "all",
+        "terms": [],
+        "dropped": [
+          {
+            "text": "費用",
+            "phrase": false,
+            "reason": "short"
+          }
+        ]
+      },
+      "search": {
+        "match": "none",
+        "hits": []
+      },
+      "receipt": {
+        "mode": "all",
+        "planRoot": "sha256-051bc3ccb18e2c2289217c35074fcb57d218204daefba09a50fbebc01abd6575",
+        "resultRoot": "sha256-454ea75ba73a4cee8c16ed11486816151dfb4107d80fcb55565c59b0b3ccad65",
+        "authorizationRoot": "sha256-359ff191957607b8ed202ea5ec3366d604f27007cdf9bf8f026a77fcf268e7a6",
+        "verified": true
+      }
+    },
+    {
+      "id": "quoted",
+      "query": "\"費用\"",
+      "preview": {
+        "mode": "all",
+        "terms": [
+          {
+            "text": "費用",
+            "phrase": true
+          }
+        ],
+        "dropped": []
+      },
+      "search": {
+        "match": "none",
+        "hits": []
+      },
+      "receipt": {
+        "mode": "all",
+        "planRoot": "sha256-809b361c0c214a97aa343dcbbd7f2aa90f198d42610df02053440b38996c68c2",
+        "resultRoot": "sha256-cc71f172fe18537bf61594549d77693e94c398eb6a31c58e4994279467cf54a0",
+        "authorizationRoot": "sha256-1281903017e71a7cdb5114bf863850f82e0db195b4fd5957e5d3183c6afa823c",
+        "verified": true
+      }
+    },
+    {
+      "id": "full",
+      "query": "\"費用不完整\"",
+      "preview": {
+        "mode": "all",
+        "terms": [
+          {
+            "text": "費用不完整",
+            "phrase": true
+          }
+        ],
+        "dropped": []
+      },
+      "search": {
+        "match": "all",
+        "hits": [
+          {
+            "card": "fees",
+            "objectId": "sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"
+          }
+        ]
+      },
+      "receipt": {
+        "mode": "all",
+        "planRoot": "sha256-063501214281cef7329d0594fa2922edb792d95911272e2e2704abf7d9a8c132",
+        "resultRoot": "sha256-5fdd499a31c4bdeb02e9c6b20be4d83073d5e8d4d620bb3c71b1ef36de6bb1ee",
+        "authorizationRoot": "sha256-1742d60d45ca7da340adfa4975d9b12613a4999365424272549a4ae20d1bd335",
+        "verified": true
+      }
+    },
+    {
+      "id": "filtered",
+      "query": "the UNKNOWN fees FEES?",
+      "preview": {
+        "mode": "all",
+        "terms": [
+          {
+            "text": "unknown",
+            "phrase": false
+          },
+          {
+            "text": "fees",
+            "phrase": false
+          }
+        ],
+        "dropped": [
+          {
+            "text": "the",
+            "phrase": false,
+            "reason": "stopword"
+          },
+          {
+            "text": "fees",
+            "phrase": false,
+            "reason": "duplicate"
+          }
+        ]
+      },
+      "search": {
+        "match": "all",
+        "hits": [
+          {
+            "card": "fees",
+            "objectId": "sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"
+          }
+        ]
+      },
+      "receipt": {
+        "mode": "all",
+        "planRoot": "sha256-3dc435a28d405862a3f953e55e32c9c62fa80c88ffbed6c3b66578cecb83399c",
+        "resultRoot": "sha256-98e287531a741ab33559c451759b8befb3562bf881da929e8d1cb577a0454eca",
+        "authorizationRoot": "sha256-1772caf2d0692df39ce795e7ec7c9e5a4934c01715f0a62ea344e5985b97f09b",
+        "verified": true
+      }
+    },
+    {
+      "id": "or-short",
+      "query": "費用 OR \"費用\"",
+      "preview": {
+        "mode": "any",
+        "terms": [
+          {
+            "text": "費用",
+            "phrase": true
+          }
+        ],
+        "dropped": [
+          {
+            "text": "費用",
+            "phrase": false,
+            "reason": "short"
+          }
+        ]
+      },
+      "search": {
+        "match": "none",
+        "hits": []
+      },
+      "receipt": {
+        "mode": "any",
+        "planRoot": "sha256-ee8f13d64957514625ca6618684500d4a5ba51ca63a03d271e6d5f4f95515f0f",
+        "resultRoot": "sha256-b1b9bdf2cdcec6ef295c0ab5fb2e123476961de3a699b0384eacf14cf95869e5",
+        "authorizationRoot": "sha256-7940c1929cde908c10d76204d5e67419db614da77c3feab21eeaeffb99a77cef",
+        "verified": true
+      }
+    },
+    {
+      "id": "any",
+      "query": "\"費用不完整\" OR \"duplicate ticket\"",
+      "preview": {
+        "mode": "any",
+        "terms": [
+          {
+            "text": "費用不完整",
+            "phrase": true
+          },
+          {
+            "text": "duplicate ticket",
+            "phrase": true
+          }
+        ],
+        "dropped": []
+      },
+      "search": {
+        "match": "any",
+        "hits": [
+          {
+            "card": "duplicate",
+            "objectId": "sha256-2c8fcca11b8d2027af250d1185f22f9cd4fa491c66d4c3730c25ba9b9f60c49f"
+          },
+          {
+            "card": "fees",
+            "objectId": "sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"
+          }
+        ]
+      },
+      "receipt": {
+        "mode": "any",
+        "planRoot": "sha256-09200e03778be25a0a4a7db1c15070cc9698950bfe23e25eae7f153a911c3acb",
+        "resultRoot": "sha256-e53c8d9d58f2d8ec0045e485f4afd65ab2d1b962f462d29d41df86f83b861d85",
+        "authorizationRoot": "sha256-85d360cc8d11928c039857e36cfeb94b0cf20446fd7ee320d1dad5ab4176ef98",
+        "verified": true
+      }
+    },
+    {
+      "id": "partial",
+      "query": "\"費用不完整\" \"duplicate ticket\"",
+      "preview": {
+        "mode": "all",
+        "terms": [
+          {
+            "text": "費用不完整",
+            "phrase": true
+          },
+          {
+            "text": "duplicate ticket",
+            "phrase": true
+          }
+        ],
+        "dropped": []
+      },
+      "search": {
+        "match": "partial",
+        "hits": [
+          {
+            "card": "duplicate",
+            "objectId": "sha256-2c8fcca11b8d2027af250d1185f22f9cd4fa491c66d4c3730c25ba9b9f60c49f"
+          },
+          {
+            "card": "fees",
+            "objectId": "sha256-ca25b0f1e1e3b432b66e17a4b7a4c5ba77bcbdb7e740d407878845156216436b"
+          }
+        ]
+      },
+      "receipt": {
+        "mode": "partial",
+        "planRoot": "sha256-ae236343e22bc2c7425f4485070475a92cb33ef7763b0e76f39387e797684d1c",
+        "resultRoot": "sha256-79352bd440846521d0919a8d6f14b738dd099a82948254d387fe5d3689ad7795",
+        "authorizationRoot": "sha256-dea82327b1a04773bb4f11291260ea6c9fc74f30a0979860c7a2dca1ff672052",
+        "verified": true
+      }
+    }
+  ]
+}

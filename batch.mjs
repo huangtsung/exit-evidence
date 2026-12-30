@@ -106,14 +106,16 @@ function batchCSV(text) {
   });
 }
 
-export function auditBatch(input, format = 'json') {
+// Pure evaluation only. A versioned caller verifies the policy before use.
+// With no override, retain the shared exercise default from rules.mjs.
+export function auditBatch(input, format = 'json', policy = undefined) {
   batchCheck(typeof input === 'string', 'Supply a CSV or JSON string.');
   batchCheck(format === 'json' || format === 'csv', 'Use json or csv.');
   batchCheck(input.length <= batchMaxBytes && new TextEncoder().encode(input).length <= batchMaxBytes,
     'Input exceeds 2 MiB.');
   const text = input.replace(/^\uFEFF/, '');
   const records = format === 'csv' ? batchCSV(text) : batchJSON(text);
-  const result = audit(records);
+  const result = audit(records, policy);
   const byRule = {};
   const rows = result.rows.map(({rule, paperCents}, i) => {
     const lot = records[i].lot;

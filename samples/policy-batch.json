@@ -1,0 +1,150 @@
+[
+  {
+    "lot": "F01",
+    "mode": "paper",
+    "note": "Fill, +1500 ms",
+    "buy": {
+      "lotId": "F01",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "B-F01",
+      "kind": "fill",
+      "side": "buy",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "primary": {
+      "lotId": "F01",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "P-F01",
+      "result": "no-route",
+      "at": 6100
+    },
+    "exit": {
+      "lotId": "F01",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "Q-F01",
+      "kind": "quote",
+      "side": "sell",
+      "route": "fallback",
+      "requested": 7600,
+      "at": 7700,
+      "amount": 3000,
+      "fee": null
+    },
+    "fill": {
+      "lotId": "F01",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "S-F01",
+      "quoteId": "Q-F01",
+      "kind": "fill",
+      "side": "sell",
+      "route": "fallback",
+      "at": 7800,
+      "amount": 2800,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "F02",
+    "mode": "paper",
+    "note": "Break-even fill, +1000 ms",
+    "buy": {
+      "lotId": "F02",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "B-F02",
+      "kind": "fill",
+      "side": "buy",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "primary": {
+      "lotId": "F02",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "P-F02",
+      "result": "no-route",
+      "at": 6100
+    },
+    "exit": {
+      "lotId": "F02",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "Q-F02",
+      "kind": "quote",
+      "side": "sell",
+      "route": "fallback",
+      "requested": 7100,
+      "at": 7200,
+      "amount": 3000,
+      "fee": null
+    },
+    "fill": {
+      "lotId": "F02",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "S-F02",
+      "quoteId": "Q-F02",
+      "kind": "fill",
+      "side": "sell",
+      "route": "fallback",
+      "at": 7300,
+      "amount": 2050,
+      "fee": 25
+    }
+  },
+  {
+    "lot": "F03",
+    "mode": "paper",
+    "note": "Quote only, +2000 ms",
+    "buy": {
+      "lotId": "F03",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "B-F03",
+      "kind": "fill",
+      "side": "buy",
+      "at": 1000,
+      "amount": 2000,
+      "fee": 25
+    },
+    "primary": {
+      "lotId": "F03",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "P-F03",
+      "result": "no-route",
+      "at": 6100
+    },
+    "exit": {
+      "lotId": "F03",
+      "asset": "PINE",
+      "qty": 10,
+      "currency": "USD",
+      "ticket": "Q-F03",
+      "kind": "quote",
+      "side": "sell",
+      "route": "fallback",
+      "requested": 8100,
+      "at": 8200,
+      "amount": 3000,
+      "fee": null
+    }
+  }
+]
